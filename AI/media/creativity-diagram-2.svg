@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 310" role="img" aria-labelledby="title desc">
+<title id="title">AI 창의성 다이어그램 2</title>
+<desc id="desc">원문 Mermaid의 노드, 연결 방향, 점선 및 간선 라벨을 보존한 SVG.</desc>
+<metadata>{&quot;mermaid&quot;: &quot;flowchart LR\n A[Fact A] --- B[Theory B]\n C[Fact C] --- D[Theory D]\n B -. New connection .-&gt; C\n B --&gt; H[New hypothesis]\n C --&gt; H\n H --&gt; V[Verification]\n V --&gt; K[New knowledge]&quot;, &quot;sha256&quot;: &quot;5cabb379156b9aea33c2ad8476c3c5dd1009552cc889878449c6f901015ffd3a&quot;, &quot;nodes&quot;: {&quot;A&quot;: &quot;Fact A&quot;, &quot;B&quot;: &quot;Theory B&quot;, &quot;C&quot;: &quot;Fact C&quot;, &quot;D&quot;: &quot;Theory D&quot;, &quot;H&quot;: &quot;New hypothesis&quot;, &quot;V&quot;: &quot;Verification&quot;, &quot;K&quot;: &quot;New knowledge&quot;}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;, false, false, &quot;&quot;], [&quot;C&quot;, &quot;D&quot;, false, false, &quot;&quot;], [&quot;B&quot;, &quot;C&quot;, true, true, &quot;New connection&quot;], [&quot;B&quot;, &quot;H&quot;, true, false, &quot;&quot;], [&quot;C&quot;, &quot;H&quot;, true, false, &quot;&quot;], [&quot;H&quot;, &quot;V&quot;, true, false, &quot;&quot;], [&quot;V&quot;, &quot;K&quot;, true, false, &quot;&quot;]]}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4c6177"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M180,80.0 L220,80.0" fill="none" stroke="#4c6177" stroke-width="2"/>
+<path d="M420,240.0 L380,240.0" fill="none" stroke="#4c6177" stroke-width="2"/>
+<path d="M300,110 L500,210" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="400" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">New connection</text>
+<path d="M380,80.0 L620,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M580,240.0 L620,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M780,80.0 L820,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M980,80.0 L1020,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<g data-node="A"><rect x="20" y="50" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="100.0" y="85.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Fact A</text></g>
+<g data-node="B"><rect x="220" y="50" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="300.0" y="85.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Theory B</text></g>
+<g data-node="C"><rect x="420" y="210" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="500.0" y="245.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Fact C</text></g>
+<g data-node="D"><rect x="220" y="210" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="300.0" y="245.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Theory D</text></g>
+<g data-node="H"><rect x="620" y="50" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="700.0" y="85.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">New hypothesis</text></g>
+<g data-node="V"><rect x="820" y="50" width="160" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="900.0" y="85.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Verification</text></g>
+<g data-node="K"><rect x="1020" y="50" width="170" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="1105.0" y="85.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">New knowledge</text></g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" role="img" aria-labelledby="title desc">
+<title id="title">AI 창의성 다이어그램 3</title>
+<desc id="desc">원문 Mermaid의 노드, 연결 방향, 점선 및 간선 라벨을 보존한 SVG.</desc>
+<metadata>{&quot;mermaid&quot;: &quot;flowchart TD\n K[Existing knowledge] --&gt; S[Search and recombination]\n S --&gt; H[New hypothesis]\n H --&gt; V[Logical or empirical verification]\n V --&gt;|Rejected| S\n V --&gt;|Supported| N[New knowledge]\n N --&gt; K&quot;, &quot;sha256&quot;: &quot;a03f71f9fd433af16e7244001e31a2ed55505fb1964ac2552e51d3706da69953&quot;, &quot;nodes&quot;: {&quot;K&quot;: &quot;Existing knowledge&quot;, &quot;S&quot;: &quot;Search and recombination&quot;, &quot;H&quot;: &quot;New hypothesis&quot;, &quot;V&quot;: &quot;Logical or empirical verification&quot;, &quot;N&quot;: &quot;New knowledge&quot;}, &quot;edges&quot;: [[&quot;K&quot;, &quot;S&quot;, true, false, &quot;&quot;], [&quot;S&quot;, &quot;H&quot;, true, false, &quot;&quot;], [&quot;H&quot;, &quot;V&quot;, true, false, &quot;&quot;], [&quot;V&quot;, &quot;S&quot;, true, false, &quot;Rejected&quot;], [&quot;V&quot;, &quot;N&quot;, true, false, &quot;Supported&quot;], [&quot;N&quot;, &quot;K&quot;, true, false, &quot;&quot;]]}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4c6177"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M470.0,90 L470.0,150" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M470.0,210 L470.0,270" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M470.0,330 L470.0,390" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300,420 L90,420 L90,180 L300,180" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="170" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">Rejected</text>
+<path d="M470.0,450 L470.0,510" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="530" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">Supported</text>
+<path d="M640,540 L830,540 L830,60 L640,60" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
+<g data-node="K"><rect x="300" y="30" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="65.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Existing knowledge</text></g>
+<g data-node="S"><rect x="300" y="150" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="185.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Search and recombination</text></g>
+<g data-node="H"><rect x="300" y="270" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="305.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">New hypothesis</text></g>
+<g data-node="V"><rect x="300" y="390" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="425.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Logical or empirical verification</text></g>
+<g data-node="N"><rect x="300" y="510" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="545.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">New knowledge</text></g>
+</svg>
