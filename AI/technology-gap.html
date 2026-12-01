@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AI 기술격차의 본질 - GPU가 아니라 공정기술과 암묵지</title>
+  <link rel="stylesheet" href="../article.css">
+  <script defer src="../assets/tex-svg.js"></script>
+</head>
+<body>
+<main>
+<nav aria-label="상위 폴더"><a href="../">볼트 자료실</a> / <a href="./">AI</a></nav>
+<h1>AI 기술격차의 본질 - GPU가 아니라 공정기술과 암묵지</h1>
+<h2 id="핵심-결론">핵심 결론</h2>
+<p>이번 대화에서 가장 중요한 결론은 다음 한 문장으로 압축할 수 있다.</p>
+<blockquote>
+<p><strong>Frontier AI의 핵심 자산은 GPU 그 자체가 아니라, GPU를 반복적으로 ’지능’으로 변환하는 조직적·알고리즘적 공정기술이다.</strong></p>
+</blockquote>
+<p>반도체 산업에 비유하면 GPU 수는 웨이퍼 투입량과 비슷하고, 실제 모델 성능을 좌우하는 것은 수율을 결정하는 공정 recipe에 가깝다. 이 recipe는 논문이나 매뉴얼에 모두 적혀 있는 명시지라기보다, 수많은 대규모 훈련과 실패를 거치면서 축적되는 <strong>암묵지(tacit knowledge)</strong>의 성격이 강하다.</p>
+<p>따라서</p>
+<p><span class="math display">\[
+\text{GPU 보유량} \not\Rightarrow \text{Frontier AI 성능}
+\]</span></p>
+<p>이다.</p>
+<p>오히려 실제 경쟁력은 다음과 같은 곱셈 구조로 보는 편이 더 정확하다.</p>
+<p><span class="math display">\[
+\text{Frontier AI 경쟁력}
+=
+\text{Compute}
+\times
+\text{인재}
+\times
+\text{데이터}
+\times
+\text{훈련 recipe}
+\times
+\text{시스템 공학}
+\times
+\text{평가·검증}
+\times
+\text{조직학습}
+\]</span></p>
+<p>어느 한 요소가 크게 부족하면 GPU만 몇 배 늘려도 같은 비율로 성능이 좋아지지 않는다.</p>
+<hr />
+<h2 id="왜-gpu가-많다고-최고-모델이-나오지-않는가">1. 왜 GPU가 많다고 최고 모델이 나오지 않는가</h2>
+<p>AI 업계의 최근 사례를 보면 단순한 연산자원과 모델 성능 사이에 큰 간극이 존재한다.</p>
+<p>NVIDIA는 세계에서 GPU를 가장 잘 이해하고 막대한 컴퓨팅 자원을 보유하고 있지만 Nemotron이 항상 세계 최고 모델은 아니다. Google도 TPU와 세계 최대급 데이터센터, 대규모 연구조직을 가지고 있지만 모든 세대에서 OpenAI·Anthropic·중국 최상위 모델을 압도하지는 못했다. Meta 역시 막대한 GPU와 자본을 오래전부터 보유했지만, 최근에 이르러서야 Muse Wonder 계열에서 다시 frontier급 성능을 강하게 보여주고 있다.</p>
+<p>반대로 DeepSeek와 Kimi는 미국 빅테크에 비해 상대적으로 제한된 연산자원 속에서도 세계 최상위권에 근접하거나 일부 과제에서 대등한 모델을 만들었다.</p>
+<p>이 현상은 다음 식으로 설명할 수 있다.</p>
+<p><span class="math display">\[
+\text{유효 지능 생산량}
+\neq
+\text{GPU peak FLOPS}
+\]</span></p>
+<p>실제로는</p>
+<p><span class="math display">\[
+\text{유효 지능 생산량}
+=
+\text{GPU 연산량}
+\times
+\text{연산 활용률}
+\times
+\text{알고리즘 효율}
+\times
+\text{데이터 효율}
+\times
+\text{post-training 효율}
+\]</span></p>
+<p>에 더 가깝다.</p>
+<p>같은 수의 GPU를 가지고 있어도 한 팀은 통신 병목, 불안정한 학습, 낮은 데이터 품질, 잘못된 RL 보상 설계 때문에 많은 계산을 낭비할 수 있다. 반면 숙련된 팀은 같은 GPU-hour로 훨씬 높은 성능을 뽑아낼 수 있다.</p>
+<hr />
+<h2 id="핵심기술의-성격-이론보다-공정-recipe와-암묵지">2. 핵심기술의 성격: 이론보다 ’공정 recipe’와 암묵지</h2>
+<p>대규모 AI 훈련에는 논문만으로 전달되기 어려운 공학적 노하우가 많다.</p>
+<p>예를 들면 다음과 같은 것들이다.</p>
+<ul>
+<li>어떤 데이터 조합이 실제 성능을 올리고 어떤 데이터가 오히려 모델을 오염시키는가</li>
+<li>learning rate, batch size, curriculum을 어느 시점에 어떻게 바꾸는가</li>
+<li>대규모 MoE에서 일부 expert가 과도하게 선택되거나 죽는 현상을 어떻게 진단하는가</li>
+<li>loss spike가 발생했을 때 데이터 문제인지 optimizer 문제인지 하드웨어 문제인지 어떻게 판별하는가</li>
+<li>수천~수만 GPU 중 일부 이상이 전체 훈련에 미치는 영향을 어떻게 격리하는가</li>
+<li>synthetic data가 자기복제 오류를 만들기 시작하는 시점을 어떻게 감지하는가</li>
+<li>RL reward가 과최적화되거나 reward hacking이 시작되는 징후를 어떻게 찾는가</li>
+<li>모델이 더 강해졌을 때 verifier가 뒤처지는 문제를 어떻게 해결하는가</li>
+<li>어느 시점에서 훈련을 중단하고 다음 세대로 넘어가는 것이 최적인가</li>
+</ul>
+<p>이런 지식은 매뉴얼로 완전히 옮기기 어렵다. 실제 공장에서 숙련 엔지니어가 공정 이상을 ’감’으로 알아차리는 것과 비슷하다.</p>
+<p>따라서 frontier AI 기업의 자산은 다음과 같이 볼 수 있다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{공개 이론}
++
+\text{비공개 recipe}
++
+\text{실패 경험}
++
+\text{조직 기억}
+}
+\]</span></p>
+<p>특히 <strong>실패 경험</strong>이 매우 중요하다.</p>
+<p>대규모 훈련 한 번의 실패는 막대한 비용을 발생시키지만 동시에 “어떤 조건에서는 무엇을 하면 안 된다”는 귀중한 지식을 남긴다. 선두 기업은 이런 실패와 수정의 반복을 통해 다음 세대 모델에서 같은 실수를 피한다.</p>
+<p>이것은 전형적인 learning-by-doing이다.</p>
+<p><span class="math display">\[
+\text{모델 개발}
+\rightarrow
+\text{실패}
+\rightarrow
+\text{원인 분석}
+\rightarrow
+\text{recipe 수정}
+\rightarrow
+\text{다음 모델}
+\]</span></p>
+<p>이 사이클을 많이 돌릴수록 암묵지가 축적된다.</p>
+<hr />
+<h2 id="중국-ai의-강점은-적은-gpu-자체가-아니다">3. 중국 AI의 강점은 ‘적은 GPU’ 자체가 아니다</h2>
+<p>DeepSeek·Kimi·Qwen·GLM·MiniMax 등 중국 모델의 성과를 단순히 “GPU가 적은데도 싸게 만들었다”고만 보는 것은 불충분하다.</p>
+<p>중국의 진짜 강점은 <strong>연산 제약이 오히려 효율화 기술을 강제했다는 점</strong>에 있다.</p>
+<p>중국 업체들은 미국의 첨단 GPU 규제라는 구조적 제약 속에서 다음 문제를 반복적으로 풀어야 했다.</p>
+<ul>
+<li>GPU 간 통신량을 어떻게 줄일 것인가</li>
+<li>메모리를 어떻게 절약할 것인가</li>
+<li>MoE routing을 어떻게 효율화할 것인가</li>
+<li>같은 FLOP에서 더 많은 능력을 어떻게 얻을 것인가</li>
+<li>저정밀도 학습을 어디까지 밀어붙일 수 있는가</li>
+<li>synthetic data와 RL을 어떻게 조합할 것인가</li>
+<li>추론 시 필요한 expert만 활성화하여 비용을 어떻게 낮출 것인가</li>
+</ul>
+<p>따라서 중국의 경쟁력은 단순한 저비용 모방이 아니라</p>
+<p><span class="math display">\[
+\boxed{
+\text{성능}/\text{GPU-hour}
+}
+\]</span></p>
+<p>을 극단적으로 개선하는 과정에서 축적된 대규모 모델 공학 역량으로 보는 것이 더 정확하다.</p>
+<p>더 중요한 것은 한두 회사가 아니라 여러 회사가 동시에 경쟁한다는 점이다.</p>
+<p><span class="math display">\[
+\text{DeepSeek}
+\leftrightarrow
+\text{Kimi}
+\leftrightarrow
+\text{Qwen}
+\leftrightarrow
+\text{GLM}
+\leftrightarrow
+\text{MiniMax}
+\]</span></p>
+<p>한 회사의 새 모델이 나오면 다른 회사가 그 결과와 논문을 보고 다시 개선한다. 따라서 회사 내부의 learning-by-doing에 산업 전체의 learning-by-doing이 겹친다.</p>
+<p>이것이 중국이 짧은 간격으로 새로운 고성능 모델을 계속 내놓을 수 있는 중요한 배경으로 보인다.</p>
+<hr />
+<h2 id="kimideepseek와-큰-모델의-의미">4. Kimi·DeepSeek와 ’큰 모델’의 의미</h2>
+<p>최근 MoE 모델은 총 파라미터 수와 매 토큰마다 실제로 활성화되는 파라미터 수가 크게 다르다.</p>
+<p>예를 들어 Kimi K2 계열은 총 파라미터 규모가 매우 크지만 한 토큰을 처리할 때는 일부 expert만 활성화한다. 즉</p>
+<p><span class="math display">\[
+\text{Total Capacity} \gg \text{Active Parameters per Token}
+\]</span></p>
+<p>구조다.</p>
+<p>이것은 대형 모델의 한계효용 체감과도 양립한다.</p>
+<p>평균 벤치마크에서는 파라미터를 더 늘렸을 때 증가폭이 점점 작아질 수 있다.</p>
+<p><span class="math display">\[
+\frac{\partial \text{성능}}{\partial N}&gt;0,
+\qquad
+\frac{\partial^2 \text{성능}}{\partial N^2}&lt;0
+\]</span></p>
+<p>그러나 실제 문제 해결에서는 마지막 1~2%가 결정적일 수 있다.</p>
+<p>50단계 작업에서 각 단계 성공률이 99%이면 전체 성공률은</p>
+<p><span class="math display">\[
+0.99^{50}\approx 60.5\%
+\]</span></p>
+<p>이지만 단계 성공률이 99.5%로 불과 0.5%p 상승하면</p>
+<p><span class="math display">\[
+0.995^{50}\approx 77.8\%
+\]</span></p>
+<p>가 된다.</p>
+<p>즉 평균점수에서 작은 차이가 장기 에이전트 작업이나 수학 증명에서는 성공과 실패를 가르는 큰 차이가 될 수 있다.</p>
+<p>따라서 “파라미터 증가의 한계효용이 체감하므로 초대형 모델은 의미가 없다”는 결론은 지나치게 단순하다. 특히 희귀한 어려운 문제나 긴 꼬리(long-tail) 문제에서는 더 큰 capacity가 특정 임계선을 넘게 해줄 수 있다.</p>
+<hr />
+<h2 id="정적-benchmark와-진짜-agent-능력은-다르다">5. 정적 benchmark와 ’진짜 agent 능력’은 다르다</h2>
+<p>최근 DeepSeek 계열의 가장 흥미로운 특징은 잘 정의된 문제나 benchmark에서 매우 적은 비용으로 frontier급 모델과 비슷한 결과를 낸다는 점이다.</p>
+<p>그러나 실제 agent 작업에서는 아직 OpenAI·Anthropic 계열과 차이가 보이는 영역이 있다.</p>
+<p>특히 다음과 같은 능력이다.</p>
+<ul>
+<li>문제 자체를 다시 정의하는 능력</li>
+<li>장기 목표를 유지하는 능력</li>
+<li>여러 접근법을 동시에 탐색하는 능력</li>
+<li>실패 원인을 진단하는 능력</li>
+<li>실패한 전략을 버리고 새로운 전략으로 전환하는 능력</li>
+<li>여러 agent의 결과를 평가·통합하는 능력</li>
+<li>예상하지 못한 상황에서 계획을 능동적으로 수정하는 능력</li>
+</ul>
+<p>일반 benchmark는 대체로</p>
+<p><span class="math display">\[
+x\rightarrow f(x)\rightarrow y
+\]</span></p>
+<p>형태다.</p>
+<p>하지만 실제 agent 문제는</p>
+<p><span class="math display">\[
+S_t
+\rightarrow
+\text{Plan}
+\rightarrow
+A_t
+\rightarrow
+S_{t+1}
+\rightarrow
+\text{Diagnose}
+\rightarrow
+\text{Replan}
+\rightarrow\cdots
+\]</span></p>
+<p>라는 동적 제어 문제에 가깝다.</p>
+<p>여기서는 한 번의 높은 IQ보다 <strong>수백·수천 단계 동안 상태를 올바르게 갱신하는 능력</strong>이 중요하다.</p>
+<hr />
+<h2 id="deepseek가-verifier를-강화하는-이유">6. DeepSeek가 verifier를 강화하는 이유</h2>
+<p>DeepSeekMath-V2는 이 문제를 이해하는 데 매우 좋은 사례다.</p>
+<p>DeepSeek는 generator가 수학적 증명을 생성하고 verifier가 그 증명을 검사하는 구조를 강화하고 있다.</p>
+<p><span class="math display">\[
+\text{Generator}
+\rightarrow
+\text{Proof}
+\rightarrow
+\text{Verifier}
+\rightarrow
+\text{Error signal}
+\rightarrow
+\text{Generator improvement}
+\]</span></p>
+<p>문제는 generator가 강해질수록 verifier도 함께 강해져야 한다는 것이다. DeepSeekMath-V2는 새로운 어려운 증명을 이용하여 verifier용 학습데이터를 다시 만들고, verifier와 generator를 함께 강화하는 방향을 제시한다.</p>
+<p>이것은 단순한 수학 점수 개선을 넘어선다.</p>
+<p>진정한 에이전트가 되려면</p>
+<p><span class="math display">\[
+\text{Plan}
+\rightarrow
+\text{Execute}
+\rightarrow
+\text{Verify}
+\rightarrow
+\text{Diagnose}
+\rightarrow
+\text{Replan}
+\]</span></p>
+<p>루프가 필요하기 때문이다.</p>
+<p>즉 verifier는 “자기 결과를 스스로 의심하고 수정하는 AI”로 가기 위한 핵심 부품이다.</p>
+<p>DeepSeekMath-V2는 이런 의미에서 단순한 수학 모델이라기보다 <strong>자기검증형 AI로 가기 위한 연구 플랫폼</strong>으로 볼 수 있다.</p>
+<hr />
+<h2 id="openaianthropic이-한-단계-앞서-보이는-부분">7. OpenAI·Anthropic이 한 단계 앞서 보이는 부분</h2>
+<p>최근 OpenAI와 Anthropic이 보여주는 수학·과학 연구 성과는 단순 benchmark와 성격이 다르다.</p>
+<p>Anthropic은 Claude를 이용해 Fermat의 마지막 정리를 Lean으로 장기간 자동 formalization하는 작업을 수행했다. 이는 단일 답변 생성이 아니라 수많은 중간 정리, dependency, 오류 수정, formal verifier를 장기간 관리하는 작업이다.</p>
+<p>OpenAI도 최근 수학·이론컴퓨터과학 영역에서 새로운 결과들을 발표하고, 일부 작업에서 모델이 증명을 찾은 뒤 Lean 형식화까지 수행했다고 공개하고 있다.</p>
+<p>이런 작업의 핵심은 단일 모델의 순간적인 추론 능력보다</p>
+<p><span class="math display">\[
+\boxed{
+\text{Model}
++
+\text{Agent harness}
++
+\text{Memory}
++
+\text{Verifier}
++
+\text{Tool use}
++
+\text{Multi-agent orchestration}
+}
+\]</span></p>
+<p>이다.</p>
+<p>따라서 현재의 격차를 다음과 같이 표현할 수 있다.</p>
+<ul>
+<li>중국 최상위 모델: 매우 강한 <strong>개별 문제 해결자 / strong individual agent</strong></li>
+<li>OpenAI·Anthropic: 점점 <strong>AI 연구조직 / AI research organization</strong>에 가까운 시스템</li>
+</ul>
+<p>물론 이 격차는 고정된 것이 아니며 DeepSeek와 Kimi도 빠르게 agent·verification 방향으로 이동하고 있다.</p>
+<hr />
+<h2 id="grokcursor-사례-compute와-현장-경험의-결합">8. Grok·Cursor 사례: compute와 ’현장 경험’의 결합</h2>
+<p>최근 Cursor가 SpaceX에 인수되고 Grok 계열과 공동개발이 진행된 사례는 이 논지를 잘 보여준다.</p>
+<p>SpaceX/xAI 계열은 막대한 GPU를 가지고 있었지만, Cursor는 실제 개발자가 사용하는 coding environment, tool workflow, agent harness, 장시간 코딩 과제에 대한 경험을 가지고 있었다.</p>
+<p>Cursor는 Grok 4.7을 더 큰 base, 더 어려운 multi-hour task에 대한 장기 훈련, 더 강한 self-verification을 사용한 모델이라고 설명한다.</p>
+<p>즉</p>
+<p><span class="math display">\[
+\text{막대한 Compute}
++
+\text{실제 사용환경}
++
+\text{Agent harness}
++
+\text{장기 task 데이터}
+\]</span></p>
+<p>의 결합이다.</p>
+<p>이 사례는 GPU가 많아도 실제 업무환경에서 발생하는 실패 데이터와 agent 운용 노하우가 없으면 성능 향상이 제한될 수 있음을 보여준다.</p>
+<hr />
+<h2 id="meta-muse-wonder의-급상승이-주는-교훈">9. Meta Muse Wonder의 급상승이 주는 교훈</h2>
+<p>Meta는 오래전부터 자본과 GPU를 충분히 가지고 있었다. 그런데 최근 Muse Wonder 계열에서 agentic 성능을 빠르게 끌어올린 것은 단순히 GPU를 더 늘렸기 때문이라고 보기 어렵다.</p>
+<p>Meta는 Muse Wonder를 장기 agent 작업, active memory, active focus, sub-agent delegation, tool use, 오류 복구 등을 중시하는 모델로 설명한다.</p>
+<p>즉 모델의 목표함수 자체가 과거의 “좋은 base model을 만들고 공개한다”에서</p>
+<p><span class="math display">\[
+\text{실제 task 수행}
+\rightarrow
+\text{실패 수집}
+\rightarrow
+\text{검증}
+\rightarrow
+\text{재학습}
+\]</span></p>
+<p>방향으로 이동한 것이다.</p>
+<p>Alexandr Wang 등의 영입과 조직개편은 이런 방향전환을 촉진했을 가능성이 크지만, 특정 개인 한 명의 공으로만 단정하기보다는 <strong>조직의 objective function과 training loop 자체를 바꾼 효과</strong>로 보는 편이 더 안전하다.</p>
+<hr />
+<h2 id="한국-소버린-ai를-볼-때-gpu-숫자만-보면-안-되는-이유">10. 한국 소버린 AI를 볼 때 GPU 숫자만 보면 안 되는 이유</h2>
+<p>한국 정부가 대규모 GPU를 확보하는 것은 필요하다. 연산자원이 부족하면 대규모 실험 자체를 할 수 없기 때문이다.</p>
+<p>그러나</p>
+<p><span class="math display">\[
+\text{GPU 충분}
+\not\Rightarrow
+\text{Frontier AI 확보}
+\]</span></p>
+<p>이다.</p>
+<p>GPU 확보는 경기장을 짓는 일이고, frontier AI를 반복적으로 만드는 것은 선수·코치·훈련법·경기 경험을 모두 축적하는 일이다.</p>
+<p>한국의 소버린 AI에서 가장 큰 위험은</p>
+<blockquote>
+<p>“GPU만 충분히 확보하면 우리도 frontier 모델을 만들 수 있다.”</p>
+</blockquote>
+<p>는 사고다.</p>
+<p>이 주장을 검증하려면 GPU 보유량이 아니라 다음 질문을 해야 한다.</p>
+<ol type="1">
+<li>대규모 pretraining을 몇 번 완주했는가?</li>
+<li>실패한 훈련에서 어떤 기술적 교훈을 얻었는가?</li>
+<li>동일 GPU-hour당 성능이 세대별로 얼마나 개선됐는가?</li>
+<li>자체 verifier와 agent harness가 있는가?</li>
+<li>RL environment와 synthetic-data 생산라인이 있는가?</li>
+<li>모델 개발 주기가 몇 년인가, 몇 달인가?</li>
+<li>실패 원인을 자동으로 진단하고 다음 학습에 반영하는가?</li>
+<li>모델이 다음 모델의 학습데이터를 생산하는 자기개선 루프가 있는가?</li>
+</ol>
+<p>이런 질문에 답할 수 있어야 실제 기술력을 평가할 수 있다.</p>
+<hr />
+<h2 id="한국과-중국의-격차를-어떻게-이해해야-하는가">11. 한국과 중국의 격차를 어떻게 이해해야 하는가</h2>
+<p>한국과 중국의 차이를 단순히 GPU 수나 연구비의 차이로 보면 본질을 놓친다.</p>
+<p>핵심은</p>
+<p><span class="math display">\[
+\boxed{
+\text{누적된 frontier-scale 개발 경험의 차이}
+}
+\]</span></p>
+<p>이다.</p>
+<p>중국은 이미 여러 회사가</p>
+<p><span class="math display">\[
+M_1\rightarrow M_2\rightarrow M_3\rightarrow M_4\rightarrow\cdots
+\]</span></p>
+<p>식으로 빠른 모델 세대교체를 반복하고 있다.</p>
+<p>각 세대에서</p>
+<p><span class="math display">\[
+\text{실패}
+\rightarrow
+\text{원인 분석}
+\rightarrow
+\text{recipe 개선}
+\rightarrow
+\text{다음 세대}
+\]</span></p>
+<p>가 일어난다.</p>
+<p>따라서 모델이 다섯 번 나온다는 것은 단순히 모델 파일 다섯 개가 생긴다는 뜻이 아니다. <strong>다섯 세대의 암묵지와 조직 기억이 축적된다는 뜻</strong>이다.</p>
+<p>후발주자가 선두 모델의 논문을 읽는 동안 선두기업은 그 논문에 적히지 않은 다음 세대의 경험을 이미 쌓고 있다.</p>
+<p>이것이 따라잡기가 어려운 중요한 이유다.</p>
+<hr />
+<h2 id="공대-올인-중국-의대-올인-한국이라는-프레임">12. ’공대 올인 중국, 의대 올인 한국’이라는 프레임</h2>
+<p>최근 한국 사회에서 자주 제기되는 “중국은 공학·과학 인재를 대규모로 배출하고, 한국의 최상위권 인재는 의대로 몰린다”는 문제의식은 AI 산업을 볼 때 특히 직접적으로 연결된다.</p>
+<p>Frontier AI는 단순한 소프트웨어 개발이 아니다. 필요한 인력은</p>
+<ul>
+<li>수학</li>
+<li>통계</li>
+<li>최적화</li>
+<li>강화학습</li>
+<li>분산시스템</li>
+<li>컴파일러</li>
+<li>GPU kernel</li>
+<li>네트워크</li>
+<li>시스템 소프트웨어</li>
+<li>데이터 공학</li>
+</ul>
+<p>을 동시에 이해하거나 협업할 수 있는 최상위 공학·과학 인재다.</p>
+<p>따라서 AI 경쟁은 자본과 GPU 경쟁이면서 동시에 <strong>인재 풀의 두께와 공학문화의 경쟁</strong>이다.</p>
+<p>중국에서는 DeepSeek, Kimi, Qwen, GLM, MiniMax 등 여러 조직이 동시에 경쟁하면서 인재가 실전 경험을 축적한다. 한국은 아직 이런 수준의 frontier 팀이 충분히 두껍게 형성되어 있다고 보기 어렵다.</p>
+<hr />
+<h2 id="앞으로-한국-ai를-평가할-때-봐야-할-지표">13. 앞으로 한국 AI를 평가할 때 봐야 할 지표</h2>
+<p>앞으로는 “GPU 몇 장을 확보했다”는 뉴스보다 다음 지표를 보는 것이 더 의미 있다.</p>
+<h3 id="모델-세대교체-속도">13.1 모델 세대교체 속도</h3>
+<p><span class="math display">\[
+\boxed{
+\text{V1}\rightarrow\text{V2}\rightarrow\text{V3}
+}
+\]</span></p>
+<p>가 얼마나 빠르게 이루어지는가.</p>
+<p>1~3개월 단위의 반복이 가능한가, 아니면 하나의 국가 프로젝트 모델을 만드는 데 1~2년이 걸리는가.</p>
+<h3 id="동일-gpu-hour당-성능-개선">13.2 동일 GPU-hour당 성능 개선</h3>
+<p><span class="math display">\[
+\boxed{
+\frac{\text{Benchmark 또는 실제 task 성능}}{\text{GPU-hour}}
+}
+\]</span></p>
+<p>이 세대별로 얼마나 좋아지는가.</p>
+<h3 id="agent-task의-장기-성공률">13.3 Agent task의 장기 성공률</h3>
+<p>단일 benchmark보다 실제 repository 수정, browser task, research task, multi-hour task의 성공률을 봐야 한다.</p>
+<h3 id="자체-verifier와-harness-보유-여부">13.4 자체 verifier와 harness 보유 여부</h3>
+<ul>
+<li>코드 테스트 자동검증</li>
+<li>수학 formal verifier</li>
+<li>tool-use harness</li>
+<li>multi-agent orchestration</li>
+<li>실패 recovery 시스템</li>
+</ul>
+<p>을 자체적으로 얼마나 보유하고 있는가.</p>
+<h3 id="실패-경험의-축적-속도">13.5 실패 경험의 축적 속도</h3>
+<p>가장 중요한 지표일 수 있다.</p>
+<p><span class="math display">\[
+\text{실험 횟수}\uparrow
+\Rightarrow
+\text{실패 데이터}\uparrow
+\Rightarrow
+\text{암묵지}\uparrow
+\Rightarrow
+\text{다음 세대 효율}\uparrow
+\]</span></p>
+<hr />
+<h2 id="최종-정리">14. 최종 정리</h2>
+<p>AI 산업의 기술격차는 단순히 GPU 숫자로 설명되지 않는다.</p>
+<p>GPU는 필요조건이지만 충분조건이 아니다.</p>
+<p>진짜 기술격차는</p>
+<p><span class="math display">\[
+\boxed{
+\text{GPU를 지능으로 변환하는 공정기술의 누적}
+}
+\]</span></p>
+<p>에서 생긴다.</p>
+<p>그 공정기술에는</p>
+<ul>
+<li>대규모 훈련 recipe</li>
+<li>데이터 선택과 정제</li>
+<li>MoE 및 시스템 최적화</li>
+<li>RL과 post-training</li>
+<li>verifier</li>
+<li>agent harness</li>
+<li>synthetic data 생산</li>
+<li>실패 진단과 recovery</li>
+<li>multi-agent orchestration</li>
+<li>장기 task 운영</li>
+<li>조직 차원의 learning-by-doing</li>
+</ul>
+<p>이 포함된다.</p>
+<p>이러한 기술은 이론서나 논문만 읽는다고 바로 습득되지 않는다. 실제 대규모 훈련과 실패를 반복하면서 축적되는 암묵지의 비중이 크다.</p>
+<p>따라서 한국의 AI 정책에서 가장 중요한 질문은</p>
+<blockquote>
+<p><strong>GPU를 몇 장 확보했는가?</strong></p>
+</blockquote>
+<p>가 아니라</p>
+<blockquote>
+<p><strong>그 GPU를 이용해 얼마나 자주 실험하고, 얼마나 빨리 실패를 학습하며, 다음 세대 모델의 성능을 반복적으로 끌어올릴 수 있는가?</strong></p>
+</blockquote>
+<p>가 되어야 한다.</p>
+<p>중국의 강점은 단순히 GPU가 적은데도 싸게 모델을 만들었다는 것이 아니다. 제약 속에서 반복적으로 효율화 기술을 개발하고, 여러 기업이 경쟁하면서 <strong>frontier-scale 모델 개발의 암묵지와 공정기술을 산업 전체에 축적했다는 점</strong>이 더 중요하다.</p>
+<p>결국 AI 시대의 경쟁력은 공장을 얼마나 크게 지었느냐가 아니라,</p>
+<p><span class="math display">\[
+\boxed{
+\text{그 공장에서 높은 수율로 지능을 반복 생산할 수 있느냐}
+}
+\]</span></p>
+<p>의 문제다.</p>
+<hr />
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li>소버린 AI</li>
+<li>DeepSeek</li>
+<li>Kimi</li>
+<li>OpenAI</li>
+<li>Anthropic</li>
+<li>Meta AI</li>
+<li>에이전트 AI</li>
+<li>강화학습</li>
+<li>MoE</li>
+<li>AI verifier</li>
+<li>AI 암묵지</li>
+<li>AI 학습효율</li>
+</ul>
+<hr />
+<h2 id="참고-자료">참고 자료</h2>
+<ul>
+<li>DeepSeekMath-V2, <em>Towards Self-Verifiable Mathematical Reasoning</em>: https://github.com/deepseek-ai/DeepSeek-Math-V2</li>
+<li>Kimi K2 Technical Report: https://arxiv.org/abs/2507.20534</li>
+<li>OpenAI, <em>Ten advances in mathematics and theoretical computer science</em>: https://openai.com/index/ten-advances-in-mathematics/</li>
+<li>OpenAI, <em>On the Navier–Stokes Millennium Prize Problem</em>: https://openai.com/index/navier-stokes-solution/</li>
+<li>Anthropic, <em>Formalizing Fermat’s Last Theorem</em>: https://www.anthropic.com/research/formalizing-fermats-last-theorem</li>
+<li>Cursor, <em>Cursor is now a part of SpaceX</em>: https://prod.cursor.com/blog/joining-spacex</li>
+<li>Cursor, <em>Grok 4.7</em>: https://prod.cursor.com/help/models-and-usage/grok-4-7</li>
+<li>Meta AI Research, <em>Muse Wonder: A Frontier Model For Personal &amp; Professional AI Agents</em>: https://research.meta.ai/blog/muse-wonder</li>
+</ul>
+</main>
+</body>
+</html>
