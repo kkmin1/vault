@@ -8,9 +8,11 @@
 <path d="M470.0,210 L470.0,270" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M470.0,330 L470.0,390" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M300,420 L90,420 L90,180 L300,180" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="170" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">Rejected</text>
+<rect x="131.0" y="282" width="78" height="24" fill="white"/>
+<text x="170" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b">Rejected</text>
 <path d="M470.0,450 L470.0,510" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="530" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">Supported</text>
+<rect x="487.0" y="467" width="86" height="24" fill="white"/>
+<text x="530" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b">Supported</text>
 <path d="M640,540 L830,540 L830,60 L640,60" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
 <g data-node="K"><rect x="300" y="30" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="65.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Existing knowledge</text></g>
 <g data-node="S"><rect x="300" y="150" width="340" height="60" rx="9" fill="#edf4fb" stroke="#5a7895" stroke-width="2"/><text x="470.0" y="185.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#172b40">Search and recombination</text></g>

@@ -7,7 +7,8 @@
 <path d="M180,80.0 L220,80.0" fill="none" stroke="#4c6177" stroke-width="2"/>
 <path d="M420,240.0 L380,240.0" fill="none" stroke="#4c6177" stroke-width="2"/>
 <path d="M300,110 L500,210" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
-<text x="400" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b" stroke="white" stroke-width="5" paint-order="stroke">New connection</text>
+<rect x="337.0" y="127" width="126" height="24" fill="white"/>
+<text x="400" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#24374b">New connection</text>
 <path d="M380,80.0 L620,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M580,240.0 L620,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M780,80.0 L820,80.0" fill="none" stroke="#4c6177" stroke-width="2" marker-end="url(#arrow)"/>
