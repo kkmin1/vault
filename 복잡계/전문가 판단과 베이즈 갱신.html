@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>전문가 판단과 베이즈 갱신</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="document-title">전문가 판단과 베이즈 갱신</h1><blockquote>
+<p><strong>논점:</strong> 누구의 판단을 어느 정도 신뢰할 것인가는 ‘전문가인가’라는 이름표 하나로 끝나지 않는다. 전문성의 범위, 과거 예측력, 이용 가능한 증거, 이해관계와 환경의 변화가 함께 고려되어야 한다.</p>
+</blockquote>
+<h2 id="무엇을-주장했는가">1. 무엇을 주장했는가?</h2>
+<p>사용자는 전문 지식과 경험이 있는 집단의 위험 판단에 더 큰 가중치를 주어야 한다는 관점을 제시했다. 또 위험 평가에 차이가 생기는 원인으로 이해관계와 미경험의 영향을 지목했다. 이는 <strong>대화에서 제시된 해석</strong>이며, 특정 집단의 정확도가 실제로 얼마인지는 별도 검증이 필요하다.</p>
+<h2 id="확률-갱신의-기본-구조">2. 확률 갱신의 기본 구조</h2>
+<p>베이즈 정리는 기존 판단과 새 증거를 결합하는 방법을 제시한다.</p>
+<p><span class="math display">\[P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E)}\]</span></p>
+<ul>
+<li><span class="math inline">\(H\)</span>: 평가하려는 가설, 예를 들어 ‘특정 AI 시스템에 중대한 결함이 있다’</li>
+<li><span class="math inline">\(E\)</span>: 새로 확인된 평가 결과나 실제 사고 증거</li>
+<li><span class="math inline">\(P(H)\)</span>: 해당 증거를 보기 전의 사전확률</li>
+<li><span class="math inline">\(P(H\mid E)\)</span>: 증거를 반영한 사후확률</li>
+</ul>
+<p>전문가 의견도 하나의 증거가 될 수 있지만, 전문가들의 의견이 동일한 정보원에서 나왔다면 독립적인 증거 여러 개로 계산하면 과대평가가 발생할 수 있다.</p>
+<h2 id="왜-복잡계-폴더인가">3. 왜 복잡계 폴더인가?</h2>
+<p>현실의 위험 판단은 전문가들의 상호 영향, 언론 노출, 기업의 투자 유인, 조직문화, 규제기관의 대응이 서로 연결된 환경에서 형성된다. 따라서 베이즈 정리 자체는 기초 확률 개념이지만, 이 문서의 중심은 <strong>사회적 지식 생산 과정과 정보의 상호의존성</strong>이다.</p>
+<h2 id="이해관계와-미경험을-어떻게-다룰까">4. 이해관계와 미경험을 어떻게 다룰까?</h2>
+<p>이해관계가 존재한다고 해서 해당 의견이 반드시 틀린 것은 아니다. 반대로 이해관계가 없다고 정확성이 자동으로 보장되지도 않는다. 공개된 증거, 검증 가능한 예측 기록, 반대 증거에 대한 대응, 독립적인 재현 여부를 검토할 필요가 있다.</p>
+<p>미경험의 문제도 동일하다. 새로운 위험은 과거 경험에만 의존해 과소평가될 수 있지만, 경험이 부족하다는 이유로 모든 경고를 사실이라고 받아들일 수도 없다. 핵심은 <strong>의견의 출처와 증거의 품질을 구분하는 절차</strong>다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.html#%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%A0%81-%EC%82%AC%EA%B3%A0%EB%B0%A9%EC%8B%9D">네트워크적 사고방식</a> — 의견과 정보의 상호작용</li>
+<li><a href="%EB%B6%84%ED%8F%AC%EC%A0%81%20%EC%82%AC%EA%B3%A0.html">분포적 사고</a> — 평균 판단과 이질성의 문제</li>
+<li><span class="pending" title="미공개 문서">확률의 곱셈법칙과 조건부 성공</span> — 독립과 조건부확률의 기초</li>
+<li><a href="%EC%84%A4%EB%AC%B8%EC%A1%B0%EC%82%AC%EC%9D%98%20%EC%98%A4%EB%A5%98%28%EC%A4%91%EC%8B%AC%EA%B7%B9%ED%95%9C%EC%A0%95%EB%A6%AC%29.html">설문조사의 오류(중심극한정리)</a> — 응답자 간 상호의존이 독립 가정을 깨뜨리는 같은 구조</li>
+<li><a href="%EC%A4%91%EC%8B%AC%EA%B7%B9%ED%95%9C%EC%A0%95%EB%A6%AC.html">중심극한정리</a> — 독립성 가정과 유효 표본 수</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">조건부확률</span></li>
+</ul>
+</main></body>
+</html>

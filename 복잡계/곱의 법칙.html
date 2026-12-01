@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>곱의 법칙</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="document-title">곱의 법칙</h1><p>개별의 합은 전체를 의미하지 않음</p>
+<p>수학에서 더하기(합)은 각 요소간 상관관계가 없음(<a href="../%ED%86%B5%EA%B3%84/independence.html">독립성</a>, 비연결)을 의미</p>
+<p>-&gt; 선형성</p>
+<p>서로 연결되어 있을 경우(상관관계) <span class="pending" title="미공개 문서">곱의 법칙</span>, 곱의 과정(multiplicative process)</p>
+<p>--&gt; 물리학의 법칙은 대부분 곱의 법칙</p>
+<p>---&gt; 창발현상, 카오스, <a href="%EB%A9%B1%ED%95%A8%EC%88%98%20%EB%B6%84%ED%8F%AC.html">멱급수 법칙</a></p>
+<h2 id="수학적-구분-2026-09-보완">수학적 구분 (2026-09 보완)</h2>
+<p>위 메모는 상호연결성과 승법 과정의 중요성을 강조한 개념적 문제 제기다. 다만 <strong>덧셈은 통계적 독립을 뜻하지 않으며</strong>, 연결된 요소를 언제나 곱으로 표현할 수 있는 것도 아니다. 또한 승법 과정만으로 항상 멱함수 분포가 생기는 것은 아니다. 무작위 성장률을 계속 곱하면 적절한 조건에서 로그정규분포가 나오며, 하한·재주입 등 특정 조건을 결합한 Kesten형 과정에서는 멱함수 꼬리가 나타날 수 있다. 구체적인 조건은 <a href="%EA%B3%B1%EC%85%88%20%EA%B3%BC%EC%A0%95%EA%B3%BC%20Kesten%20%EA%B3%BC%EC%A0%95.html">곱셈 과정과 Kesten 과정</a>을 참고한다.</p>
+<h2 id="네트워크-복잡성과-병목">네트워크 복잡성과 병목</h2>
+<p>네트워크의 규모가 커질수록 연결과 상호작용의 경우의 수는 비선형적으로 증가한다. 이때 시스템의 성과가 단순한 합이 아니라 <strong>곱의 법칙</strong>에 가까울수록, 개별 요소의 작은 결함이나 지연이 전체 성능을 크게 떨어뜨린다.</p>
+<p>고등학교 확률 수준에서 핵심은 두 식으로 압축된다.</p>
+<ul>
+<li><strong>합의 법칙</strong>: 여러 대안 가운데 하나만 성공하면 되는 경우(서로 배반)</li>
+</ul>
+<p><span class="math display">\[
+P(A\cup B)=P(A)+P(B)
+\]</span></p>
+<ul>
+<li><strong>곱의 법칙</strong>: 여러 단계가 모두 성공해야 하는 경우</li>
+</ul>
+<p><span class="math display">\[
+P(A\cap B)=P(A)P(B\mid A)
+\]</span></p>
+<p>독립이라면</p>
+<p><span class="math display">\[
+P(A\cap B)=P(A)P(B)
+\]</span></p>
+<p>각 단계의 성공확률이 모두 <span class="math inline">\(p\)</span>이고 <span class="math inline">\(n\)</span>단계가 모두 성공해야 한다면</p>
+<p><span class="math display">\[
+P_{\text{system}}=p^n
+\]</span></p>
+<p>예를 들어 각 단계가 90% 성공해도 10단계가 모두 성공할 확률은</p>
+<p><span class="math display">\[
+0.9^{10}\approx0.35
+\]</span></p>
+<p>에 불과하다. 즉 <strong>개별 요소는 우수해도 연결된 필수 단계가 늘어나면 전체 성공률은 급격히 떨어질 수 있다.</strong></p>
+<p>또한 <span class="math inline">\(n\)</span>개의 요소가 서로 연결될 수 있는 쌍의 수는</p>
+<p><span class="math display">\[
+L=\frac{n(n-1)}{2}
+\]</span></p>
+<p>이므로, 요소 수가 늘수록 검토해야 할 관계와 조정의 가짓수도 빠르게 증가한다.</p>
+<p><strong>연결 증가 → 상호의존성 증가 → 실패·조정 경우의 수 증가 → 곱셈적 성능 저하 → 병목 발생</strong></p>
+<p>따라서 복잡한 시스템에서는 가치가 항상 가장 첨단 기술에만 생기는 것이 아니라, <strong>전체 시스템을 제약하는 희소한 병목요소를 해소하는 능력</strong>으로 이동한다. AI의 HBM·전력·냉각, 에너지 산업의 정유능력·물류 등이 그 예다.</p>
+<h2 id="공격자에게는-곱-방어자에게는-합">공격자에게는 곱, 방어자에게는 합</h2>
+<p>사이버보안의 다층방어는 같은 구조를 공격자와 방어자가 서로 다르게 보는 흥미로운 사례다.</p>
+<p>공격자는 여러 방어선을 <strong>모두</strong> 통과해야 최종적으로 침투에 성공한다. 각 방어선을 통과할 확률을 <span class="math inline">\(p_1,p_2,\dots,p_n\)</span>이라 하면, 독립이라는 단순화 아래 공격 성공확률은</p>
+<p><span class="math display">\[
+P(\text{Attack Success})
+=
+\prod_{i=1}^{n} p_i
+\]</span></p>
+<p>이다. 즉 공격자에게는 <strong>AND 구조</strong>, 곧 곱의 법칙이다.</p>
+<p>반대로 방어자는 여러 방어선 가운데 <strong>하나만</strong> 공격을 탐지하거나 차단해도 전체 방어에 성공할 수 있다. 각 방어선이 공격을 잡을 확률을 <span class="math inline">\(d_i\)</span>라 하면, 모든 방어선이 동시에 실패할 확률은</p>
+<p><span class="math display">\[
+\prod_{i=1}^{n}(1-d_i)
+\]</span></p>
+<p>이고, 따라서 적어도 하나가 공격을 잡을 확률은</p>
+<p><span class="math display">\[
+P(\text{Defense Success})
+=
+1-\prod_{i=1}^{n}(1-d_i)
+\]</span></p>
+<p>이다.</p>
+<p>두 방어선의 경우에는 합집합 공식으로</p>
+<p><span class="math display">\[
+P(A\cup B)
+=
+P(A)+P(B)-P(A)P(B)
+\]</span></p>
+<p>로 쓸 수 있다(독립 가정).</p>
+<p>예를 들어 두 방어선이 각각 70% 확률로 공격을 탐지한다면,</p>
+<p><span class="math display">\[
+0.7+0.7-(0.7)(0.7)=0.91
+\]</span></p>
+<p>이므로 전체 방어 성공확률은 91%가 된다.</p>
+<p>같은 구조를 한 줄로 쓰면 다음과 같다.</p>
+<blockquote>
+<p><strong>공격자: AND → 곱의 법칙 / 방어자: OR → 합집합의 법칙</strong></p>
+</blockquote>
+<p>즉 <strong>방어자의 OR가 공격자에게는 AND가 된다.</strong> 이것이 다층방어(Defense in Depth)의 확률적 직관이다. 현실에서는 방어수단 사이에 상관관계가 있으므로 완전한 독립 가정은 성립하지 않을 수 있지만, 기본 구조를 이해하는 데에는 유용한 모델이다.</p>
+<p>이 관점은 사이버보안뿐 아니라 방공망, 안전공학, 신뢰성공학에도 그대로 적용할 수 있다. 여러 개의 독립적·이질적 방어수단을 병렬로 배치하면 방어자는 선택지가 늘어나지만, 공격자는 통과해야 할 조건이 늘어난다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">곱의 법칙</span> — 같은 제목으로 만유인력의 법칙(F=Mm/r²)을 예로 곱의 법칙을 설명하는 자매 문서</li>
+<li><a href="%EB%A9%B1%ED%95%A8%EC%88%98%20%EB%B6%84%ED%8F%AC.html">멱함수 분포</a> — 곱의 법칙(승법 과정)이 만들어낼 수 있는 분포 형태와 조건</li>
+<li><a href="%EA%B3%B1%EC%85%88%20%EA%B3%BC%EC%A0%95%EA%B3%BC%20Kesten%20%EA%B3%BC%EC%A0%95.html">곱셈 과정과 Kesten 과정</a> — 순수 승법과 Kesten 과정의 차이 및 멱함수 꼬리의 성립 조건</li>
+<li><a href="%EC%96%91%EC%9D%98%20%EB%90%98%EB%A8%B9%EC%9E%84.html">양의 되먹임</a> — positive feedback과 곱의 과정(power law)의 관계</li>
+<li><a href="%EC%82%B0%EC%88%A0%ED%8F%89%EA%B7%A0%20vs%20%EA%B8%B0%ED%95%98%ED%8F%89%EA%B7%A0.html">산술평균 vs 기하평균</a> — 곱의 법칙이 지배하는 현실에서 기하평균이 더 타당하다는 논의</li>
+<li><a href="%ED%8F%89%EA%B7%A0%ED%99%94%EC%9D%98%20%ED%95%A8%EC%A0%95.html">평균화의 함정</a> — 곱의 법칙 관점에서 산술평균 접근의 오류를 다룸</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">기하평균</span></li>
+</ul>
+</main></body>
+</html>

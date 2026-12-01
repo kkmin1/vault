@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>코시분포와 파레토분포: 두꺼운 꼬리, 무한 분산, 중심극한정리</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="코시분포와-파레토분포-두꺼운-꼬리-무한-분산-중심극한정리">코시분포와 파레토분포: 두꺼운 꼬리, 무한 분산, 중심극한정리</h1>
+<h2 id="핵심-정리">핵심 정리</h2>
+<p><strong>독립성만으로 표본평균의 정규분포 수렴이 보장되지는 않는다.</strong> 독립·동일분포(i.i.d.) 표본의 고전적 중심극한정리에는 유한한 분산이 필요하다. 코시분포는 독립 표본에서도 평균과 분산이 정의되지 않으며, 표본평균의 분포가 원래 코시분포와 정확히 같다. 반면 파레토분포는 꼬리지수 α에 따라 평균·분산의 존재 여부가 달라진다. <strong>두꺼운 꼬리라는 사실 자체가 곧 무한 분산을 뜻하는 것은 아니다.</strong></p>
+<h2 id="중심극한정리의-정확한-조건">1. 중심극한정리의 정확한 조건</h2>
+<p>독립·동일분포 확률변수 <span class="math inline">\(X_1,\ldots,X_n\)</span>에 대해 <span class="math inline">\(E[X_i]=\mu\)</span>, <span class="math inline">\(0&lt;\mathrm{Var}(X_i)=\sigma^2&lt;\infty\)</span>라면</p>
+<p><span class="math display">\[
+\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\xrightarrow{d}N(0,1).
+\]</span></p>
+<p>이것은 충분조건을 제시하는 고전적 정리이다. 무한 분산이라고 해서 <em>어떠한 정규화에서도</em> 정규극한이 절대 불가능하다는 뜻은 아니다. 또한 독립성이 없어도 적절한 약한 의존성(혼합 조건 등) 아래에서는 중심극한정리가 성립할 수 있다. 강한 의존성이 반드시 코시분포를 낳는다는 법칙도 없다.</p>
+<h2 id="코시분포cauchy-독립이어도-표본평균이-좁아지지-않는다">2. 코시분포(Cauchy): 독립이어도 표본평균이 좁아지지 않는다</h2>
+<p>표준 코시분포의 밀도함수는</p>
+<p><span class="math display">\[
+f(x)=\frac{1}{\pi(1+x^2)},\qquad x\in\mathbb R.
+\]</span></p>
+<p>정규분포의 꼬리는 지수적으로 감소하지만 코시분포는 <span class="math inline">\(f(x)\sim 1/(\pi x^2)\)</span>이며,</p>
+<p><span class="math display">\[
+P(|X|&gt;x)\sim\frac{2}{\pi x}\quad (x\to\infty).
+\]</span></p>
+<p>코시분포에서는 기대값이 존재하지 않고 분산도 정의되지 않는다. 특히 독립인 <span class="math inline">\(X_i\sim\mathrm{Cauchy}(0,\gamma)\)</span>에 대해</p>
+<p><span class="math display">\[
+\frac{X_1+\cdots+X_n}{n}\overset{d}{=}X_1.
+\]</span></p>
+<p><strong>표본 수를 아무리 늘려도 표본평균의 분포는 원래 코시분포 그대로</strong>이다. 이는 코시분포가 안정분포(stable distribution, 안정지수 α=1)이기 때문이다. 코시분포와 같은 꼬리 감소 차수를 갖는 파레토(α=1)와 달리 코시는 좌우 대칭이고 평균은 부호가 상쇄되어 0이 되는 것이 아니라 수학적으로 존재하지 않는다.</p>
+<h2 id="파레토분포pareto-i-꼬리지수가-분산을-결정한다">3. 파레토분포(Pareto I): 꼬리지수가 분산을 결정한다</h2>
+<p>형상모수 <span class="math inline">\(\alpha&gt;0\)</span>, 하한 <span class="math inline">\(x_m&gt;0\)</span>일 때</p>
+<p><span class="math display">\[
+f(x)=\frac{\alpha x_m^\alpha}{x^{\alpha+1}},\qquad x\ge x_m,
+\]</span></p>
+<p><span class="math display">\[
+P(X&gt;x)=\left(\frac{x_m}{x}\right)^\alpha\quad (x\ge x_m).
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th>꼬리지수 α</th>
+<th>평균</th>
+<th>분산</th>
+<th>독립·동일분포의 고전적 CLT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(0&lt;\alpha\le1\)</span></td>
+<td>무한대</td>
+<td>유한한 분산 없음(통상 분산 미정의)</td>
+<td>적용 불가</td>
+</tr>
+<tr>
+<td><span class="math inline">\(1&lt;\alpha\le2\)</span></td>
+<td>유한</td>
+<td>무한대</td>
+<td>적용 불가</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\alpha&gt;2\)</span></td>
+<td>유한</td>
+<td>유한</td>
+<td>적용 가능</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\alpha&gt;1\)</span>에서 <span class="math inline">\(E[X]=\alpha x_m/(\alpha-1)\)</span>이고, <span class="math inline">\(\alpha&gt;2\)</span>에서</p>
+<p><span class="math display">\[
+\mathrm{Var}(X)=\frac{\alpha x_m^2}{(\alpha-1)^2(\alpha-2)}.
+\]</span></p>
+<p>일반적으로 파레토 분포의 <span class="math inline">\(k\)</span>차 적률은 <span class="math inline">\(k&lt;\alpha\)</span>일 때만 유한하다.</p>
+<h2 id="일반화-중심극한정리와-안정분포">4. 일반화 중심극한정리와 안정분포</h2>
+<ul>
+<li><span class="math inline">\(1&lt;\alpha&lt;2\)</span>의 파레토분포에서 표본합을 <span class="math inline">\(n^{1/\alpha}\)</span> 규모로 정규화하고 적절히 중심화하면, 정규분포가 아닌 α-안정분포로 수렴한다.</li>
+<li><span class="math inline">\(\alpha=2\)</span>인 파레토분포는 분산이 무한하지만, 통상적인 <span class="math inline">\(\sqrt n\)</span>보다 큰 <span class="math inline">\(\sqrt{n\log n}\)</span> 차수의 정규화로 정규극한을 얻을 수 있다. 따라서 ‘무한 분산이면 정규극한 자체가 불가능하다’는 단정은 틀리다.</li>
+<li><span class="math inline">\(\alpha&gt;2\)</span>인 파레토분포는 꼬리가 멱법칙임에도 유한 분산을 가지므로 고전적 중심극한정리가 적용된다.</li>
+<li>코시분포는 안정지수 1의 특수한 안정분포로, 표본평균이 정확히 원래의 코시분포와 같다.</li>
+</ul>
+<h2 id="복잡계금융위험에-대한-함의">5. 복잡계·금융위험에 대한 함의</h2>
+<p>멱법칙 꼬리는 극단적인 값의 발생 가능성을 정규분포보다 훨씬 크게 만들 수 있다. 따라서 금융수익률, 네트워크 크기, 사건 규모를 정규분포로 기계적으로 근사하면 극단위험을 과소평가할 가능성이 있다. 다만 <strong>실제 금융수익률이 코시분포를 따른다거나 분산이 반드시 무한하다는 주장은 별도 실증검증이 필요</strong>하다. 또한 단변량의 두꺼운 꼬리(fat tail)와 여러 변수가 동시에 극단화하는 꼬리의존성(tail dependence)은 서로 다른 개념이다.</p>
+<h2 id="기존-서술의-정정">기존 서술의 정정</h2>
+<p>‘코시분포가 정규분포로 가지 않는 원인은 독립성 위반’이라는 설명은 부정확하다. 코시 표본은 서로 독립이어도 정규분포로 수렴하지 않는다. 원인은 평균·분산의 비존재와 코시분포의 안정성이다. 또한 ‘독립된 표본을 무한히 모으면 모든 분포가 정규분포가 된다’는 문장에도 <strong>유한 분산 등 조건</strong>이 빠져 있다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%A4%91%EC%8B%AC%EA%B7%B9%ED%95%9C%EC%A0%95%EB%A6%AC.html">중심극한정리</a></li>
+<li><a href="%EC%BD%94%EC%89%AC%EB%B6%84%ED%8F%AC%2C%20%EB%A0%88%EB%B9%84%EB%B6%84%ED%8F%AC.html">코쉬분포, 레비분포</a></li>
+<li><a href="%EB%A9%B1%ED%95%A8%EC%88%98%20%EB%B6%84%ED%8F%AC.html">멱함수 분포</a></li>
+<li><a href="%EB%A7%A8%EB%8D%B8%EB%B8%8C%EB%A1%9C%ED%8A%B8%20%EA%B8%88%EC%9C%B5%EC%8B%9C%EC%9E%A5%20%EC%9D%B4%EB%A1%A0.html">맨델브로트 금융시장 이론</a></li>
+<li><a href="%ED%8F%89%EA%B7%A0%ED%99%94%EC%9D%98%20%ED%95%A8%EC%A0%95.html">평균화의 함정</a></li>
+<li><span class="pending" title="미공개 문서">fat tail</span></li>
+<li><span class="pending" title="미공개 문서">꼬리의존성</span></li>
+</ul>
+<h2 id="핵심-개념-허브-양방향">핵심 개념 허브 (양방향)</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">코시분포</span></li>
+<li><span class="pending" title="미공개 문서">파레토분포</span></li>
+<li><span class="pending" title="미공개 문서">안정분포</span></li>
+<li><span class="pending" title="미공개 문서">무한 분산</span></li>
+<li><span class="pending" title="미공개 문서">중심극한정리</span></li>
+<li><span class="pending" title="미공개 문서">fat tail</span></li>
+<li><span class="pending" title="미공개 문서">멱법칙</span></li>
+<li><span class="pending" title="미공개 문서">꼬리의존성</span></li>
+</ul>
+</main></body>
+</html>

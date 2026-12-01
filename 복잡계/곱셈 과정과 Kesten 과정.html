@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>곱셈 과정과 Kesten 과정</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="document-title">곱셈 과정과 Kesten 과정</h1><blockquote>
+<p>핵심: <strong>값을 반복해서 곱한다는 사실만으로 멱함수 분포가 만들어지는 것은 아니다.</strong> 순수한 무작위 곱셈은 흔히 로그정규분포를 설명하며, 특정한 하한·재주입·안정성 조건이 추가될 때 Kesten 유형의 정상상태 멱함수 꼬리가 나타날 수 있다.</p>
+</blockquote>
+<h2 id="출발점">1. 출발점</h2>
+<p>곱셈적 과정이 왜 멱함수 분포를 만드는가라는 질문에서 출발한다. 단순한 승법과 멱함수 분포가 성립하는 조건을 구별해야 한다.</p>
+<h2 id="순수한-곱셈-로그를-취하면-덧셈이-된다">2. 순수한 곱셈: 로그를 취하면 덧셈이 된다</h2>
+<p>개인의 자산, 기업 규모 등 어떤 크기를 <code>X_t</code>라고 하면 가장 단순한 무작위 성장 모형은 다음과 같다.</p>
+<p><span class="math display">\[X_{t+1}=A_tX_t,\quad A_t&gt;0.\]</span></p>
+<p>연속해서 적용하면 <code>X_t=X_0∏A_i</code>이다. 양변에 로그를 취하면 다음처럼 된다.</p>
+<p><span class="math display">\[\log X_t=\log X_0+\sum_{i=0}^{t-1}\log A_i.\]</span></p>
+<p><code>log A_i</code>들이 적절한 독립성·분산 조건을 충족한다면 중심극한정리에 따라 합의 분포가 정규분포에 가까워질 수 있다. 따라서 원래 크기 <code>X_t</code>는 로그정규분포에 가까워질 수 있다. <strong>'곱한다 → 무조건 멱법칙'은 성립하지 않는다.</strong> 독립이 깨지거나 성장률 분포가 두꺼운 꼬리를 가지는 경우에는 다른 결과도 가능하다.</p>
+<h2 id="무엇을-추가하면-멱함수-꼬리가-가능한가">3. 무엇을 추가하면 멱함수 꼬리가 가능한가</h2>
+<p>Kesten 유형의 과정은 다음과 같다.</p>
+<p><span class="math display">\[X_{t+1}=A_tX_t+B_t.\]</span></p>
+<p>여기서 <code>A_t</code>는 무작위 성장·축소 비율, <code>B_t</code>는 양의 유입이나 최저 수준을 유지하는 효과에 해당할 수 있다. <strong>추가 항 <code>B_t</code>를 붙이기만 하면 충분한 것이 아니다.</strong> 적절한 안정성, 분포 및 재주입 조건이 필요하다.</p>
+<p>대표적인 정규성 조건을 충족하는 모형에서 꼬리 지수 <code>κ&gt;0</code>는 다음 방정식으로 특징지을 수 있다.</p>
+<p><span class="math display">\[E[A^{\kappa}]=1.\]</span></p>
+<p>그러면 정상상태에서 충분히 큰 <code>x</code>에 대해 다음과 같은 꼬리가 나타날 수 있다.</p>
+<p><span class="math display">\[P(X&gt;x)\sim Cx^{-\kappa}.\]</span></p>
+<p>이 식은 모든 승법계에 보편적으로 적용되는 법칙이 아니라 <strong>Kesten 과정이 특정 수학적 가정을 충족할 때의 결과</strong>다.</p>
+<h2 id="경제경영학적으로-읽기">4. 경제·경영학적으로 읽기</h2>
+<p>기업의 성장이 일정한 비율로 거듭된다고 해도 대기업·중소기업의 규모 분포가 자동으로 멱법칙이 되는 것은 아니다. 시장 진입, 폐업, 최저 규모, 현금 유입, 부채 제한, 제도적 경계가 어떻게 작용하는지를 함께 봐야 한다.</p>
+<p>자산 분포도 마찬가지다. 투자 수익률의 반복적 곱셈, 가계별 유입, 지출·상속·파산 제도 등이 어떤 방식으로 결합하는지에 따라 분포는 달라진다. 이 모형 하나로 실제 국가의 부의 분포를 설명하거나 예측할 수는 없다.</p>
+<h2 id="다른-복잡계-개념과의-구분">5. 다른 복잡계 개념과의 구분</h2>
+<ul>
+<li><strong>곱셈 과정</strong>은 변수가 시간에 따라 어떻게 변하는지 설명하는 <em>과정</em>이다.</li>
+<li><strong>로그정규·멱함수 분포</strong>는 여러 개체의 크기가 어떤 빈도로 나타나는지 설명하는 <em>분포</em>다.</li>
+<li><strong>양의 되먹임</strong>은 큰 값이 추가적 성장에 유리해지는 <em>인과 구조</em>다. 피드백의 존재 자체가 멱함수 분포를 보장하지 않는다.</li>
+</ul>
+<p>따라서 '곱셈', '양의 되먹임', '멱법칙'을 동의어처럼 사용해서는 안 된다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EA%B3%B1%EC%9D%98%20%EB%B2%95%EC%B9%99.html">곱의 법칙</a> — 승법 과정에 대한 문제 제기</li>
+<li><a href="%EB%A9%B1%ED%95%A8%EC%88%98%20%EB%B6%84%ED%8F%AC.html">멱함수 분포</a> — 승법 과정이 만들어낼 수 있는 분포 중 하나</li>
+<li><a href="%EC%96%91%EC%9D%98%20%EB%90%98%EB%A8%B9%EC%9E%84.html">양의 되먹임</a> — 성장률의 내생적 변화와 피드백</li>
+<li><a href="%EC%82%B0%EC%88%A0%ED%8F%89%EA%B7%A0%20vs%20%EA%B8%B0%ED%95%98%ED%8F%89%EA%B7%A0.html">산술평균 vs 기하평균</a> — 시간에 따른 곱셈 성장률의 측정</li>
+<li><a href="%ED%8F%89%EA%B7%A0%ED%99%94%EC%9D%98%20%ED%95%A8%EC%A0%95.html">평균화의 함정</a> — 평균 하나만으로 분포를 판단할 때의 문제</li>
+<li><a href="%EB%B2%A4%ED%8F%AC%EB%93%9C%EC%9D%98%20%EB%B2%95%EC%B9%99.html">벤포드의 법칙</a> — 승법 성장 자료의 첫 자리 분포</li>
+</ul>
+<h2 id="참고-문헌">참고 문헌</h2>
+<ul>
+<li>Kesten, H. (1973), <em>Random Difference Equations and Renewal Theory for Products of Random Matrices</em>, Acta Mathematica 131, 207–248. (고전 연구)</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">멱법칙</span></li>
+<li><span class="pending" title="미공개 문서">기하평균</span></li>
+</ul>
+</main></body>
+</html>

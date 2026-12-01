@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>소수자 게임(minority game)</title>
+<link href="../article.css" rel="stylesheet"/>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="document-title">소수자 게임(minority game)</h1><p>소수자 게임(Minority Game)은 <span class="pending" title="미공개 문서">게임이론</span>(Game Theory)과 복잡계(Complex Systems)를 연결하는 대표적인 모형 중 하나입니다. 금융시장, 교통흐름, 사회적 선택 등 제한된 자원에 다수가 몰리면 불리하고, 소수가 선택하면 유리한 상황을 설명할 때 자주 쓰입니다.</p>
+<p>기본 개념 플레이어 수: 보통 홀수 N명. 각 플레이어는 동시에 두 가지 선택지 중 하나(예: A 또는 B, 1 또는 0)를 선택합니다.</p>
+<p>결과 규칙: 다수에 속한 사람은 패배하고, 소수에 속한 사람만 이득을 얻습니다.</p>
+<p>예: N=101, 60명이 A를 선택하면, 41명이 B를 선택한 쪽이 "소수자"가 되어 승리. 즉, 핵심 아이디어는 "다른 사람들이 많이 할 것 같은 선택을 피해야 한다"입니다.</p>
+<p>수학적/이론적 구조 반복 게임: 한 번의 선택으로 끝나는 게 아니라, 플레이어들은 반복적으로 게임에 참여하며 과거의 결과를 학습.</p>
+<p>정보 구조: 각 플레이어는 과거 몇 번의 결과(예: 최근 3번의 승리 쪽)를 기억하는 제한된 ‘기억 길이 m’를 가짐.</p>
+<p>전략: 플레이어는 이 m-길이 히스토리에 따라 A/B를 예측하는 전략을 보유.</p>
+<p>적응 학습: 매 라운드 후, 각 전략의 성과를 평가하고 가장 잘 맞는 전략을 업데이트.</p>
+<p>이 과정은 단순한 다수결과 달리 비선형적 진동, 집단 동조/분산 효과, 자기조직화 현상을 만들어냅니다.</p>
+<p>예) 금융시장 모형 매수자와 매도자가 균형을 이루어야 하는데, 다수가 몰리면 불리합니다.</p>
+<p>예: 모두가 매수하면 가격이 올라 손해를 보거나, 매도자가 소수일 때만 이익.</p>
+<p>교통 흐름 두 개의 길이 있을 때 대부분이 한쪽으로 몰리면 정체 발생, 소수의 길을 선택한 사람이 이득.</p>
+<p>리소스 경쟁 상황 <a href="%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.html">네트워크</a> 대역폭, 공공 자원 분배 등에서 “소수 쪽 선택이 합리적”일 때 설명 가능.</p>
+<p>특징적인 현상 임계 현상(Criticality): α = 2^m / N(가능한 과거 이력의 수 ÷ 참가자 수)이 임계값(약 0.34) 근처일 때 집단 변동성(σ²/N)이 가장 작고, 그보다 작으면 전략들이 동조해 변동성이 커짐(Challet &amp; Zhang 1997; Savit·Manuca·Riolo 1999).</p>
+<p>자기조직화(Self-organization): 플레이어들이 서로 협력하지 않더라도 집단적으로 어느 정도 균형 잡힌 분산 행동을 하게 됨.</p>
+<p>예측 불가능성: 모두가 소수 쪽을 노리므로 장기적으로는 완벽히 예측 불가능한 "복잡계적 카오스"가 형성.</p>
+<p>순수전략 내쉬균형이 아주 많이 존재한다. N이 홀수인 1회 게임에서 (N+1)/2명 대 (N−1)/2명으로 갈린 배치에서는 누구도 혼자 선택을 바꿔 이득을 볼 수 없기 때문이다. 다만 모두가 같은 전략을 쓰는 대칭 균형은 각자 1/2 확률로 고르는 <span class="pending" title="미공개 문서">혼합전략</span>뿐이다. 순수 균형이 없는 게임의 예는 동전 던지기(matching pennies)이고, 도로 통행 게임과 El Farol bar problem은 소수자 게임처럼 순수 균형이 많은 혼잡 게임이다.</p>
+<p>대세를 추종하는 다수편보다 소수편에 서는 것이 유리하다는 이론</p>
+<p>"좁은 문으로 들어가라"</p>
+<p><a class="uri" href="http://www.sisapress.com/news/articleView.html?idxno=95532">http://www.sisapress.com/news/articleView.html?idxno=95532</a></p>
+<p>예) 전문기술, 전문직, 고시 합격</p>
+<p><a class="uri" href="http://mobile.busan.com/view/busan/view.php?code=20090709000202">http://mobile.busan.com/view/busan/view.php?code=20090709000202</a></p>
+<p>예) 믿음은 공유하는 사람이 많으면 많을수록 실현 가능성이 높아진다고 하지만 주식시장은 정반대다. 모두의 의견이 일치하는 바로 그 순간이 전환점이 되고 변곡점이 되기 때문이다. 혹시라도 자신이 지나치게 낙관적인 군중심리에 빠진 것은 아닌지 냉정히 돌아보는 투자자세가 필요하다.</p>
+<figure>
+<img alt="1762392273278.2050977372.png" src="media/1762392273278.2050977372.png"/>
+<figcaption aria-hidden="true">1762392273278.2050977372.png</figcaption>
+</figure>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="Simply%20Complex.html#%EB%B3%B5%EC%A0%9C%EC%9E%90-%EB%8F%99%ED%95%99-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0">Simply Complex :: 복제자 동학 다시보기</a> — 게임이론과 진화적 동학을 다루는 관련 자료</li>
+<li><a href="%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.html">네트워크</a> — 이 문서가 언급하는 자원 경쟁/네트워크 대역폭 사례의 배경 개념</li>
+<li><span class="pending" title="미공개 문서">Mean-Field Game Theory</span> — 같은 소수자 게임(minority game)을 영문 자료로 더 자세히 다룬 자매 문서</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">창발</span></li>
+</ul>
+</main></body>
+</html>

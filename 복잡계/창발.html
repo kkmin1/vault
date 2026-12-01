@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>창발 — 다변수 비선형 동역학과 반복 피드백으로 보는 정의</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">복잡계</a></nav><h1 id="창발-다변수-비선형-동역학과-반복-피드백으로-보는-정의">창발 — 다변수 비선형 동역학과 반복 피드백으로 보는 정의</h1>
+<h2 id="문제의식">1. 문제의식</h2>
+<p>창발(emergence)은 복잡계 이론에서 매우 자주 사용되지만, 막상 정의하려고 하면 표현이 모호해지는 개념이다. 흔히 다음과 같이 설명된다.</p>
+<blockquote>
+<p>전체는 부분의 합보다 크다.</p>
+</blockquote>
+<p>또는</p>
+<blockquote>
+<p>개별 구성요소에는 없던 새로운 성질이 전체 수준에서 나타난다.</p>
+</blockquote>
+<p>이 설명들은 창발의 <strong>현상적 특징</strong>은 잘 묘사하지만, 왜 그런 일이 발생하는지 수학적으로 설명하지는 못한다. 무엇이 ‘새로운 성질’인지, 어느 정도 새로워야 창발인지, 단순한 집합적 결과와 창발을 어떻게 구분할 것인지도 분명하지 않다.</p>
+<p>이 문서는 창발을 별도의 신비한 현상으로 보지 않고, <strong>다수의 변수들이 비선형적으로 상호작용하며 그 결과가 반복적으로 다시 시스템에 피드백되는 동역학계에서 나타나는 거시적 패턴 형성</strong>으로 정의하는 관점을 정리한다.</p>
+<p>핵심 아이디어는 다음 한 줄로 압축할 수 있다.</p>
+<p><span class="math display">\[
+\boxed{\text{창발} = \text{다변수 비선형 상호작용} + \text{반복적 피드백} \rightarrow \text{거시적 패턴}}
+\]</span></p>
+<hr/>
+<h2 id="기존-창발-정의의-한계">2. 기존 창발 정의의 한계</h2>
+<h3 id="부분에는-없고-전체에-있다는-정의">2.1 “부분에는 없고 전체에 있다”는 정의</h3>
+<p>고전적인 창발 설명은 대체로 다음과 같다.</p>
+<p><span class="math display">\[
+\text{Parts} \rightarrow \text{Whole}
+\]</span></p>
+<p>그리고 전체 수준에서 개별 부분만으로는 보이지 않던 성질이 나타나면 이를 창발이라고 부른다.</p>
+<p>예를 들어 물 분자 하나에는 ‘온도’, ‘압력’, ‘난류’가 없지만 엄청나게 많은 물 분자가 상호작용하면 거시적으로 온도·압력·소용돌이 같은 현상이 나타난다.</p>
+<p>문제는 이 설명만으로는 <strong>어떤 수학적 과정이 새로운 거시적 성질을 만드는가</strong>가 빠져 있다는 점이다.</p>
+<h3 id="weak-emergence">2.2 Weak emergence</h3>
+<p>약한 창발(weak emergence)은 미시적 규칙을 알고 있더라도 거시적 결과를 얻기 위해 시스템을 실제로 반복 실행해야 하는 경우를 강조한다.</p>
+<p><span class="math display">\[
+\mathbf{x}_{t+1}=F(\mathbf{x}_t)
+\]</span></p>
+<p>규칙은 알고 있지만, 먼 미래 상태를 간단한 닫힌식으로 건너뛰어 계산하기 어렵고 실제 반복 계산이 필요하다는 것이다.</p>
+<p>이 정의는 <strong>계산적 비축약성(computational irreducibility)</strong>을 잘 포착하지만, 왜 그런 비축약성이 나타나는지 자체를 설명하는 정의는 아니다.</p>
+<h3 id="정보이론적인과적-창발">2.3 정보이론적·인과적 창발</h3>
+<p>최근에는 거시변수가 미시변수보다 미래 상태를 더 잘 설명하거나 예측할 경우 창발이라고 정의하려는 시도도 있다.</p>
+<p><span class="math display">\[
+M=g(X_1,X_2,\ldots,X_n)
+\]</span></p>
+<p>거시변수 <span class="math inline">\(M\)</span>이 미래 상태에 대해 개별 변수들의 단순한 합보다 더 많은 정보를 제공한다면 이를 창발적이라고 보는 방식이다.</p>
+<p>이 접근은 창발을 측정 가능한 대상으로 만든다는 장점이 있다. 그러나 이것 역시 창발이 <strong>어떻게 생성되는가</strong>보다는 생성된 뒤 나타나는 정보구조를 측정하는 데 가깝다.</p>
+<p>따라서 기존의 여러 정의는 창발의 결과나 특징을 묘사하는 데는 유용하지만, 생성 메커니즘을 가장 간결하게 표현하지는 못한다.</p>
+<hr/>
+<h2 id="창발을-비선형-다변수-동역학으로-정의하기">3. 창발을 비선형 다변수 동역학으로 정의하기</h2>
+<h3 id="단순한-비선형-함수만으로는-부족하다">3.1 단순한 비선형 함수만으로는 부족하다</h3>
+<p>예를 들어</p>
+<p><span class="math display">\[
+y=x^2
+\]</span></p>
+<p>또는</p>
+<p><span class="math display">\[
+y=x_1^2+x_2^2
+\]</span></p>
+<p>도 비선형 함수이지만, 이를 일반적으로 창발이라고 부르지는 않는다.</p>
+<p>창발에서 중요한 것은 단순히 ‘비선형’이라는 사실이 아니라 <strong>여러 변수들이 서로 영향을 주며, 그 결과가 시간에 따라 다시 입력으로 들어가는 구조</strong>이다.</p>
+<p>따라서 창발을 표현하는 기본형은 하나의 정적 함수보다는 다음과 같은 동역학계가 더 적절하다.</p>
+<p><span class="math display">\[
+\boxed{\mathbf{x}_{t+1}=F(\mathbf{x}_t)}
+\]</span></p>
+<p>여기서</p>
+<p><span class="math display">\[
+\mathbf{x}_t=(x_1(t),x_2(t),\ldots,x_n(t))
+\]</span></p>
+<p>이며 각 변수의 다음 상태는 다른 변수들의 현재 상태에 의존한다.</p>
+<p><span class="math display">\[
+x_i(t+1)=F_i(x_1(t),x_2(t),\ldots,x_n(t))
+\]</span></p>
+<p>이것이 창발을 이해하는 핵심 수학 구조다.</p>
+<hr/>
+<h2 id="왜-다변수가-중요한가">4. 왜 ‘다변수’가 중요한가</h2>
+<p>로지스틱 맵처럼</p>
+<p><span class="math display">\[
+x_{t+1}=r x_t(1-x_t)
+\]</span></p>
+<p>하나의 변수만으로도 비선형성, 주기배가, 카오스 같은 복잡한 현상이 나타날 수 있다. 그러나 우리가 사회·생명·뇌·AI에서 말하는 창발은 보통 이것보다 더 강한 의미를 가진다.</p>
+<p>그 핵심은 <strong>다수의 구성요소가 서로 영향을 주는 상호작용</strong>이다.</p>
+<p><span class="math display">\[
+(x_1,x_2,\ldots,x_n)
+\]</span></p>
+<p>각 변수는 독립적으로 움직이지 않고 다른 변수들의 상태에 따라 자신의 효과가 달라진다.</p>
+<p>선형계라면</p>
+<p><span class="math display">\[
+y=a_1x_1+a_2x_2+\cdots+a_nx_n
+\]</span></p>
+<p>으로 각 부분의 효과를 분해해 합할 수 있다.</p>
+<p>하지만 창발적 시스템에서는 일반적으로</p>
+<p><span class="math display">\[
+y=F(x_1,x_2,\ldots,x_n)
+\]</span></p>
+<p>이며</p>
+<p><span class="math display">\[
+F(x_1+x_2)\neq F(x_1)+F(x_2)
+\]</span></p>
+<p>이다.</p>
+<p>특히 변수 간 상호작용은 교차미분으로 표현할 수 있다.</p>
+<p><span class="math display">\[
+\frac{\partial^2 F}{\partial x_i\partial x_j}\neq 0
+\]</span></p>
+<p>이는 <span class="math inline">\(x_i\)</span>의 효과가 <span class="math inline">\(x_j\)</span>의 값에 따라 달라진다는 의미다.</p>
+<p>따라서 시스템 전체의 결과를 각 변수의 독립적 효과를 더하는 방식으로는 설명할 수 없게 된다.</p>
+<p>이것이 ‘전체는 부분의 합보다 크다’는 오래된 표현의 보다 구체적인 수학적 의미라고 볼 수 있다.</p>
+<hr/>
+<h2 id="피드백이-핵심인-이유">5. 피드백이 핵심인 이유</h2>
+<p>창발은 정적인 다변수 함수보다 <strong>폐쇄형 피드백 루프</strong>에서 더 잘 이해된다.</p>
+<p><span class="math display">\[
+\mathbf{x}_t
+\rightarrow
+\mathbf{x}_{t+1}
+\rightarrow
+\mathbf{x}_{t+2}
+\rightarrow
+\cdots
+\]</span></p>
+<p>한 시점의 출력이 다음 시점의 입력이 된다.</p>
+<p>따라서 한 번 발생한 변화가 끝나는 것이 아니라 다시 시스템을 변화시키고, 그 변화가 다시 새로운 변화를 만든다.</p>
+<p><span class="math display">\[
+\text{상태}
+\rightarrow
+\text{상호작용}
+\rightarrow
+\text{결과}
+\rightarrow
+\text{새로운 상태}
+\rightarrow
+\text{재상호작용}
+\]</span></p>
+<p>이를 반복하면 작은 차이가 누적·증폭되기도 하고, 반대로 안정된 패턴으로 수렴하기도 한다.</p>
+<p>따라서 창발의 핵심 구성요소는 다음과 같이 정리할 수 있다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{Many Variables}
++
+\text{Nonlinearity}
++
+\text{Interaction}
++
+\text{Feedback}
++
+\text{Iteration}
+}
+\]</span></p>
+<p>그리고 그 결과로</p>
+<p><span class="math display">\[
+\boxed{
+\text{Emergent macroscopic pattern}
+}
+\]</span></p>
+<p>이 나타난다.</p>
+<hr/>
+<h2 id="제안하는-창발의-정의">6. 제안하는 창발의 정의</h2>
+<p>이 문서에서 사용하는 창발의 정의는 다음과 같다.</p>
+<blockquote>
+<p><strong>창발은 다수의 변수들이 비선형적으로 상호작용하고, 그 결과가 반복적으로 시스템에 피드백되는 동역학계에서 새로운 거시적 패턴 또는 질서가 형성되는 현상이다.</strong></p>
+</blockquote>
+<p>수식으로 압축하면</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf{x}_{t+1}=F(\mathbf{x}_t),\qquad \mathbf{x}\in\mathbb{R}^n
+}
+\]</span></p>
+<p>이며, <span class="math inline">\(F\)</span>는 변수 간 상호작용을 포함하는 비선형 함수다.</p>
+<p>거시적 관측량 <span class="math inline">\(M\)</span>을</p>
+<p><span class="math display">\[
+M_t=G(\mathbf{x}_t)
+\]</span></p>
+<p>라고 하면, 반복되는 미시적 상호작용을 통해 <span class="math inline">\(M_t\)</span>에서 안정된 패턴, 임계전환, 집단행동, 자기조직화 등이 나타나는 것을 창발이라고 본다.</p>
+<p>영어로 가장 압축하면 다음과 같다.</p>
+<blockquote>
+<p><strong>Emergence is macroscopic pattern formation generated by multivariate nonlinear interactions under recurrent feedback.</strong></p>
+</blockquote>
+<p>이 정의의 장점은 창발을 신비한 별도 원리로 가정하지 않고, <strong>비선형 동역학의 결과</strong>로 설명한다는 데 있다.</p>
+<hr/>
+<h2 id="예측-불가능성과-창발">7. 예측 불가능성과 창발</h2>
+<p>비선형계에서는 개별 변수의 효과를 단순하게 더할 수 없다.</p>
+<p><span class="math display">\[
+F(x_1,x_2,\ldots,x_n)
+\]</span></p>
+<p>에서 변수들이 서로 영향을 주기 때문에 작은 변화도 예상 밖의 결과를 만들 수 있다.</p>
+<p>또한 피드백이 반복되면 초기의 미세한 차이가 시간이 지나면서 크게 증폭될 수 있다.</p>
+<p>카오스계에서는 이를 흔히</p>
+<p><span class="math display">\[
+|\Delta x(t)|\approx|\Delta x(0)|e^{\lambda t},\qquad \lambda&gt;0
+\]</span></p>
+<p>로 표현한다.</p>
+<p>그러나 여기서 중요한 것은</p>
+<p><span class="math display">\[
+\boxed{\text{예측 불가능} \neq \text{무작위}}
+\]</span></p>
+<p>라는 점이다.</p>
+<p>시스템의 규칙 자체는 결정론적일 수 있다.</p>
+<p><span class="math display">\[
+\mathbf{x}_{t+1}=F(\mathbf{x}_t)
+\]</span></p>
+<p>그럼에도 장기 결과를 실질적으로 예측하기 어려울 수 있다.</p>
+<p>즉</p>
+<p><span class="math display">\[
+\boxed{\text{법칙은 단순하지만 결과는 예측하기 어렵다}}
+\]</span></p>
+<p>는 것이 복잡계의 중요한 특징이다.</p>
+<hr/>
+<h2 id="임계점과-상전이">8. 임계점과 상전이</h2>
+<p>비선형 시스템에서는 입력이 조금 변한다고 출력도 항상 조금씩 변하는 것이 아니다.</p>
+<p>어느 범위에서는 거의 같은 상태를 유지하다가 임계값을 넘는 순간 전혀 다른 거시적 상태로 전환될 수 있다.</p>
+<p><span class="math display">\[
+A\rightarrow A\rightarrow A\rightarrow \boxed{B}
+\]</span></p>
+<p>이러한 임계전환은 상전이(phase transition), tipping point, bifurcation 등과 연결된다.</p>
+<p>창발은 따라서 단순히 ‘복잡한 결과’만을 의미하지 않는다. 다변수 비선형 피드백계가 어느 임계조건에서 <strong>새로운 거시적 질서로 재조직되는 현상</strong>도 중요한 창발의 형태다.</p>
+<hr/>
+<h2 id="프랙탈과의-관계">9. 프랙탈과의 관계</h2>
+<p>프랙탈은 단순한 생성규칙을 반복함으로써 매우 복잡한 구조가 만들어질 수 있음을 보여준다.</p>
+<p>예를 들어 망델브로 집합은</p>
+<p><span class="math display">\[
+z_{n+1}=z_n^2+c
+\]</span></p>
+<p>라는 매우 간단한 반복식에서 나온다.</p>
+<p><span class="math display">\[
+\text{Simple rule}+\text{Iteration}\rightarrow\text{Complex structure}
+\]</span></p>
+<p>이라는 점에서 프랙탈은 창발과 동일한 철학적 방향을 가진다.</p>
+<p>그러나 프랙탈의 핵심은 자기유사성(self-similarity)과 스케일 구조인 반면, 창발은 반드시 자기유사성을 필요로 하지 않는다.</p>
+<p>따라서 프랙탈은 창발 그 자체라기보다는 <strong>단순한 규칙의 반복이 복잡한 구조를 생성할 수 있다는 대표적 사례</strong>로 보는 것이 정확하다.</p>
+<hr/>
+<h2 id="자연계와-통일이론의-관점">10. 자연계와 통일이론의 관점</h2>
+<p>자연을 아래 방향으로 환원하면 점점 적은 종류의 기본 구성요소와 법칙으로 접근한다.</p>
+<p><span class="math display">\[
+\text{거시세계}
+\rightarrow
+\text{분자}
+\rightarrow
+\text{원자}
+\rightarrow
+\text{전자·원자핵}
+\rightarrow
+\text{쿼크·렙톤·게이지 보손}
+\]</span></p>
+<p>아인슈타인의 통일장이론을 비롯한 물리학의 통일이론적 전통은 복잡해 보이는 자연현상을 소수의 근본 법칙으로 설명하려는 시도였다.</p>
+<p>이 방향은</p>
+<p><span class="math display">\[
+\text{복잡한 현상}\rightarrow\text{근본 법칙}
+\]</span></p>
+<p>으로 내려가는 과정이다.</p>
+<p>반면 복잡계 이론은 반대 방향을 묻는다.</p>
+<p><span class="math display">\[
+\text{근본적이고 단순한 규칙}
+\rightarrow
+\text{반복과 상호작용}
+\rightarrow
+\text{복잡한 거시세계}
+\]</span></p>
+<p>따라서 통일이론과 복잡계는 서로 반대되는 것이 아니라 자연의 양쪽 방향을 바라본다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{Simple fundamental rules}
+\xrightarrow{\text{interaction + feedback + iteration}}
+\text{Complex universe}
+}
+\]</span></p>
+<hr/>
+<h2 id="뇌와-언어">11. 뇌와 언어</h2>
+<p>언어는 겉으로 보면 단어가 시간순으로 나열되는 1차원 시퀀스다.</p>
+<p><span class="math display">\[
+w_1,w_2,w_3,\ldots,w_t
+\]</span></p>
+<p>그러나 인간의 뇌 내부에서는 수많은 뉴런이 동시에 상호작용한다.</p>
+<p><span class="math display">\[
+\mathbf{x}_t=(x_1,x_2,\ldots,x_n)
+\]</span></p>
+<p>따라서 겉으로 관찰되는 선형적 문장 순서가 뇌 내부 계산도 선형이라는 의미는 아니다.</p>
+<p>오히려 언어 경험의 반복을 통해</p>
+<p><span class="math display">\[
+\text{경험}
+\rightarrow
+\text{통계적 패턴}
+\rightarrow
+\text{chunk}
+\rightarrow
+\text{추상화}
+\rightarrow
+\text{문법적 질서}
+\]</span></p>
+<p>가 형성될 수 있다.</p>
+<p>이 관점에서는 문법이 언어를 먼저 만들어내는 것이 아니라, 반복되는 언어 사용 속에서 문법적 구조가 창발할 가능성을 생각할 수 있다.</p>
+<p>역사적으로 말이 먼저 존재했고, 문법은 그 뒤에 언어에 반복적으로 나타나는 구조를 추상화한 것이다. 더 깊은 논점은 인간에게 어느 정도의 선천적 구조가 필요하며, 어느 정도까지 경험과 반복학습만으로 문법적 질서가 형성될 수 있는가이다.</p>
+<hr/>
+<h2 id="llm과-딥러닝">12. LLM과 딥러닝</h2>
+<p>LLM 역시 입력과 출력은 선형적인 토큰 시퀀스다.</p>
+<p><span class="math display">\[
+x_1,x_2,\ldots,x_n
+\]</span></p>
+<p>그러나 내부 표현은 단순한 1차원 선형공간이 아니다.</p>
+<p>각 레이어에서</p>
+<p><span class="math display">\[
+h^{(\ell+1)}=F_\ell(h^{(\ell)})
+\]</span></p>
+<p>와 같은 변환이 반복되고, attention, activation, normalization 등 비선형 또는 문맥의존 연산이 축적된다.</p>
+<p>전체 모델은</p>
+<p><span class="math display">\[
+F=F_L\circ F_{L-1}\circ\cdots\circ F_1
+\]</span></p>
+<p>이라는 고차원 합성함수로 볼 수 있다.</p>
+<p>따라서</p>
+<p><span class="math display">\[
+\boxed{
+\text{선형 token input}
+\rightarrow
+\text{고차원 비선형 내부표현}
+\rightarrow
+\text{선형 token output}
+}
+\]</span></p>
+<p>이라는 구조가 된다.</p>
+<p>LLM의 학습 목표는 겉으로 보면 다음 토큰 예측이라는 매우 단순한 목적함수다.</p>
+<p><span class="math display">\[
+\min_\theta -\sum_t \log P_\theta(x_t\mid x_{&lt;t})
+\]</span></p>
+<p>하지만 이 학습이 방대한 데이터와 파라미터 공간에서 반복되면 내부에서 문법, 의미, 개념관계, 추론패턴 같은 복잡한 표현구조가 만들어진다.</p>
+<p>따라서 “LLM은 단지 next-token predictor일 뿐이다”라는 말은 계산 목적을 기술하는 데는 맞지만, <strong>그 과정에서 어떤 내부 구조가 형성되는지를 설명하지 못한다.</strong></p>
+<p>이는 인간을 “전기화학적 신호를 교환하는 뉴런들의 집합일 뿐이다”라고 말하는 것과 비슷하다. 미시적 설명은 맞지만 거시적 조직화와 창발을 설명하지 않는다.</p>
+<hr/>
+<h2 id="ai-학습을-피드백-복잡계로-보기">13. AI 학습을 피드백 복잡계로 보기</h2>
+<p>AI 학습 과정은 전형적인 폐쇄형 피드백 루프로 표현할 수 있다.</p>
+<p><span class="math display">\[
+\text{출력}
+\rightarrow
+\text{오차 평가}
+\rightarrow
+\text{gradient/verifier/reward}
+\rightarrow
+\text{parameter update}
+\rightarrow
+\text{새 출력}
+\]</span></p>
+<p>이를 반복하면 모델의 상태공간 자체가 계속 변화한다.</p>
+<p>최근 AI 개발에서 중요한 trial &amp; error, verifier, reinforcement learning, agent feedback loop 역시 같은 구조다.</p>
+<p><span class="math display">\[
+\text{행동}
+\rightarrow
+\text{환경 반응}
+\rightarrow
+\text{평가}
+\rightarrow
+\text{학습}
+\rightarrow
+\text{새 행동}
+\]</span></p>
+<p>즉 AI의 성능 향상을 단순히 ‘더 많은 규칙을 사람이 넣는 과정’으로 보기보다는</p>
+<p><span class="math display">\[
+\boxed{
+\text{경험}+\text{상호작용}+\text{반복적 피드백}
+\rightarrow
+\text{복잡한 능력의 창발}
+}
+\]</span></p>
+<p>로 볼 수 있다.</p>
+<hr/>
+<h2 id="경제사회-시스템">14. 경제·사회 시스템</h2>
+<p>경제와 사회 역시 다변수 비선형 피드백 시스템의 전형적인 사례다.</p>
+<p>예를 들어</p>
+<p><span class="math display">\[
+\text{가격}
+\rightarrow
+\text{수요}
+\rightarrow
+\text{생산}
+\rightarrow
+\text{고용·소득}
+\rightarrow
+\text{다시 수요}
+\rightarrow
+\text{가격}
+\]</span></p>
+<p>처럼 하나의 변수는 동시에 결과이면서 다음 단계의 원인이 된다.</p>
+<p>금융시장에서는</p>
+<p><span class="math display">\[
+\text{가격 상승}
+\rightarrow
+\text{기대 상승}
+\rightarrow
+\text{매수 증가}
+\rightarrow
+\text{가격 추가 상승}
+\]</span></p>
+<p>같은 positive feedback이 나타날 수 있다.</p>
+<p>반대로 가격 하락이 담보가치 하락, 강제매도, 추가 가격하락을 일으키는 음의 방향의 자기강화 루프도 존재한다.</p>
+<p>따라서 경제·사회 현상을 단일한 원인이나 선형모형으로 설명하기 어려운 이유도 같다.</p>
+<p><span class="math display">\[
+\boxed{\text{원인과 결과가 서로 다시 원인이 된다}}
+\]</span></p>
+<p>이 구조가 있기 때문이다.</p>
+<hr/>
+<h2 id="창발과-예측의-한계">15. 창발과 예측의 한계</h2>
+<p>이 관점에서 창발적 시스템을 예측하기 어려운 이유는 단순한 ‘복잡성’ 때문이 아니다.</p>
+<p>첫째, 변수의 수가 많다.</p>
+<p>둘째, 변수 간 효과가 비선형이다.</p>
+<p>셋째, 상호작용의 결과가 다시 입력으로 들어간다.</p>
+<p>넷째, 임계점 근처에서는 작은 변화가 질적으로 다른 결과를 만들 수 있다.</p>
+<p>따라서</p>
+<p><span class="math display">\[
+\text{A의 효과}+\text{B의 효과}+\text{C의 효과}
+\]</span></p>
+<p>를 각각 계산한 뒤 더하는 방식으로는 전체 시스템을 충분히 예측하기 어렵다.</p>
+<p>창발적 시스템은 보통</p>
+<p><span class="math display">\[
+\boxed{\text{관계 자체가 변수만큼 중요하다}}
+\]</span></p>
+<p>는 특징을 가진다.</p>
+<p>즉 무엇이 존재하는가뿐 아니라 <strong>무엇이 무엇과 어떻게 연결되어 있는가</strong>가 결과를 결정한다.</p>
+<hr/>
+<h2 id="최종-정리">16. 최종 정리</h2>
+<p>창발을 다음처럼 이해하면 복잡계의 여러 개념을 하나의 틀로 묶을 수 있다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{다수의 변수}
++\text{비선형 상호작용}
++\text{반복}
++\text{피드백}
+\rightarrow
+\text{거시적 질서의 형성}
+}
+\]</span></p>
+<p>즉 창발은 별도의 신비한 힘이 아니라 <strong>다변수 비선형 피드백 동역학이 만들어내는 거시적 결과</strong>다.</p>
+<p>이 정의를 중심으로 보면 프랙탈, 카오스, 상전이, 자기조직화, 뇌, 언어, 경제, 사회, AI를 서로 완전히 별개의 현상으로 볼 필요가 없다.</p>
+<p>모두 정도의 차이는 있지만 다음의 공통 구조를 가진다.</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf{x}_{t+1}=F(\mathbf{x}_t)
+}
+\]</span></p>
+<p>여기서 중요한 것은 <span class="math inline">\(F\)</span>가 단순한 선형함수가 아니라 <strong>다수 변수의 상호의존성을 포함한 비선형 함수</strong>라는 점이며, 이 변환이 한 번으로 끝나지 않고 반복적으로 자기 자신에게 되돌아간다는 점이다.</p>
+<p>이를 가장 간결하게 표현하면 다음과 같다.</p>
+<blockquote>
+<p><strong>창발은 다변수 비선형 상호작용이 반복적 피드백을 거치면서 거시적 질서를 만들어내는 현상이다.</strong></p>
+</blockquote>
+<p>그리고 이 정의는 자연계뿐 아니라 현대 AI를 이해하는 데에도 유용하다. 단순한 미시 규칙이 반복되고 상호작용한다고 해서 결과까지 단순할 필요는 없다. 오히려 <strong>단순한 규칙과 복잡한 결과가 동시에 존재할 수 있다는 사실</strong>이 복잡계와 창발의 핵심이다.</p>
+</main></body>
+</html>
