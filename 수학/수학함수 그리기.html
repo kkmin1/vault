@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>수학함수 그리기</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">수학</a></nav><h1 id="document-title">수학함수 그리기</h1><p>수학 함수를 입력하면 그래프를 그리는 html 파일을 만든다. 수학식은 LaTeX로 표기한다. 수학 함수 그래프는 chart.js로 그린다.(캔버스 크기는 <span class="math inline">\(800\times800\)</span>) 그래프는 연결선으로 표시되게 한다.(선 내부에 ㅇ과 같은 것이 보이지 않게 그린다.) 분수식의 경우 점근선이 있으면 점선으로 그린다. 점근선이 있는 함수를 그릴 때는 점근선이 <span class="math inline">\(x\)</span> 좌표보다 큰 부분과 점근선의 <span class="math inline">\(x\)</span> 좌표보다 작은 부분으로 나누어서 그려라 그래프 그릴 때 계산 단위(step)는 <span class="math inline">\(0.01\)</span> 단위로 끊어서 계산하여 그린다. <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>축을 그래프와 다른 색으로 그린다.(화살표 표시를 한다.) 눈금 표시는 하지 않는다.</p>
+<h2 id="입력-항목">입력 항목</h2>
+<p>수식 입력란 두개(한개만 입력하면 한개만 그려지게 함). <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> 각각 범위 최대/최소 입력란. 따라서 총입력란은 6개 수식 입력란 밑에 <span class="math inline">\(\frac1x\)</span>, <span class="math inline">\(\tan x\)</span>, <span class="math inline">\(x^2-4x+7\)</span> 등 입력예를 표기한다.</p>
+<h2 id="라벨링">라벨링</h2>
+<p><span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>축 표기. <span class="math inline">\((0,0)\)</span>좌표 <span class="math inline">\(0\)</span>으로 표기. <span class="math inline">\(y\)</span>와 <span class="math inline">\(x\)</span>축과 교점이 있다면 이 값을 표기</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="graph-sketching.html">미분없이 그래프 개형 그리기</a> — 함수 그래프를 그릴 때 점근선, 교점, 극한을 먼저 파악하는 절차</li>
+</ul>
+</main></body>
+</html>

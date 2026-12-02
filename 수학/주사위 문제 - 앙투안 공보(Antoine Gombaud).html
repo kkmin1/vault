@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>주사위 문제 - 앙투안 공보(Antoine Gombaud)</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">수학</a></nav><h1 id="document-title">주사위 문제 - 앙투안 공보(Antoine Gombaud)</h1><p>파스칼은 절친한 친구이자 기사, 도박사인 드 메레 de Mere(본명 앙투안 공보)에게서 다음과 같은 편지를 받는다. “친애하는 파스칼에게, 나는 심각한 문제에 봉착했네. 실력이 비슷한 A와 B가 각각 32피스톨(화폐 단위)을 걸고 게임을 했어. 총 5판에 3판을 이기면 64피스톨을 모두 가지기로 했지. 그런데 A가 2판, B가 1판을 이긴 상황에서 일이 생겨 게임을 그만뒀어. 다시 돈을 반씩 나누면 2판이나 이긴 A가 너무 억울할 것 같고, A에게 64피스톨을 다 주면 B가 앞으로 이길 수도 있으니 공평하지 않은 듯하네. 어떻게 해야 공평할까?”</p>
+<h2 id="문제">문제</h2>
+<p>두 개의 주사위를 동시에 던져 모두 6이 나오면 승리하는 게임이 있다면 몇 번을 던지는 것으로 하는 것이 유리할까? 즉 1/2이 넘을까?</p>
+<h2 id="풀이">풀이</h2>
+<p>1회 시행 시 <span class="math inline">\((6, 6)\)</span>이 나오지 않을 확률:</p>
+<p><span class="math display">\[
+1 - \frac{1}{6^2} = \frac{35}{36}
+\]</span></p>
+<p>곱의 법칙에 의해 <span class="math inline">\(n\)</span>번 시행 시의 실패 확률:</p>
+<p><span class="math display">\[
+\left(\frac{35}{36}\right)^n
+\]</span></p>
+<p><span class="math inline">\(n\)</span>번 시행 시 적어도 한 번 <span class="math inline">\((6,6)\)</span>이 나올 확률:</p>
+<p><span class="math display">\[
+1 - \left(\frac{35}{36}\right)^n
+\]</span></p>
+<p>이것이 <span class="math inline">\(\frac12\)</span>보다 커야 하므로</p>
+<p><span class="math display">\[
+1 - \left(\frac{35}{36}\right)^n &gt; \frac12
+\]</span></p>
+<p>정리하면</p>
+<p><span class="math display">\[
+\left(\frac{35}{36}\right)^n &lt; \frac12
+\]</span></p>
+<p><span class="math display">\[
+n &gt; \log_{\frac{35}{36}}\left(\frac12\right) \approx 24.60509
+\]</span></p>
+<p>따라서 자연수 n의 최솟값은 25</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EB%8F%99%EA%B2%BD%EB%8C%80%2054%EB%85%84%20%EB%AC%B8%EC%A0%9C.html">동경대 54년 문제</a> — 치환을 통해 조건의 범위를 구하는 문제 풀이형 문서</li>
+</ul>
+</main></body>
+</html>

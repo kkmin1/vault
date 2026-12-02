@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>선거 승리 비율</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">수학</a></nav><h1 id="document-title">선거 승리 비율</h1><p>A, B 두 후보가 있다. A 후보는 모종의 이유로 득표수의 30% 감점을 받는다. B 후보는 여성 가산점으로 득표수의 25% 가산점을 받는다. A, B 두 후보만 있다고 할 때 A 후보가 B 후보보다 득표수에서 앞서 승리할 수 있는 득표율은 얼마일까?</p>
+<h2 id="계산">계산</h2>
+<p>A 후보의 득표율을 <span class="math inline">\(a\)</span>, B 후보의 득표율을 <span class="math inline">\(b\)</span>라 하면 양 후보의 득표율을 합치면 <span class="math inline">\(100\%\)</span>가 되어야 하므로</p>
+<p><span class="math display">\[
+a + b = 100
+\]</span></p>
+<p>A는 득표율의 <span class="math inline">\(30\%\)</span>를 감점 받으므로 A의 판정기준 득표율은 <span class="math inline">\(0.7a\)</span>이고, B는 득표율의 <span class="math inline">\(25\%\)</span>를 가산 받으므로 B의 판정기준 득표율은 <span class="math inline">\(1.25b\)</span>입니다. 따라서 A가 B를 이기려면</p>
+<p><span class="math display">\[
+0.7a \ge 1.25b
+\]</span></p>
+<p>커트라인을 알면 되므로 <span class="math inline">\(0.7a = 1.25b\)</span>로 놓고 연립하면</p>
+<p><span class="math display">\[
+\begin{aligned}
+a+b &amp;= 100 \\
+0.7a &amp;= 1.25b
+\end{aligned}
+\qquad\Rightarrow\qquad
+a \approx 64.1
+\]</span></p>
+<p>즉 A가 전체 투표자의 약 64.1% 이상을 얻어야 당선 가능하다.</p>
+<p><span class="math display">\[
+\begin{aligned}
+a+b &amp;= 100 \\
+0.7a &amp;= 1.25b \\
+0.7a &amp;= 1.25(100-a) \\
+1.95a &amp;= 125 \\
+a &amp;= \frac{125}{1.95} \approx 64.1
+\end{aligned}
+\]</span></p>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">선거와 투표</span></li>
+</ul>
+</main></body>
+</html>

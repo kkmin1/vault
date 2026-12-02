@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>빠른 루트 계산법</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">수학</a></nav><h1 id="document-title">빠른 루트 계산법</h1><p>제곱근을 빠르게 어림하는 방법은 완전제곱수 근처에서의 선형근사, 바빌로니아식 반복법, 기하적 면적 해석으로 나눠 볼 수 있다.</p>
+<h2 id="선형근사">선형근사</h2>
+<p><span class="math inline">\(\sqrt{x}\)</span>를 <span class="math inline">\(x\)</span>로 미분하면 <span class="math inline">\(\frac{1}{2\sqrt{x}}\)</span>임을 이용해 적당한 제곱수 <span class="math inline">\(a\)</span>에 대해 다음 선형근사로 계산한다.</p>
+<p><span class="math display">\[
+f(x) \approx f(a) + f'(a)(x-a)
+\]</span></p>
+<p>테일러급수를 1차까지 쓴게 선형근사식입니다. 그 모양이 <span class="math inline">\(x=a\)</span>에서 접선의 방정식의 모양이죠. 추가적으로 설명하면 선형근사식에서 <span class="math inline">\(a\)</span>에 가까운 값을 <span class="math inline">\(x\)</span>에 대입하면 그래프 특징상 거의 근사한 값으로 나옵니다만 <span class="math inline">\(a\)</span>하고 차이가 많이 나는 값 대입하면 근사값이 나오기 힘들죠. 그래서 위에서 질문했셨던 분 중에 <span class="math inline">\(\sqrt{3}\)</span>은 성립 안한다는 게 차이가 많이 나기 때문에 그런 결과가 나오고 선형근사식이 테일러급수를 1차까지만 나열한 건데 차수를 어느 정도 늘려가면서 나열하고 거기에 대입하면 <span class="math inline">\(a\)</span>값하고 멀어져도 근사한 값이 나옵니다.</p>
+<h2 id="반복근사">반복근사</h2>
+<p>연습문제에 같은 근사법이 나옵니다. <span class="math inline">\(x\)</span>가 <span class="math inline">\(y\)</span>의 제곱근보다 작을 때 다음 값은 <span class="math inline">\(y\)</span>의 제곱근에 더 가까워집니다.</p>
+<p><span class="math display">\[
+\frac{x+\frac{y}{x}}{2}
+\]</span></p>
+<p>이 과정을 계속 반복하면 <span class="math inline">\(\sqrt{y}\)</span>로 수렴하는데 수렴속도가 매우 빠른 방법입니다.</p>
+<h2 id="예시">예시</h2>
+<p><span class="math inline">\(\sqrt{134}\)</span> 같은 경우, <span class="math inline">\(\sqrt{121}=11\)</span>이고 <span class="math inline">\(\sqrt{144}=12\)</span>입니다. 비슷한 개념으로 분자엔 <span class="math inline">\(121\)</span>부터 숫자가 시작되니까 <span class="math inline">\(134-121=13\)</span>이 깔리고 분모엔 <span class="math inline">\(144-121=23\)</span>이 깔리게 됩니다. <span class="math inline">\(\frac{13}{23}\)</span>은 대충 <span class="math inline">\(0.55\)</span>쯤이라는걸 쉽게 계산할 수 있어요. 그러니 <span class="math inline">\(11.55\cdots\)</span>로 오차율 감안해서 금방 계산할 수 있습니다.</p>
+<p><span class="math inline">\(\sqrt{35}\)</span>를 더하기로 하면 오차가 크지만 선생님 방식에서 빼기로 계산하면 더 정확해지네요.</p>
+<p><span class="math display">\[
+\sqrt{35}\approx 6-\frac{1}{12}
+\]</span></p>
+<p><span class="math inline">\(\sqrt{3}\)</span>의 값은 <span class="math inline">\(1\)</span>보다 <span class="math inline">\(2\)</span>에 더 가깝기 때문에 <span class="math inline">\(1+\frac{2}{2}=2\)</span>가 아닌, <span class="math inline">\(2-\frac14=1.75\)</span>로 근사하는 게 더 정확합니다.</p>
+<p><span class="math display">\[
+\begin{aligned}
+15\cdot 15 &amp;= 225\\
+\sqrt{3}
+&amp;= \sqrt{\frac{300}{100}}
+= \frac{1}{10}\sqrt{300}\\
+&amp;= \frac{1}{10}\sqrt{225+75}
+= \frac{1}{10}\sqrt{225\left(1+\frac{75}{225}\right)}\\
+&amp;= \frac{15}{10}\sqrt{1+\frac13}
+\approx \frac{15}{10}\left(1+\frac16\right)
+= 1.75
+\end{aligned}
+\]</span></p>
+<p>숫자가 크면 클 수록 오차율이 작고 좋네요. 100이상의 숫자에서 0.415% 오차 1000이상의 숫자에서 0.048% 오차 10000이상의 숫자에서 0.0049% 오차가 있는 것 같습니다.</p>
+<h2 id="기하적-해석">기하적 해석</h2>
+<p>루트18 은 넓이가 18인 정사각형의 한 변의 길이. 넓이가 16인 정사각형은 넓이가 1인 정사각형의 가로 세로 4x4 배열로 생각할 수 있고 이 상태에서 넓이가 18인 정사각형으로 만들기 위해서는 넓이 1 정사각형 2개를 4x4 옆과 위와 옆에 ㄱ자로 잘라서 바르면 됩니다. <span class="math inline">\(4\times4\)</span>에서 한 변에 추가되는 길이를 <span class="math inline">\(a\)</span>라 하면</p>
+<p><span class="math display">\[
+(4a)\cdot 2 + a^2 = 2
+\]</span></p>
+<p>가 성립되고 여기서 <span class="math inline">\(a^2\)</span>은 구석탱이 아주 작은 정사각형으로 크기를 무시하면 <span class="math inline">\(a\)</span>는 <span class="math inline">\(0.25\)</span> 정도라 할 수 있고 넓이가 <span class="math inline">\(18\)</span>인 정사각형의 한 변의 길이는 대충 <span class="math inline">\(4+0.25\)</span>라고 할 수 있겠습니다.</p>
+<p>세제곱근일 때는 <span class="math inline">\(\frac{b}{3a}\)</span>로?</p>
+<h2 id="일반화">일반화</h2>
+<p>제곱근을 알고자 하는 수 <span class="math inline">\(x\)</span>, 제곱근의 실제 값을 자연수 <span class="math inline">\(a\)</span>+소수부 <span class="math inline">\(b\)</span>로 놓았을 때,</p>
+<p><span class="math display">\[
+x = a^2 + 2ab + b^2
+\]</span></p>
+<p>로 놓게 된다면</p>
+<p><span class="math display">\[
+b \approx \frac{x-a^2}{2a}
+\]</span></p>
+<p>에 근사하게 되지요. <span class="math inline">\(b\)</span>는 소수부니까 당연히 <span class="math inline">\(1\)</span>보다 작아집니다. 결국 같은 얘기기는 한데, <span class="math inline">\(a\)</span>와 <span class="math inline">\(b\)</span>를 <span class="math inline">\(10\)</span>과 <span class="math inline">\(2\)</span>로 가정하는 것보다는 저게 더 직관적으로 와 닿는 것 같습니다.</p>
+<p><span class="math inline">\(a,b,n\)</span>은 자연수라고 둡니다. <span class="math inline">\(b &gt; 2a\)</span>일 경우,</p>
+<p><span class="math display">\[
+b \ge 2a+1
+\]</span></p>
+<p>이 성립합니다. 위의 영상의 식의 경우</p>
+<p><span class="math display">\[
+b &lt; 2a+1
+\]</span></p>
+<p>이므로 <span class="math inline">\(b \le 2a\)</span>가 되고, <span class="math inline">\(2a\)</span>로 나누면</p>
+<p><span class="math display">\[
+\frac{b}{2a}\le 1
+\]</span></p>
+<p>이 되죠.</p>
+<p><span class="math inline">\(b&gt;2a\)</span>라면 <span class="math inline">\(b\ge 2a+1\)</span>라는 뜻이에요. 그런데 <span class="math inline">\(b\ge 2a+1\)</span>라면 이후에 나오는 결과가 가정에 모순되므로 <span class="math inline">\(b\ge 2a+1\)</span>일 수 없고, 그 말은 <span class="math inline">\(b&lt;2a\)</span>라는 걸 보여주는 거죠. 그래서 <span class="math inline">\(\frac{b}{2a}&lt;1\)</span>라는 걸 증명할 수 있습니다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%88%98%ED%95%99%EC%9D%98%20%EC%A0%91%EA%B7%BC%EB%B0%A9%EB%B2%95.html">수학의 접근방법</a> — 공식 중심 풀이와 이미지 추론식 접근을 비교하는 메모</li>
+<li><a href="graph-sketching.html">미분없이 그래프 개형 그리기</a> — 미분·근사와 그래프 직관을 연결해 보는 문서</li>
+</ul>
+</main></body>
+</html>

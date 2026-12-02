@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>lagrangian</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">수학</a></nav><h1 id="document-title">lagrangian</h1><h2 id="문제">문제</h2>
+<p><span class="math inline">\(x + y + z = 1\)</span>이면 <span class="math inline">\(xy + yz + zx \le \frac12\)</span>임을 증명</p>
+<h2 id="풀이">풀이</h2>
+<p>라그랑주 승수법을 이용하면 된다.</p>
+<p><span class="math display">\[
+\max xy + yz + zx
+\quad \text{s.t.} \quad x+y+z=1
+\]</span></p>
+<p><span class="math inline">\(\lambda\)</span>를 라그랑주 승수라고 두면</p>
+<p><span class="math display">\[
+L(x,y,z,\lambda)=xy+yz+zx+\lambda(1-x-y-z)
+\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\partial L}{\partial x} &amp;= y+z-\lambda = 0 \quad \cdots ①\\
+\frac{\partial L}{\partial y} &amp;= x+z-\lambda = 0 \quad \cdots ②\\
+\frac{\partial L}{\partial z} &amp;= y+x-\lambda = 0 \quad \cdots ③\\
+\frac{\partial L}{\partial \lambda} &amp;= 1-x-y-z = 0 \quad \cdots ④
+\end{aligned}
+\]</span></p>
+<p>①, ②, ③에서</p>
+<p><span class="math display">\[
+x+z=y+z,\qquad x+y=y+z,\qquad x+z=y+x
+\]</span></p>
+<p><span class="math display">\[
+\therefore x=y=z
+\]</span></p>
+<p>④에서 <span class="math inline">\(x+y+z=1\)</span>이므로</p>
+<p><span class="math display">\[
+x=y=z=\frac13
+\]</span></p>
+<p>따라서 <span class="math inline">\(xy+yz+zx\)</span>의 최대값은</p>
+<p><span class="math display">\[
+xy+yz+zx = 3\cdot \frac13\cdot \frac13 = \frac13
+\]</span></p>
+<p>즉,</p>
+<p><span class="math display">\[
+xy+yz+zx \le \frac13
+\]</span></p>
+<p>따라서 문제의 주장인 <span class="math inline">\(xy + yz + zx \le \frac12\)</span>도 성립한다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="x%5E2%2By%5E2%2Bz%5E2%20%3D%20xy%2Byz%2Bzx.html">x^2+y^2+z^2 &gt;= xy+yz+zx</a> — 같은 대칭식 계열의 기본 부등식</li>
+<li><a href="Titu%27s%20lemma.html">Titu's lemma</a> — 등호 조건이 x = y = z로 맞춰지는 세 변수 부등식 예시</li>
+</ul>
+</main></body>
+</html>
