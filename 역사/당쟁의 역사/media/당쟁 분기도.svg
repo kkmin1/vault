@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#faf8f0"/>
+      <stop offset="100%" style="stop-color:#f0ece0"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1050" fill="url(#bgGrad)" rx="12"/>
+  <text x="800" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#2c2418">조선 당쟁 분기도</text>
+  <text x="800" y="66" text-anchor="middle" font-size="14" fill="#6b5d4f">선조 8년(1575) 동서분당 ~ 정조대 시파·벽파</text>
+  <line x1="150" y1="80" x2="1450" y2="80" stroke="#c9b896" stroke-width="1.5"/>
+
+  <!-- 사림 -->
+  <rect x="700" y="95" width="200" height="50" rx="25" fill="#5d4037" filter="url(#shadow)"/>
+  <text x="800" y="126" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">사림(士林)</text>
+
+  <line x1="800" y1="145" x2="800" y2="175" stroke="#5d4037" stroke-width="2.5"/>
+  <line x1="420" y1="175" x2="1180" y2="175" stroke="#5d4037" stroke-width="2.5"/>
+  <line x1="420" y1="175" x2="420" y2="205" stroke="#5d4037" stroke-width="2.5"/>
+  <line x1="1180" y1="175" x2="1180" y2="205" stroke="#5d4037" stroke-width="2.5"/>
+  <text x="800" y="170" text-anchor="middle" font-size="12" fill="#8a7862">선조 8년(1575) · 이조전랑 인사 갈등(김효원 vs 심의겸)</text>
+
+  <!-- 동인 / 서인 -->
+  <rect x="270" y="205" width="300" height="48" rx="20" fill="#2e7d32" filter="url(#shadow)"/>
+  <text x="420" y="234" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">동인(東人)</text>
+
+  <rect x="1030" y="205" width="300" height="48" rx="20" fill="#1565c0" filter="url(#shadow)"/>
+  <text x="1180" y="234" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">서인(西人)</text>
+
+  <!-- 동인 -> 남인/북인 -->
+  <line x1="420" y1="253" x2="420" y2="283" stroke="#2e7d32" stroke-width="2.5"/>
+  <line x1="220" y1="283" x2="620" y2="283" stroke="#2e7d32" stroke-width="2.5"/>
+  <line x1="220" y1="283" x2="220" y2="313" stroke="#2e7d32" stroke-width="2.5"/>
+  <line x1="620" y1="283" x2="620" y2="313" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="420" y="278" text-anchor="middle" font-size="11" fill="#8a7862">선조 24년(1591) 정여립 모반사건·정철 처분 문제</text>
+
+  <!-- 남인 / 북인 -->
+  <rect x="100" y="313" width="240" height="46" rx="18" fill="#66bb6a" filter="url(#shadow)"/>
+  <text x="220" y="341" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b3d1c">남인(南人)</text>
+
+  <rect x="500" y="313" width="240" height="46" rx="18" fill="#43a047" filter="url(#shadow)"/>
+  <text x="620" y="341" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">북인(北人)</text>
+
+  <!-- 서인 -> 노론/소론 -->
+  <line x1="1180" y1="253" x2="1180" y2="283" stroke="#1565c0" stroke-width="2.5"/>
+  <line x1="980" y1="283" x2="1380" y2="283" stroke="#1565c0" stroke-width="2.5"/>
+  <line x1="980" y1="283" x2="980" y2="313" stroke="#1565c0" stroke-width="2.5"/>
+  <line x1="1380" y1="283" x2="1380" y2="313" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="1180" y="278" text-anchor="middle" font-size="11" fill="#8a7862">숙종 9년(1683) 회니시비(송시열 vs 윤증)</text>
+
+  <!-- 노론 / 소론 -->
+  <rect x="860" y="313" width="240" height="46" rx="18" fill="#1e88e5" filter="url(#shadow)"/>
+  <text x="980" y="341" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">노론(老論)</text>
+
+  <rect x="1260" y="313" width="240" height="46" rx="18" fill="#64b5f6" filter="url(#shadow)"/>
+  <text x="1380" y="341" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d3060">소론(少論)</text>
+
+  <!-- 북인 -> 대북/소북 -->
+  <line x1="620" y1="359" x2="620" y2="389" stroke="#43a047" stroke-width="2.5"/>
+  <line x1="480" y1="389" x2="760" y2="389" stroke="#43a047" stroke-width="2.5"/>
+  <line x1="480" y1="389" x2="480" y2="419" stroke="#43a047" stroke-width="2.5"/>
+  <line x1="760" y1="389" x2="760" y2="419" stroke="#43a047" stroke-width="2.5"/>
+  <text x="620" y="384" text-anchor="middle" font-size="11" fill="#8a7862">선조 32년(1599) 홍여순 vs 남이공 갈등</text>
+
+  <rect x="380" y="419" width="200" height="44" rx="16" fill="#a5d6a7" filter="url(#shadow)"/>
+  <text x="480" y="446" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b3d1c">대북(大北)</text>
+  <text x="480" y="480" text-anchor="middle" font-size="11" fill="#5d4a3a">광해군 지지 · 골북/육북·중북 분화</text>
+
+  <rect x="660" y="419" width="200" height="44" rx="16" fill="#c8e6c9" filter="url(#shadow)"/>
+  <text x="760" y="446" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b3d1c">소북(小北)</text>
+  <text x="760" y="480" text-anchor="middle" font-size="11" fill="#5d4a3a">영창대군 지지 · 탁소북/청소북 분화</text>
+  <text x="620" y="505" text-anchor="middle" font-size="12" fill="#8a5a2f">인조반정(1623)으로 대북 몰락 → 북인 정계 축출</text>
+
+  <!-- 노론 -> 벽파/시파 -->
+  <line x1="980" y1="359" x2="980" y2="389" stroke="#1e88e5" stroke-width="2.5"/>
+  <line x1="840" y1="389" x2="1120" y2="389" stroke="#1e88e5" stroke-width="2.5"/>
+  <line x1="840" y1="389" x2="840" y2="419" stroke="#1e88e5" stroke-width="2.5"/>
+  <line x1="1120" y1="389" x2="1120" y2="419" stroke="#1e88e5" stroke-width="2.5"/>
+  <text x="980" y="384" text-anchor="middle" font-size="11" fill="#8a7862">정조 8~19년(1784~1795) 사도세자 신원 문제</text>
+
+  <rect x="740" y="419" width="200" height="44" rx="16" fill="#90caf9" filter="url(#shadow)"/>
+  <text x="840" y="446" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d3060">벽파(僻派)</text>
+  <text x="840" y="480" text-anchor="middle" font-size="11" fill="#5d4a3a">사도세자 처분 정당화 · 노론 주류</text>
+
+  <rect x="1020" y="419" width="200" height="44" rx="16" fill="#bbdefb" filter="url(#shadow)"/>
+  <text x="1120" y="446" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d3060">시파(時派)</text>
+  <text x="1120" y="480" text-anchor="middle" font-size="11" fill="#5d4a3a">사도세자 신원 지지 · 남인·소론과 연합</text>
+
+  <!-- 남인 -> 시파 점선 연결 (남인 시파) -->
+  <path d="M 220 359 C 220 620, 900 700, 1080 463" fill="none" stroke="#8a5a2f" stroke-width="2" stroke-dasharray="6,5"/>
+  <text x="560" y="640" text-anchor="middle" font-size="12" fill="#8a5a2f">남인은 정조대 채제공을 중심으로 시파와 연합 (일부 학자는 '남인 시파'로 구분)</text>
+
+  <!-- 범례 -->
+  <g transform="translate(150, 900)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#2c2418">주요 사건 연표</text>
+    <text x="0" y="24" font-size="12" fill="#4a3f33">1575 동서분당 → 1591 동인이 남인·북인으로 분당(기축옥사·정철 처분) → 1599 북인이 대북·소북으로 분당</text>
+    <text x="0" y="46" font-size="12" fill="#4a3f33">1623 인조반정(대북 몰락) → 1659·1674 예송논쟁(서인 vs 남인) → 1680 경신환국 → 1683 노론·소론 분당(회니시비)</text>
+    <text x="0" y="68" font-size="12" fill="#4a3f33">1689 기사환국 → 1694 갑술환국(남인 몰락) → 1721~22 신임사화(노론 vs 소론) → 1762 사도세자 사건 → 1780년대 시파·벽파 분립</text>
+  </g>
+</svg>

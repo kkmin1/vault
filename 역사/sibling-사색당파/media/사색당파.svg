@@ -1,0 +1,163 @@
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#faf8f0"/>
+      <stop offset="100%" style="stop-color:#f0ece0"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#bgGrad)" rx="12"/>
+  <text x="700" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c2418">조선시대 사색당파 분기도</text>
+  <line x1="200" y1="55" x2="1200" y2="55" stroke="#c9b896" stroke-width="1.5"/>
+
+  <!-- ========== 1. 사림 ========== -->
+  <rect x="560" y="75" width="200" height="48" rx="24" fill="#5d4037" filter="url(#shadow)"/>
+  <text x="700" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">사림 (士林)</text>
+
+  <!-- 선 연결: 사림 -> 분기점 -->
+  <line x1="700" y1="123" x2="700" y2="155" stroke="#5d4037" stroke-width="2.5"/>
+
+  <!-- 분기점 선 -->
+  <line x1="350" y1="155" x2="1050" y2="155" stroke="#5d4037" stroke-width="2.5"/>
+  <line x1="350" y1="155" x2="350" y2="185" stroke="#5d4037" stroke-width="2.5"/>
+  <line x1="1050" y1="155" x2="1050" y2="185" stroke="#5d4037" stroke-width="2.5"/>
+
+  <!-- ========== 2. 동인 / 서인 ========== -->
+  <rect x="180" y="185" width="340" height="48" rx="20" fill="#2e7d32" filter="url(#shadow)"/>
+  <text x="350" y="215" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">동인 (東人)</text>
+
+  <rect x="880" y="185" width="340" height="48" rx="20" fill="#1565c0" filter="url(#shadow)"/>
+  <text x="1050" y="215" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">서인 (西人)</text>
+
+  <!-- 동인 내 분화선 -->
+  <line x1="350" y1="233" x2="350" y2="270" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="220" y1="270" x2="480" y2="270" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="220" y1="270" x2="220" y2="300" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="480" y1="270" x2="480" y2="300" stroke="#2e7d32" stroke-width="2"/>
+
+  <!-- 서인 내 분화선 -->
+  <line x1="1050" y1="233" x2="1050" y2="270" stroke="#1565c0" stroke-width="2"/>
+  <line x1="880" y1="270" x2="1220" y2="270" stroke="#1565c0" stroke-width="2"/>
+  <line x1="880" y1="270" x2="880" y2="300" stroke="#1565c0" stroke-width="2"/>
+  <line x1="1220" y1="270" x2="1220" y2="300" stroke="#1565c0" stroke-width="2"/>
+
+  <!-- ========== 3. 남인 / 북인 ========== -->
+  <rect x="80" y="300" width="200" height="48" rx="20" fill="#f57f17" filter="url(#shadow)"/>
+  <text x="220" y="330" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">남인 (南人)</text>
+
+  <rect x="340" y="300" width="200" height="48" rx="20" fill="#c2185b" filter="url(#shadow)"/>
+  <text x="480" y="330" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">북인 (北人)</text>
+
+  <!-- 북인 내 분화선 -->
+  <line x1="480" y1="348" x2="480" y2="385" stroke="#c2185b" stroke-width="2"/>
+  <line x1="370" y1="385" x2="590" y2="385" stroke="#c2185b" stroke-width="2"/>
+  <line x1="370" y1="385" x2="370" y2="415" stroke="#c2185b" stroke-width="2"/>
+  <line x1="590" y1="385" x2="590" y2="415" stroke="#c2185b" stroke-width="2"/>
+
+  <!-- ========== 4. 대북 / 소북 ========== -->
+  <rect x="230" y="415" width="200" height="48" rx="20" fill="#c62828" filter="url(#shadow)"/>
+  <text x="370" y="445" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">대북 (大北)</text>
+
+  <rect x="450" y="415" width="200" height="48" rx="20" fill="#6a1b9a" filter="url(#shadow)"/>
+  <text x="590" y="445" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">소북 (小北)</text>
+
+  <!-- 대북 내 분화선 -->
+  <line x1="370" y1="463" x2="370" y2="500" stroke="#c62828" stroke-width="2"/>
+  <line x1="220" y1="500" x2="520" y2="500" stroke="#c62828" stroke-width="2"/>
+  <line x1="220" y1="500" x2="220" y2="530" stroke="#c62828" stroke-width="2"/>
+  <line x1="370" y1="500" x2="370" y2="530" stroke="#c62828" stroke-width="2"/>
+  <line x1="520" y1="500" x2="520" y2="530" stroke="#c62828" stroke-width="2"/>
+
+  <!-- ========== 5. 골북 / 육북 / 피북 ========== -->
+  <rect x="100" y="530" width="240" height="42" rx="18" fill="#b71c1c" filter="url(#shadow)"/>
+  <text x="220" y="556" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">골북 (骨北)</text>
+
+  <rect x="250" y="530" width="240" height="42" rx="18" fill="#d32f2f" filter="url(#shadow)"/>
+  <text x="370" y="556" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">육북 (肉北)</text>
+
+  <rect x="400" y="530" width="240" height="42" rx="18" fill="#e53935" filter="url(#shadow)"/>
+  <text x="520" y="556" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">피북 (皮北)</text>
+
+  <!-- ========== 서인 분화: 노론 / 소론 ========== -->
+  <line x1="880" y1="300" x2="880" y2="340" stroke="#1565c0" stroke-width="2"/>
+  <line x1="750" y1="340" x2="1010" y2="340" stroke="#1565c0" stroke-width="2"/>
+  <line x1="750" y1="340" x2="750" y2="370" stroke="#1565c0" stroke-width="2"/>
+  <line x1="1010" y1="340" x2="1010" y2="370" stroke="#1565c0" stroke-width="2"/>
+
+  <rect x="610" y="370" width="200" height="48" rx="20" fill="#0d47a1" filter="url(#shadow)"/>
+  <text x="750" y="400" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">노론 (老論)</text>
+
+  <rect x="870" y="370" width="200" height="48" rx="20" fill="#1976d2" filter="url(#shadow)"/>
+  <text x="1010" y="400" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">소론 (少論)</text>
+
+  <!-- 노론 내 분화선 -->
+  <line x1="750" y1="418" x2="750" y2="455" stroke="#0d47a1" stroke-width="2"/>
+  <line x1="650" y1="455" x2="850" y2="455" stroke="#0d47a1" stroke-width="2"/>
+  <line x1="650" y1="455" x2="650" y2="485" stroke="#0d47a1" stroke-width="2"/>
+  <line x1="850" y1="455" x2="850" y2="485" stroke="#0d47a1" stroke-width="2"/>
+
+  <!-- ========== 벽파 / 시파 ========== -->
+  <rect x="510" y="485" width="200" height="48" rx="20" fill="#004d40" filter="url(#shadow)"/>
+  <text x="650" y="515" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">벽파 (僻派)</text>
+
+  <rect x="710" y="485" width="200" height="48" rx="20" fill="#00897b" filter="url(#shadow)"/>
+  <text x="850" y="515" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">시파 (時派)</text>
+
+  <!-- ========== 남인 이후 ========== -->
+  <line x1="220" y1="348" x2="220" y2="400" stroke="#f57f17" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <rect x="100" y="400" width="240" height="42" rx="12" fill="#ff8f00" stroke="#e65100" stroke-width="1" filter="url(#shadow)" opacity="0.85"/>
+  <text x="220" y="426" text-anchor="middle" font-size="13" fill="#fff">실학·천주교·신유박해</text>
+
+  <!-- ========== 소론 이후 ========== -->
+  <line x1="1010" y1="418" x2="1010" y2="470" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <rect x="900" y="470" width="220" height="42" rx="12" fill="#42a5f5" stroke="#1565c0" stroke-width="1" filter="url(#shadow)" opacity="0.85"/>
+  <text x="1010" y="496" text-anchor="middle" font-size="13" fill="#fff">영조대 이후 약화</text>
+
+  <!-- ========== 범례 ========== -->
+  <rect x="30" y="600" width="1340" height="120" rx="10" fill="#fff" opacity="0.7" stroke="#d4c9a8" stroke-width="1"/>
+  <text x="50" y="625" font-size="14" font-weight="bold" fill="#3e2a1f">범례</text>
+
+  <rect x="50" y="640" width="16" height="16" rx="8" fill="#5d4037"/>
+  <text x="72" y="654" font-size="12" fill="#3e2a1f">훈구·척신 타파 후 집권</text>
+
+  <rect x="230" y="640" width="16" height="16" rx="8" fill="#2e7d32"/>
+  <text x="252" y="654" font-size="12" fill="#3e2a1f">동인</text>
+
+  <rect x="310" y="640" width="16" height="16" rx="8" fill="#1565c0"/>
+  <text x="332" y="654" font-size="12" fill="#3e2a1f">서인</text>
+
+  <rect x="390" y="640" width="16" height="16" rx="8" fill="#f57f17"/>
+  <text x="412" y="654" font-size="12" fill="#3e2a1f">남인</text>
+
+  <rect x="470" y="640" width="16" height="16" rx="8" fill="#c2185b"/>
+  <text x="492" y="654" font-size="12" fill="#3e2a1f">북인</text>
+
+  <rect x="550" y="640" width="16" height="16" rx="8" fill="#c62828"/>
+  <text x="572" y="654" font-size="12" fill="#3e2a1f">대북</text>
+
+  <rect x="630" y="640" width="16" height="16" rx="8" fill="#6a1b9a"/>
+  <text x="652" y="654" font-size="12" fill="#3e2a1f">소북</text>
+
+  <rect x="710" y="640" width="16" height="16" rx="8" fill="#0d47a1"/>
+  <text x="732" y="654" font-size="12" fill="#3e2a1f">노론</text>
+
+  <rect x="790" y="640" width="16" height="16" rx="8" fill="#1976d2"/>
+  <text x="812" y="654" font-size="12" fill="#3e2a1f">소론</text>
+
+  <rect x="870" y="640" width="16" height="16" rx="8" fill="#004d40"/>
+  <text x="892" y="654" font-size="12" fill="#3e2a1f">벽파</text>
+
+  <rect x="950" y="640" width="16" height="16" rx="8" fill="#00897b"/>
+  <text x="972" y="654" font-size="12" fill="#3e2a1f">시파</text>
+
+  <text x="50" y="690" font-size="11" fill="#6d5a3a" font-style="italic">* 사림 집권 → 동인·서인 분화 (선조대, 1575) → 동인: 남인·북인 분화 (선조대) → 북인 내 대북·소북</text>
+  <text x="50" y="708" font-size="11" fill="#6d5a3a" font-style="italic">* 대북 내 골북·육북·피북 분화 (광해군대) / 서인: 노론·소론 분화 (숙종대) → 노론 내 벽파·시파 (영·정조대)</text>
+</svg>

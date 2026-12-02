@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+
+  <!-- Background -->
+  <rect width="1400" height="1100" fill="#faf8f2"/>
+
+  <!-- Title -->
+  <text x="700" y="45" text-anchor="middle" font-size="26" font-weight="bold" fill="#2c1810">조선 사색당파(四色黨派) 분기도</text>
+  <text x="700" y="72" text-anchor="middle" font-size="13" fill="#7a5c3a">사림 정치의 시작부터 세도정치 이행까지</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEVEL 0: 사림 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="570" y="90" width="160" height="54" rx="10" fill="#4a2c0a" stroke="#2c1810" stroke-width="2"/>
+  <text x="650" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="white">사림(士林)</text>
+  <text x="650" y="132" text-anchor="middle" font-size="11" fill="#f0d9b0">훈구 세력 축출 후</text>
+
+  <!-- line down from 사림 -->
+  <line x1="650" y1="144" x2="650" y2="175" stroke="#5a3010" stroke-width="2.5"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SPLIT EVENT 1: 동서분당 1575 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="538" y="175" width="224" height="36" rx="8" fill="#d4a843" stroke="#b8892a" stroke-width="1.5"/>
+  <text x="650" y="188" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2c1810">동서분당(東西分黨) · 1575년</text>
+  <text x="650" y="202" text-anchor="middle" font-size="10" fill="#4a2c0a">이조전랑 임명 갈등 · 김효원 vs 심의겸</text>
+
+  <!-- branch line to dongIn -->
+  <line x1="538" y1="193" x2="350" y2="193" stroke="#5a3010" stroke-width="2"/>
+  <line x1="350" y1="193" x2="350" y2="255" stroke="#5a3010" stroke-width="2"/>
+  <!-- branch line to seoIn -->
+  <line x1="762" y1="193" x2="950" y2="193" stroke="#5a3010" stroke-width="2"/>
+  <line x1="950" y1="193" x2="950" y2="255" stroke="#5a3010" stroke-width="2"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEVEL 1: 동인 & 서인 -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- 동인 -->
+  <rect x="248" y="255" width="204" height="60" rx="10" fill="#1a4a7a" stroke="#0d2e4e" stroke-width="2"/>
+  <text x="350" y="278" text-anchor="middle" font-size="16" font-weight="bold" fill="white">동인(東人)</text>
+  <text x="350" y="297" text-anchor="middle" font-size="10.5" fill="#b8d4f0">김효원 계열 · 신진 사림</text>
+  <text x="350" y="310" text-anchor="middle" font-size="10" fill="#b8d4f0">이황·조식·서경덕 학통</text>
+
+  <!-- 서인 -->
+  <rect x="848" y="255" width="204" height="60" rx="10" fill="#6b2a6b" stroke="#4a1a4a" stroke-width="2"/>
+  <text x="950" y="278" text-anchor="middle" font-size="16" font-weight="bold" fill="white">서인(西人)</text>
+  <text x="950" y="297" text-anchor="middle" font-size="10.5" fill="#e0b8e0">심의겸 계열 · 원로 사림</text>
+  <text x="950" y="310" text-anchor="middle" font-size="10" fill="#e0b8e0">이이·성혼 학통</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SPLIT EVENT 2: 남북분당 1589-1591 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="350" y1="315" x2="350" y2="355" stroke="#1a4a7a" stroke-width="2"/>
+  <rect x="196" y="355" width="308" height="38" rx="8" fill="#d4a843" stroke="#b8892a" stroke-width="1.5"/>
+  <text x="350" y="369" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">남북분당(南北分黨) · 1589–1591년</text>
+  <text x="350" y="384" text-anchor="middle" font-size="10" fill="#4a2c0a">기축옥사 · 건저의 사건 · 서인 처벌 강도 논쟁</text>
+
+  <!-- branch to 남인 -->
+  <line x1="196" y1="374" x2="110" y2="374" stroke="#1a4a7a" stroke-width="2"/>
+  <line x1="110" y1="374" x2="110" y2="440" stroke="#1a4a7a" stroke-width="2"/>
+  <!-- branch to 북인 -->
+  <line x1="504" y1="374" x2="590" y2="374" stroke="#1a4a7a" stroke-width="2"/>
+  <line x1="590" y1="374" x2="590" y2="440" stroke="#1a4a7a" stroke-width="2"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEVEL 2: 남인 & 북인 -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- 남인 -->
+  <rect x="28" y="440" width="164" height="58" rx="10" fill="#1a6b3a" stroke="#0d4022" stroke-width="2"/>
+  <text x="110" y="463" text-anchor="middle" font-size="15" font-weight="bold" fill="white">남인(南人)</text>
+  <text x="110" y="481" text-anchor="middle" font-size="10" fill="#b0e0c0">유성룡·우성전 계열</text>
+  <text x="110" y="494" text-anchor="middle" font-size="10" fill="#b0e0c0">이황 학통 · 온건파</text>
+
+  <!-- 북인 -->
+  <rect x="508" y="440" width="164" height="58" rx="10" fill="#8b3a00" stroke="#5a2200" stroke-width="2"/>
+  <text x="590" y="463" text-anchor="middle" font-size="15" font-weight="bold" fill="white">북인(北人)</text>
+  <text x="590" y="481" text-anchor="middle" font-size="10" fill="#f0c890">이산해·정인홍 계열</text>
+  <text x="590" y="494" text-anchor="middle" font-size="10" fill="#f0c890">조식 학통 · 강경파</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 남인 하위 분기: 정조 탕평 / 신유박해 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="110" y1="498" x2="110" y2="530" stroke="#1a6b3a" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <rect x="22" y="530" width="176" height="32" rx="6" fill="#e8f5ec" stroke="#1a6b3a" stroke-width="1.2"/>
+  <text x="110" y="544" text-anchor="middle" font-size="10" fill="#0d4022" font-weight="bold">정조 대 채제공·정약용 등용</text>
+  <text x="110" y="557" text-anchor="middle" font-size="9.5" fill="#1a6b3a">→ 1801 신유박해로 몰락</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SPLIT EVENT 3: 북인 대북/소북 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="590" y1="498" x2="590" y2="535" stroke="#8b3a00" stroke-width="2"/>
+  <rect x="472" y="535" width="236" height="36" rx="8" fill="#d4a843" stroke="#b8892a" stroke-width="1.5"/>
+  <text x="590" y="549" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">광해군 즉위 · 세자 지지 노선 분화</text>
+  <text x="590" y="562" text-anchor="middle" font-size="10" fill="#4a2c0a">광해군 vs 영창대군 옹립파</text>
+
+  <!-- branch to 대북 -->
+  <line x1="472" y1="553" x2="420" y2="553" stroke="#8b3a00" stroke-width="2"/>
+  <line x1="420" y1="553" x2="420" y2="610" stroke="#8b3a00" stroke-width="2"/>
+  <!-- branch to 소북 -->
+  <line x1="708" y1="553" x2="760" y2="553" stroke="#8b3a00" stroke-width="2"/>
+  <line x1="760" y1="553" x2="760" y2="610" stroke="#8b3a00" stroke-width="2"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEVEL 3: 대북 & 소북 -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- 대북 -->
+  <rect x="336" y="610" width="168" height="56" rx="10" fill="#a04010" stroke="#6b2a00" stroke-width="2"/>
+  <text x="420" y="633" text-anchor="middle" font-size="14" font-weight="bold" fill="white">대북(大北)</text>
+  <text x="420" y="650" text-anchor="middle" font-size="10" fill="#fde0c0">이이첨·홍여순</text>
+  <text x="420" y="663" text-anchor="middle" font-size="10" fill="#fde0c0">광해군 지지 · 강경 집권</text>
+
+  <!-- 소북 -->
+  <rect x="676" y="610" width="168" height="56" rx="10" fill="#c07840" stroke="#8b5020" stroke-width="2"/>
+  <text x="760" y="633" text-anchor="middle" font-size="14" font-weight="bold" fill="white">소북(小北)</text>
+  <text x="760" y="650" text-anchor="middle" font-size="10" fill="#fff0d8">유영경 계열</text>
+  <text x="760" y="663" text-anchor="middle" font-size="10" fill="#fff0d8">영창대군 지지</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 대북 → 골북·육북·피북 / 소북 → 청북·탁북 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="420" y1="666" x2="420" y2="695" stroke="#a04010" stroke-width="1.8"/>
+
+  <!-- three branches for 골·육·피북 -->
+  <line x1="295" y1="695" x2="545" y2="695" stroke="#a04010" stroke-width="1.5"/>
+  <line x1="295" y1="695" x2="295" y2="720" stroke="#a04010" stroke-width="1.5"/>
+  <line x1="420" y1="695" x2="420" y2="720" stroke="#a04010" stroke-width="1.5"/>
+  <line x1="545" y1="695" x2="545" y2="720" stroke="#a04010" stroke-width="1.5"/>
+
+  <!-- 골북 -->
+  <rect x="224" y="720" width="142" height="44" rx="8" fill="#c05030" stroke="#8b3010" stroke-width="1.5"/>
+  <text x="295" y="739" text-anchor="middle" font-size="12.5" font-weight="bold" fill="white">골북(骨北)</text>
+  <text x="295" y="755" text-anchor="middle" font-size="9.5" fill="#ffe0d0">홍여순 · 대북 핵심 강경파</text>
+
+  <!-- 육북 -->
+  <rect x="350" y="720" width="142" height="44" rx="8" fill="#b05828" stroke="#7a3a10" stroke-width="1.5"/>
+  <text x="421" y="739" text-anchor="middle" font-size="12.5" font-weight="bold" fill="white">육북(肉北)</text>
+  <text x="421" y="755" text-anchor="middle" font-size="9.5" fill="#ffe8d0">이산해 · 대북 중간파</text>
+
+  <!-- 피북 -->
+  <rect x="474" y="720" width="142" height="44" rx="8" fill="#a06840" stroke="#6b4020" stroke-width="1.5"/>
+  <text x="545" y="739" text-anchor="middle" font-size="12.5" font-weight="bold" fill="white">피북(皮北)</text>
+  <text x="545" y="755" text-anchor="middle" font-size="9.5" fill="#fff0d8">박충간 · 주변부 / 기회주의</text>
+
+  <!-- 소북 → 청북·탁북 -->
+  <line x1="760" y1="666" x2="760" y2="695" stroke="#c07840" stroke-width="1.8"/>
+  <line x1="700" y1="695" x2="820" y2="695" stroke="#c07840" stroke-width="1.5"/>
+  <line x1="700" y1="695" x2="700" y2="720" stroke="#c07840" stroke-width="1.5"/>
+  <line x1="820" y1="695" x2="820" y2="720" stroke="#c07840" stroke-width="1.5"/>
+
+  <!-- 청북 -->
+  <rect x="635" y="720" width="130" height="44" rx="8" fill="#5888b0" stroke="#2a5878" stroke-width="1.5"/>
+  <text x="700" y="739" text-anchor="middle" font-size="12.5" font-weight="bold" fill="white">청북(淸北)</text>
+  <text x="700" y="755" text-anchor="middle" font-size="9.5" fill="#d8f0ff">소북 청류파</text>
+
+  <!-- 탁북 -->
+  <rect x="755" y="720" width="130" height="44" rx="8" fill="#7878a0" stroke="#484868" stroke-width="1.5"/>
+  <text x="820" y="739" text-anchor="middle" font-size="12.5" font-weight="bold" fill="white">탁북(濁北)</text>
+  <text x="820" y="755" text-anchor="middle" font-size="9.5" fill="#e0e0f8">소북 현실타협파</text>
+
+  <!-- 인조반정 표시 -->
+  <rect x="336" y="775" width="630" height="28" rx="6" fill="#f0e8d0" stroke="#c0a060" stroke-width="1.2"/>
+  <text x="651" y="793" text-anchor="middle" font-size="11" fill="#5a3010" font-weight="bold">⚔ 1623년 인조반정 → 대북 전멸 · 북인 주류 정치 퇴장</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 서인 계보 이어지기 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 서인 line down -->
+  <line x1="950" y1="315" x2="950" y2="360" stroke="#6b2a6b" stroke-width="2"/>
+
+  <!-- 인조반정 후 집권 표시 -->
+  <rect x="840" y="360" width="220" height="32" rx="7" fill="#f0e8f5" stroke="#9a5a9a" stroke-width="1.2"/>
+  <text x="950" y="373" text-anchor="middle" font-size="10.5" fill="#4a1a4a" font-weight="bold">인조반정(1623) 후 집권</text>
+  <text x="950" y="387" text-anchor="middle" font-size="10" fill="#6b2a6b">예송논쟁·환국 거치며 분열</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SPLIT EVENT 4: 노소 분당 (숙종 대) -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="950" y1="392" x2="950" y2="430" stroke="#6b2a6b" stroke-width="2"/>
+  <rect x="806" y="430" width="288" height="36" rx="8" fill="#d4a843" stroke="#b8892a" stroke-width="1.5"/>
+  <text x="950" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">노소분당(老少分黨) · 숙종 대</text>
+  <text x="950" y="459" text-anchor="middle" font-size="10" fill="#4a2c0a">회니시비(懷尼是非) · 송시열 vs 윤증</text>
+
+  <!-- branch to 노론 -->
+  <line x1="806" y1="448" x2="1120" y2="448" stroke="#6b2a6b" stroke-width="2"/>
+  <line x1="1120" y1="448" x2="1120" y2="510" stroke="#6b2a6b" stroke-width="2"/>
+  <!-- branch to 소론 -->
+  <line x1="950" y1="466" x2="950" y2="510" stroke="#6b2a6b" stroke-width="2"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEVEL 2: 소론 & 노론 -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- 소론 -->
+  <rect x="848" y="510" width="204" height="60" rx="10" fill="#2a6b8b" stroke="#1a4060" stroke-width="2"/>
+  <text x="950" y="535" text-anchor="middle" font-size="15" font-weight="bold" fill="white">소론(少論)</text>
+  <text x="950" y="553" text-anchor="middle" font-size="10" fill="#b8e0f0">윤증·박세채 계열</text>
+  <text x="950" y="566" text-anchor="middle" font-size="10" fill="#b8e0f0">온건파 · 주자학 외 사상 수용</text>
+
+  <!-- 노론 -->
+  <rect x="1018" y="510" width="204" height="60" rx="10" fill="#5a1a7a" stroke="#38005a" stroke-width="2"/>
+  <text x="1120" y="535" text-anchor="middle" font-size="15" font-weight="bold" fill="white">노론(老論)</text>
+  <text x="1120" y="553" text-anchor="middle" font-size="10" fill="#e0b8f8">송시열 계열</text>
+  <text x="1120" y="566" text-anchor="middle" font-size="10" fill="#e0b8f8">강경 주자학 · 의리명분 고수</text>
+
+  <!-- 소론 운명 표시 -->
+  <line x1="950" y1="570" x2="950" y2="608" stroke="#2a6b8b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <rect x="840" y="608" width="220" height="40" rx="7" fill="#e0f0f8" stroke="#2a6b8b" stroke-width="1.2"/>
+  <text x="950" y="622" text-anchor="middle" font-size="10" fill="#1a4060" font-weight="bold">경종 대 잠시 집권</text>
+  <text x="950" y="637" text-anchor="middle" font-size="9.5" fill="#2a6b8b">→ 영조 대 이후 점차 약화</text>
+  <text x="950" y="651" text-anchor="middle" font-size="9.5" fill="#2a6b8b">신임옥사로 노론과 사활 대립</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SPLIT EVENT 5: 벽파·시파 (영·정조 대) -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="1120" y1="570" x2="1120" y2="615" stroke="#5a1a7a" stroke-width="2"/>
+  <rect x="990" y="615" width="260" height="36" rx="8" fill="#d4a843" stroke="#b8892a" stroke-width="1.5"/>
+  <text x="1120" y="629" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">사도세자 사건 · 1762년 임오화변</text>
+  <text x="1120" y="645" text-anchor="middle" font-size="10" fill="#4a2c0a">임오의리(壬午義理) 해석 충돌</text>
+
+  <!-- branch to 벽파 -->
+  <line x1="990" y1="633" x2="1040" y2="633" stroke="#5a1a7a" stroke-width="2"/>
+  <line x1="1040" y1="633" x2="1040" y2="690" stroke="#5a1a7a" stroke-width="2"/>
+  <!-- branch to 시파 -->
+  <line x1="1250" y1="633" x2="1300" y2="633" stroke="#5a1a7a" stroke-width="2"/>
+  <line x1="1300" y1="633" x2="1300" y2="690" stroke="#5a1a7a" stroke-width="2"/>
+
+  <!-- 벽파 -->
+  <rect x="958" y="690" width="164" height="60" rx="10" fill="#3a0060" stroke="#1e003a" stroke-width="2"/>
+  <text x="1040" y="715" text-anchor="middle" font-size="14" font-weight="bold" fill="white">벽파(僻派)</text>
+  <text x="1040" y="733" text-anchor="middle" font-size="10" fill="#d0b0f0">김종수·심환지</text>
+  <text x="1040" y="746" text-anchor="middle" font-size="10" fill="#d0b0f0">영조 처분 옹호 · 임오의리</text>
+
+  <!-- 시파 -->
+  <rect x="1218" y="690" width="164" height="60" rx="10" fill="#6a2870" stroke="#441050" stroke-width="2"/>
+  <text x="1300" y="715" text-anchor="middle" font-size="14" font-weight="bold" fill="white">시파(時派)</text>
+  <text x="1300" y="733" text-anchor="middle" font-size="10" fill="#f0c8f8">홍봉한·김조순</text>
+  <text x="1300" y="746" text-anchor="middle" font-size="10" fill="#f0c8f8">사도세자 동정 · 정조 협력</text>
+
+  <!-- 벽파 운명 -->
+  <line x1="1040" y1="750" x2="1040" y2="782" stroke="#3a0060" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <rect x="958" y="782" width="164" height="36" rx="6" fill="#e8d8f8" stroke="#3a0060" stroke-width="1.2"/>
+  <text x="1040" y="796" text-anchor="middle" font-size="9.5" fill="#1e003a" font-weight="bold">순조 초 수렴청정 기간 잠시 집권</text>
+  <text x="1040" y="810" text-anchor="middle" font-size="9.5" fill="#3a0060">→ 이후 몰락</text>
+
+  <!-- 시파 → 세도정치 -->
+  <line x1="1300" y1="750" x2="1300" y2="782" stroke="#6a2870" stroke-width="1.8"/>
+  <rect x="1218" y="782" width="164" height="36" rx="6" fill="#f5d8f8" stroke="#6a2870" stroke-width="1.2"/>
+  <text x="1300" y="796" text-anchor="middle" font-size="9.5" fill="#441050" font-weight="bold">안동 김씨 등</text>
+  <text x="1300" y="810" text-anchor="middle" font-size="9.5" fill="#6a2870">외척 세도정치로 진화</text>
+
+  <!-- 세도정치 최종 박스 -->
+  <line x1="1300" y1="818" x2="1300" y2="850" stroke="#6a2870" stroke-width="1.8"/>
+  <rect x="1188" y="850" width="224" height="44" rx="10" fill="#3a1848" stroke="#1e0828" stroke-width="2"/>
+  <text x="1300" y="869" text-anchor="middle" font-size="14" font-weight="bold" fill="white">세도정치(勢道政治)</text>
+  <text x="1300" y="885" text-anchor="middle" font-size="10" fill="#d8b8e8">붕당 공론 소멸 · 외척 가문 권력 독점</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LEGEND -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="18" y="600" width="200" height="145" rx="8" fill="white" stroke="#c0a060" stroke-width="1.2" opacity="0.9"/>
+  <text x="118" y="618" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a2c0a">범 례</text>
+
+  <rect x="32" y="627" width="18" height="12" rx="3" fill="#d4a843" stroke="#b8892a" stroke-width="1"/>
+  <text x="57" y="638" font-size="10" fill="#4a2c0a">분당 사건 / 계기</text>
+
+  <rect x="32" y="648" width="18" height="12" rx="3" fill="#1a4a7a" stroke="#0d2e4e" stroke-width="1"/>
+  <text x="57" y="659" font-size="10" fill="#4a2c0a">동인 계열</text>
+
+  <rect x="32" y="669" width="18" height="12" rx="3" fill="#6b2a6b" stroke="#4a1a4a" stroke-width="1"/>
+  <text x="57" y="680" font-size="10" fill="#4a2c0a">서인 계열</text>
+
+  <rect x="32" y="690" width="18" height="12" rx="3" fill="#8b3a00" stroke="#5a2200" stroke-width="1"/>
+  <text x="57" y="701" font-size="10" fill="#4a2c0a">북인 계열</text>
+
+  <rect x="32" y="711" width="18" height="12" rx="3" fill="#1a6b3a" stroke="#0d4022" stroke-width="1"/>
+  <text x="57" y="722" font-size="10" fill="#4a2c0a">남인 계열</text>
+
+  <line x1="32" y1="733" x2="50" y2="733" stroke="#444" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="57" y="737" font-size="10" fill="#4a2c0a">이후 행적 / 결과</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 주요 시대 타임라인 바 (우측) -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- 없애고 주요 연도를 트리 옆에 표기 -->
+
+  <!-- Timeline labels -->
+  <text x="18" y="780" font-size="10" fill="#888" font-style="italic">※ 北人은 1623년</text>
+  <text x="18" y="793" font-size="10" fill="#888" font-style="italic">   인조반정 이후</text>
+  <text x="18" y="806" font-size="10" fill="#888" font-style="italic">   중앙 정치 퇴장</text>
+
+  <!-- Bottom note -->
+  <rect x="18" y="820" width="890" height="40" rx="6" fill="#f5f0e8" stroke="#c0a860" stroke-width="1"/>
+  <text x="30" y="835" font-size="10.5" fill="#4a2c0a">사색당파(四色黨派): 남인(南人)·북인(北人)·노론(老論)·소론(少論)</text>
+  <text x="30" y="851" font-size="10" fill="#7a5c3a">동인(東人) → 남인·북인 / 서인(西人) → 노론·소론 으로 분화. 북인은 반정 후 소멸, 남인은 갑술환국·신유박해로 약화, 노론이 조선 후기 지배.</text>
+
+</svg>
