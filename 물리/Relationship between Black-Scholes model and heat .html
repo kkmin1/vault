@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>Relationship between Black-Scholes model and heat diffusion equation in thermodynamics</title>
+<link href="../article.css" rel="stylesheet"/>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">물리</a></nav><h1 id="document-title">Relationship between Black-Scholes model and heat diffusion equation in thermodynamics</h1><p>KM B-S model에서 옵션가격을 결정하는 과정에서 열역학에서 쓰는 열방정식과 같은 식이 유도되는데 이 의미를 설명할 수 있을까? 즉 옵션가격과 열확산방정식간의 관계</p>
+<p>Claude B-S(Black-Scholes) 모델에서 옵션 가격 결정 과정과 열역학의 열확산 방정식 사이에는 매우 흥미로운 유사성이 있다. 이 유사성은 두 분야가 근본적으로 확률과정을 다루고 있기 때문이다. B-S 모델에서 옵션 가격은 기초자산 가격의 확률적 움직임에 의해 결정된다. 기초자산 가격의 변화는 불확실성이 존재하므로 확률과정으로 모델링할 수 있다. 이때 옵션 가격은 기초자산 가격의 확률분포에 의존한다. 열역학에서 열확산 방정식은 온도장의 시간에 따른 변화를 기술한다. 온도장의 변화 역시 분자들의 무작위 운동에 의한 확률과정이다. 분자들의 운동은 확률적이므로 온도장의 변화도 확률분포로 표현할 수 있다. 두 분야 모두 확률과정을 다루기 때문에 유사한 수학적 구조를 가지게 된다. 특히 B-S 방정식과 열확산 방정식은 수학적으로 동일한 형태의 편미분방정식이다. 이렇게 유사한 방정식이 도출되는 이유는 두 분야 모두 확률과정의 평균과 분산을 기술하는 동일한 확률미분방정식에서 출발하기 때문이다. 요컨대, 옵션 가격과 열확산은 모두 확률과정이라는 공통점이 있어 유사한 수학적 구조를 가지게 된다. 이는 두 분야가 서로 다른 물리적 의미를 갖지만, 근본적으로는 동일한 확률과정을 다루고 있음을 보여준다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%97%B4%EB%B0%A9%EC%A0%95%EC%8B%9D%28heat%20equation%29%20vs%20%ED%8C%8C%EB%8F%99%EB%B0%A9%EC%A0%95%EC%8B%9D%28wave%20equation%29.html">열방정식(heat equation) vs 파동방정식(wave equation)</a> — 이 문서가 다루는 열확산방정식 자체를 설명하는 자매 문서</li>
+<li><a href="master%20equation.html">master equation</a> — 확률과정(마르코브 전이)을 기술하는 관련 방정식</li>
+</ul>
+<p>KM 그러면 같은 무작위 과정이라도 옵션가격이 구지 열확산모형과 같은 수식 형태를 띠는 이유는 무엇일까?</p>
+<p>Claude 옵션가격과 열확산 방정식이 수학적으로 동일한 형태를 갖는 이유는 두 과정이 모두 '확산과정(diffusion process)'을 따르기 때문이다. 확산과정이란 어떤 물리량이 시간에 따라 무작위로 퍼져나가는 과정을 의미하다. 열확산에서는 열에너지가, 옵션가격에서는 기초자산 가격이 이렇게 무작위로 퍼지게 된다.</p>
+<p>이 확산과정은 두 가지 주요 성분으로 구성된다. 평균회귀(drift) 성분 : 시간에 따른 평균값의 규칙적 변화 확산(diffusion) 성분 : 무작위 섭동에 의한 분산의 증가 열확산이나 옵션가격 모두 이 두 성분이 결합된 확산과정을 따르게 된다. 따라서 두 과정은 본질적으로 동일한 수학적 구조를 가지며, 이는 곧 동일한 형태의 편미분 방정식으로 표현될 수 있다. 더 자세히 말하면, 열확산은 평균이 0인 단순 확산과정이지만, 옵션가격은 위험중립측도 하에서 비록 기대수익률은 무위험이자율이지만 평균회귀성분이 있는 확산과정이다. 하지만 이 차이는 방정식 형태에는 영향을 주지 않는다. 요컨대 열확산과 옵션가격이 수학적으로 동일한 편미분방정식 형태를 갖는 이유는 두 과정 모두 본질적으로 확산과정을 따르기 때문이다.</p>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">미분방정식</span></li>
+<li><span class="pending" title="미공개 문서">파생상품</span></li>
+</ul>
+</main></body>
+</html>

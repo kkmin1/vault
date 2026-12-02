@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>master equation</title>
+<link href="../article.css" rel="stylesheet"/>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">물리</a></nav><h1 id="document-title">master equation</h1><p>연속시간에서 시스템이 한 상태에서 다른 상태로 전환하는 마르코브 확률의 변환을 묘사하는 방정식</p>
+<p>상태는 1, 2 p1(t) : 시간 t에 상태 1에 있을 확률 p2(t) : 시간 t에 상태 2에 있을 확률 w(1-&gt;2) : 상태1에서 상태2로 전환하는 비율 p1(t+dt) = p1(t)p(상태1에 머뭄) + p2(t)p(상태2에서 상태1로 이동)</p>
+<p>the probability of jumping from 2 to 1 in the time interval(t, t + dt) = w(2 -&gt;1)dt whereas the probability of staying in state 1 = 1 - theprobability of leaving state 1 in the same time interval = 1 - w(1-&gt;2)dt</p>
+<p>p1(t + dt) = p1(t)[1 - w(1-&gt;2)dt] + p2(t)[w(2 -&gt;1)dt] + O(dt^2)</p>
+<p><img alt="16981413056.956b7955fa898c15.jpg" src="media/16981413056.956b7955fa898c15.jpg"/> <img alt="16981413068.8118f1950d4a3c80.jpg" src="media/16981413068.8118f1950d4a3c80.jpg"/> <img alt="1698141307c.a71765262e82e69a.jpg" src="media/1698141307c.a71765262e82e69a.jpg"/> <img alt="1698141308f.aef728f3b3846d8f.jpg" src="media/1698141308f.aef728f3b3846d8f.jpg"/> <img alt="169814130a0.bc2c9efe3c38532a.jpg" src="media/169814130a0.bc2c9efe3c38532a.jpg"/> <img alt="169814130b3.841952ea481d4538.jpg" src="media/169814130b3.841952ea481d4538.jpg"/> <img alt="169814130d7.893bee9b69f36dc2.jpg" src="media/169814130d7.893bee9b69f36dc2.jpg"/> <img alt="08277d37-c89b-47d2-98b3-cb716d6eb62c.png" src="media/08277d37-c89b-47d2-98b3-cb716d6eb62c.png"/></p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="Relationship%20between%20Black-Scholes%20model%20and%20heat%20.html">Relationship between Black-Scholes model and heat diffusion equation</a> — 확률과정(확산과정)을 기술하는 관련 방정식</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">열역학과 통계역학</span></li>
+</ul>
+</main></body>
+</html>

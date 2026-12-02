@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>transport equation</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">물리</a></nav><h1 id="document-title">transport equation</h1><h2 id="수송방정식이란">수송방정식이란</h2>
+<p>수송방정식(transport equation)은 어떤 양이 흐름을 따라 이동(수송)할 때의 변화를 기술하는 1계 편미분방정식이다. 가장 단순한 1차원 형태는 다음과 같다.</p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} + c\,\frac{\partial u}{\partial x} = 0 \qquad (c\text{는 상수})\]</span></p>
+<p>여기서 <span class="math inline">\(u(x,t)\)</span>는 위치 <span class="math inline">\(x\)</span>, 시각 <span class="math inline">\(t\)</span>에서의 양(농도, 밀도, 온도 분포 등)이고 <span class="math inline">\(c\)</span>는 이동 속도이다. 이 식은 이류방정식(advection equation)이라고도 부른다. 뜻은 간단하다. 분포의 모양은 변하지 않고, 속도 <span class="math inline">\(c\)</span>로 그대로 밀려간다는 것이다.</p>
+<h2 id="특성곡선법으로-풀기">특성곡선법으로 풀기</h2>
+<p>1계 편미분방정식은 특성곡선(characteristics)을 따라 상미분방정식으로 바꾸어 푼다.</p>
+<ol type="1">
+<li>곡선 <span class="math inline">\(x = x(t)\)</span>를 따라 움직이는 관찰자를 생각하고, 그 위에서 <span class="math inline">\(u\)</span>를 <span class="math inline">\(U(t) = u(x(t), t)\)</span>로 쓴다.</li>
+<li>연쇄법칙으로 <span class="math inline">\(\dfrac{dU}{dt} = \dfrac{\partial u}{\partial t} + \dfrac{dx}{dt}\,\dfrac{\partial u}{\partial x}\)</span>이다.</li>
+<li>곡선을 <span class="math inline">\(\dfrac{dx}{dt} = c\)</span>로 고르면 우변이 수송방정식의 좌변과 같아져 <span class="math inline">\(\dfrac{dU}{dt} = 0\)</span>이 된다. 즉 <span class="math inline">\(u\)</span>는 이 곡선 위에서 상수이다.</li>
+<li><span class="math inline">\(\dfrac{dx}{dt} = c\)</span>를 풀면 특성곡선은 <span class="math inline">\(x = x_0 + ct\)</span>(기울기 <span class="math inline">\(c\)</span>인 직선)이다. 출발점 <span class="math inline">\(x_0 = x - ct\)</span>에서의 값이 곡선을 따라 그대로 유지되므로 다음 일반해를 얻는다.</li>
+</ol>
+<p><span class="math display">\[u(x,t) = f(x - ct)\]</span></p>
+<p>여기서 <span class="math inline">\(f\)</span>는 임의의 함수이다. 초기 조건 <span class="math inline">\(u(x,0) = g(x)\)</span>가 주어지면 <span class="math inline">\(f = g\)</span>이므로 해는 <span class="math inline">\(u(x,t) = g(x - ct)\)</span>이다. 초기 분포 <span class="math inline">\(g\)</span>가 시간 <span class="math inline">\(t\)</span> 뒤에 오른쪽으로(c &gt; 0이면) <span class="math inline">\(ct\)</span>만큼 평행 이동한 것이다.</p>
+<h2 id="풀이-예">풀이 예</h2>
+<p>초기 조건이 <span class="math inline">\(u(x,0) = e^{-x^2}\)</span>이고 <span class="math inline">\(c = 2\)</span>이면 해는 <span class="math inline">\(u(x,t) = e^{-(x-2t)^2}\)</span>이다. 검산하면 다음과 같다.</p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} = 4(x-2t)\,e^{-(x-2t)^2},\qquad \frac{\partial u}{\partial x} = -2(x-2t)\,e^{-(x-2t)^2}\]</span></p>
+<p>이므로 <span class="math inline">\(\dfrac{\partial u}{\partial t} + 2\,\dfrac{\partial u}{\partial x} = 4(x-2t)e^{-(x-2t)^2} - 4(x-2t)e^{-(x-2t)^2} = 0\)</span>이다. 가우스 모양의 봉우리가 모양을 유지한 채 속도 2로 이동한다.</p>
+<h2 id="일반화">일반화</h2>
+<ul>
+<li><strong>변수 계수</strong> <span class="math inline">\(\;u_t + a(x,t)\,u_x = 0\)</span>: 특성곡선이 <span class="math inline">\(\dfrac{dx}{dt} = a(x,t)\)</span>로 바뀌어 곡선이 더 이상 직선이 아니지만, <span class="math inline">\(u\)</span>가 곡선 위에서 상수라는 사실은 같다.</li>
+<li><strong>여러 차원</strong> <span class="math inline">\(\;u_t + \mathbf{b}\cdot\nabla u = 0\)</span>: 해는 <span class="math inline">\(u(\mathbf{x},t) = g(\mathbf{x} - \mathbf{b}t)\)</span>이다.</li>
+<li><strong>원천항(비동차)</strong> <span class="math inline">\(\;u_t + c\,u_x = F(x,t)\)</span>: 특성곡선 위에서 <span class="math inline">\(\dfrac{dU}{dt} = F(x_0 + ct,\,t)\)</span>가 되어 <span class="math inline">\(u(x,t) = g(x - ct) + \displaystyle\int_0^t F\bigl(x - c(t-s),\,s\bigr)\,ds\)</span>이다.</li>
+<li><strong>감쇠항</strong> <span class="math inline">\(\;u_t + c\,u_x + \lambda u = 0\)</span>: 특성곡선 위에서 <span class="math inline">\(\dfrac{dU}{dt} = -\lambda U\)</span>이므로 <span class="math inline">\(u(x,t) = g(x - ct)\,e^{-\lambda t}\)</span>이다. 이동하면서 지수적으로 줄어든다.</li>
+</ul>
+<h2 id="보존-형태와-선속">보존 형태와 선속</h2>
+<p>수송방정식은 보존 법칙의 한 형태로도 쓴다. 밀도 <span class="math inline">\(u\)</span>와 선속(flux) <span class="math inline">\(F\)</span>에 대해 보존 형태는 다음과 같다.</p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} + \frac{\partial F}{\partial x} = 0\]</span></p>
+<p><span class="math inline">\(F = cu\)</span>이면 위의 수송방정식이 된다. 어떤 구간에서 <span class="math inline">\(u\)</span>의 총량이 변하는 속도가 그 구간 경계로 드나드는 선속의 차이와 같다는 뜻이다. 선속의 의미는 <a href="%EC%84%A0%EC%86%8D.html">선속</a>을 참고한다. <span class="math inline">\(F\)</span>가 <span class="math inline">\(u\)</span>에 비선형으로 의존하면(예: <span class="math inline">\(F = \tfrac12 u^2\)</span>, 버거스 방정식) 특성곡선의 기울기가 <span class="math inline">\(u\)</span>에 따라 달라져 충격파가 생길 수 있다.</p>
+<h2 id="다른-방정식과의-관계">다른 방정식과의 관계</h2>
+<ul>
+<li><strong>파동방정식</strong>: 파동방정식 <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span>는 <span class="math inline">\((\partial_t - c\,\partial_x)(\partial_t + c\,\partial_x)u = 0\)</span>으로 인수분해되어, 오른쪽과 왼쪽으로 진행하는 두 수송방정식의 겹침으로 볼 수 있다. 일반해가 <span class="math inline">\(u = f(x-ct) + g(x+ct)\)</span>인 이유이다. <a href="%EC%97%B4%EB%B0%A9%EC%A0%95%EC%8B%9D%28heat%20equation%29%20vs%20%ED%8C%8C%EB%8F%99%EB%B0%A9%EC%A0%95%EC%8B%9D%28wave%20equation%29.html">열방정식 vs 파동방정식</a> 참고.</li>
+<li><strong>열방정식</strong>: 수송방정식은 모양을 유지한 채 이동하는 가역적 현상이고, 열방정식은 분포가 퍼지며 평평해지는 비가역적 확산이다. 이동과 확산이 함께 있으면 이류-확산 방정식 <span class="math inline">\(u_t + c\,u_x = D\,u_{xx}\)</span>가 된다.</li>
+<li><strong>마스터 방정식</strong>: 상태 사이의 확률 흐름을 기술하는 <a href="master%20equation.html">master equation</a>도 보존되는 양(확률)의 흐름을 다루는 점에서 같은 계열이다.</li>
+</ul>
+<h2 id="수치-풀이에-대한-주의">수치 풀이에 대한 주의</h2>
+<p>수송방정식을 격자에서 풀 때는 정보가 흐름의 상류(upwind)에서 온다는 점을 반영해 상류 차분을 쓴다. 안정성을 위해 <span class="math inline">\(\dfrac{c\,\Delta t}{\Delta x} \le 1\)</span>(CFL 조건)을 만족해야 하며, 단순한 차분은 해를 번지게 하거나(수치 확산) 진동을 만들 수 있다.</p>
+<blockquote>
+<p>※ 보충: 수송방정식의 표준적인 풀이 방법이다(예: Evans, 『Partial Differential Equations』 2.1절).</p>
+</blockquote>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%97%B4%EB%B0%A9%EC%A0%95%EC%8B%9D%28heat%20equation%29%20vs%20%ED%8C%8C%EB%8F%99%EB%B0%A9%EC%A0%95%EC%8B%9D%28wave%20equation%29.html">열방정식(heat equation) vs 파동방정식(wave equation)</a> — 확산/전달 현상을 기술하는 관련 편미분방정식</li>
+<li><a href="master%20equation.html">master equation</a> — 상태 전이 확률을 기술하는 관련 방정식</li>
+<li><a href="%EC%84%A0%EC%86%8D.html">선속</a> — 이 방정식이 다루는 흐름(flux)의 물리적 개념</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">미분방정식</span></li>
+</ul>
+</main></body>
+</html>
