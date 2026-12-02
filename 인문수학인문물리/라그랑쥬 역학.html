@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>라그랑쥬 역학</title>
+<link href="../article.css" rel="stylesheet"/>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">인문수학인문물리</a></nav><h1 id="document-title">라그랑쥬 역학</h1><p>라그랑주 역학은 라그랑지언이라는 물리량을 통해서 물체의 운동을 설명하는 역학 체계이다. 라그랑주 역학으로 풀 수 있는 문제는 뉴턴 역학으로도 풀 수 있다. 에너지 장과 힘과의 관계를 통하여 뉴턴의 운동 방정식으로부터 오일러-라그랑주 정리를 유도할 수 있으며 반대로 오일러-라그랑주 정리로부터 뉴턴의 운동 방정식을 유도할 수 있다. 라그랑주 역학의 핵심 물리량은 라그랑지언으로, 스칼라이다. 기본적으로 공간을 기술하는 벡터는 성분이 3개이고, 스칼라는 하나이기 때문에 계산이 덜 복잡하다. 실제로 다양한 물리 문제에서 힘, 속도, 각운동량, 토크 같은 개념들이 등장하는데, 이들은 벡터이므로 방향을 고려해줘야 하지만, 라그랑지언은 스칼라이니 방향을 고려할 필요가 없다.</p>
+<p>뉴턴 역학과 라그랑주 역학은 똑같은 자연현상을 기술하는 것처럼 보여도 둘은 물리 현상을 분석하는 시각이 근본적으로 다르다. 기본적으로, 뉴턴 역학에서 가장 중요하게 다루는 방정식은 누구나 들어본 적 있는 𝐹=𝑚𝑎이다. 이 식은 물체에 힘 𝐹이 작용하면 가속도 𝑎를 만든다는 세계관을 표현하고 있다. 즉, 원인인 힘이 있으면 그 결과로 가속도가 생기는 인과론적인 세계관인 것이다. 이에 따르면 현재 상태를 완벽하게 알고 있으면 머나먼 과거부터 시작해 머나먼 미래까지 한치의 오차 없이 정확하게 예측할 수 있다.</p>
+<p>하지만 라그랑주 역학의 세계관은 그렇지 않다. 라그랑주 역학을 한 마디로 요약하면 다음과 같다. 자연은 항상 액션이 최소화되는 것을 좋아한다.(해밀턴의 원리) 다시 말해 "신은 항상 자연을 최적화시킨다"는 것이다. 이 놀라운 결과는 마치 자연이 항상 어떤 목적(액션의 최소화)을 가지고 굴러가는 것처럼 보인다는 것을 말해준다. 더 놀라운 것은 이 법칙 하나만 가지고 뉴턴 역학이랑 완전히 똑같은 체계를 만들어낼 수 있다는 것이다. 실제로 이것은 과학자들 사이에서 뉴턴 역학보다 더 근본적인 공리로 채택되고 있으며, 고전 역학을 넘어서 현대 물리학에까지 적용되는 아주 중요한 원리이다. 이는 최소작용의 원리(least action principle)라고도 부른다.</p>
+<p>오일러-라그랑주 방정식</p>
+<p>물리량 𝑎의 시간 미분을 다음과 같이 표기하기로 약속하자.</p>
+<p>d𝑎/d𝑡≡𝑎˙</p>
+<p>시간에 대한 이계도함수는 다음과 같다.</p>
+<p>d<sup>2𝑎/d𝑡</sup>2≡𝑎¨</p>
+<p>물체의 위치에 대해 𝑥𝑖축의 좌표를 𝑥𝑖로 나타낼 것이며, 이것의 미분은 각 축에 대한 속도의 성분이 된다. 이때, 퍼텐셜 에너지는 위치에 대한 함수이므로 𝑈(𝑥𝑖)로 놓을 수 있고, 운동 에너지는 곧 이 위치의 시간 미분인 속도의 함수가 되므로 𝑇(𝑥˙𝑖)가 된다. 따라서 라그랑지언은 이들의 선형 결합이므로 𝑥𝑖, 𝑥˙𝑖의 함수이고, 라그랑지언이 속도와 위치의 함수라는 것을 명확히 해서 해밀턴의 원리를 다시 쓰면,</p>
+<p>𝛿∫𝑡1𝑡2𝐿(𝑥𝑖, 𝑥˙𝑖) d𝑡=0</p>
+<p>따라서 위의 해밀턴의 원리를 풀면 물체의 운동을 완벽히 설명할 수 있다. 이 식의 해는 다음 방정식의 해와 같음이 알려져 있다.</p>
+<p>∂𝐿/∂𝑥𝑖−d/d𝑡(∂𝐿/∂𝑥˙𝑖)=0</p>
+<p>위 식이 바로, 입자의 오일러-라그랑주 방정식 이 방정식은 라그랑주 역학의 핵심이라고 할 수 있으며, 뉴턴 역학으로 따지면 𝐹=𝑚𝑎의 역할을 하는 아주 중요한 식이다. 이러한 패러다임에 따라 역학 문제를 해석하는 방법을 라그랑주 역학이라고 부른다. 실제로 이 식은 뉴턴 역학과 같은 결과를 준다. 예를 들어 용수철에 매달려서 1차원 운동하는 입자를 생각해 보자. 이 입자는 𝑥만을 이용하여, 위치를 기술할 수 있으므로, 입자의 퍼텐셜 에너지와 운동 에너지는 다음과 같다.</p>
+<p>𝑈=1/2𝑘𝑥^2 𝑇=1/2𝑚𝑥˙^2</p>
+<p>따라서 이 계의 라그랑지언은</p>
+<p>𝐿=𝑇−𝑈=1/2𝑚𝑥˙<sup>2−1/2𝑘𝑥</sup>2</p>
+<p>이고, 이 라그랑지언을 오일러-라그랑주 방정식</p>
+<p>∂𝐿/∂𝑥−d/d𝑡(∂𝐿/∂𝑥˙)=0</p>
+<p>에 대입하면, 운동 방정식은 다음과 같다.</p>
+<p>𝑚𝑥¨=−𝑘𝑥</p>
+<p>이것은 뉴턴 역학의 결과와 완전히 일치한다.</p>
+<p>물리와 상관없이 수학적인 정의와 전개를 하다가 라그랑지안 L을 K(운동에너지) – V(위치에너지) 라는 물리량으로 해석하면, 추상적인 최소작용의 원리는 뉴턴의 운동법칙을 유도해 낸다. 이것은 라그랑지언 L에 무엇을 대응시키느냐에 따라서 다른 물리학 혹은 다른 운동방정식이 나올 수 있다는 개연성을 말한다. 실제로 어떠한 물리계를 다루느냐 하는 것은, L을 무엇으로 결정하느냐와 같다. 이러한 관계는 고전역학 만이 아니라 현대물리학에서도 마찬가지다.</p>
+<p>위치 에너지가 같은 곳을 모두 이으면 등고선이 된다. 그 등고선의 간격이 좁은 곳을 단면도로 보면 경사가 급하다는 것을 쉽게 알 수 있다. 간격이 좁다는 것은 미분계수(기울기)가 크다는 뜻이다. 이 때 미분계수는 위치가 달라질 때의 변화율이다. 그래서 위치에 대한 미분이다. 그런데 방향을 따질 때 물이 흘러가는 쪽을 플러스로 선택했다. 그러면 위치에너지가 줄어드는 방향으로 힘이 작용한다고 말할 수 있다. 그래서 F = - dV/dx 이다. 그러니까 라그랑지안에서 위치에너지 앞에 마이너스가 붙은 것은 순전히 역사적으로 그렇게 힘의 방향을 정했기 때문이다. 에너지의 차이 같은 게 아니라는 뜻. 또 단위와 차원을 따져보면 라그랑지안은 에너지와 같은 단위와 차원이지만, 그 내용은 에너지와 별로 관계가 없다. 라그랑주 역학에는 척도가 없다. 대상이 있을 뿐이다. 굳이 척도를 운운해야 한다면, 대상 자체가 그 자신의 척도이다.</p>
+<p>마찬가지로 해밀터니안 범함수도 모양으로 보면 마치 운동에너지와 위치에너지의 합인 것처럼 보이지만, 해밀터니안 자체는 에너지의 합이 아니다.</p>
+<h2 id="해밀터니언과-라그랑지안의-인문학적-관점">해밀터니언과 라그랑지안의 인문학적 관점</h2>
+<p>물리계의 운동은 <span class="pending" title="미공개 문서">최적화</span>와 변분 원리의 언어로 기술할 수 있지만, 이는 경제학에서 목적함수에 제약조건을 붙여 최적점을 찾는 문제와 적용 대상 및 해석이 다르다. ①결정론과 자유의지라는 문제 최소작용량 원리는 물체가 어느 경로로 가면 작용량이 최소(또는 최대)가 되는지 처음부터 알고 있다는 의미로 해석할 수도 있다. 이 최소작용량 원리를 맨 처음부터 가지고 있다면, 결국 예측적 앎은 불필요하게 되고, 언어에서도 시제가 존재할 수 없다. 처음부터 과거와 현재와 미래가 한꺼번에 주어지는 것이다. 게다가 샤피어-워프 가설을 염두에 두면 언어가 문화까지를 좌우할 수 있을 터라, 이런 문화는 과거와 현재와 미래가 늘 한꺼번에 주어지는 그런 성격의 문화이다.</p>
+<p>②섭리(攝理) 수학적으로 또는 물리학적으로 대상에 대한 모든 것을 하나의 함수(엄밀하게 말하면 범함수)로 표현할 수 있으리라는 믿음에 대한 것입니다. 물리학자의 관점에서 보면, 이것은 물리학에서 모든 종류의 상호작용에 대한 운동법칙을 최소작용량 원리(Principle of Least Action, PLA)로부터 유도할 수 있다는 매우 강력한 존재론적 주장입니다. 하나의 법칙(신의 법칙) 또는 원리로부터 모든 것을 유도해 낼 수 있으리라는 믿음은 독특한 접근입니다. 어떤 면에서 이것이 단지 기독교 전통만이 아니라 理를 근본적으로 탐구했던 동아시아의 성리학적 자연철학과도 깊이 맞물릴 수 있다.</p>
+<h2 id="뉴턴-역학과의-관계">뉴턴 역학과의 관계</h2>
+<p>뉴턴역학이 운동을 기술할 때, 속도와 가속도, 운동량, 힘 등의 벡터(크기와 방향) 양을 다루는 것에 반하여, 해석역학은 계(계)의 운동에너지, 위치에너지와 같은 스칼라(크기) 양으로 운동을 기술할 수 있기 때문에 편리한 경우가 많다. 같은 것이라고 하더라도 어떻게 표현하느냐에 따라 인식의 창이 넓어지는 것을 경험할 때가 있다. 뉴턴 역학의 운동방정식보다 일반화된 운동방정식. 뉴턴 역학은 물체에 미치는 힘은 이에 따른 운동을 수반한다고 본다. 즉, 하나의 사건(원인)이 다른 사건(결과)을 일으킨다. 인과론적인 역학론이다. 하지만, 라그랑주 역학은 운동이 어떤 물리량 작용을 최소로 유지하며 움직인다는 최소작용원리를 따른다고 본다. 이 관점에 따르면 운동은 자연이 가지고 있는 어떤 목적을 달성하기 위한 결과로 간주된다. 따라서, 라그랑주 역학은 목적론적인 역학론이라고 할 수 있다.</p>
+<p><a class="uri" href="https://profoundphysics.com/lagrangian-mechanics-for-beginners/">https://profoundphysics.com/lagrangian-mechanics-for-beginners/</a></p>
+<p>why is the Lagrangian T – V, exactly? Why is it not the sum of the kinetic and potential energy?</p>
+<p>First of all, the Lagrangian is NOT the total energy of an object, it is something entirely different. The Lagrangian has very little to do with the total energy, it can rather be thought of as a state of motion at any particular point in time, which is described by the kinetic and potential energies (since they include information about both the velocity and position). Now, there are basically two reasonable ways that you could describe the motion with these two quantities; you could try to describe the “state of motion” at each point by the total energy (T+V), or by the difference of the energies (T-V). Potential energy, however, isn’t really something that describes motion by itself. It can be converted into other forms of energy (namely kinetic energy), but potential energy itself does not describe motion, only the changes in potential energy do. This is why it makes sense to describe motion by the difference of kinetic and potential energy, rather than the sum of the two; it allows for a sensible trade-off between the kinetic and potential energies (i.e. they can convert into one another) because of the sign difference between them: Since the total energy (T+V) is a conserved quantity, it doesn’t change with time. Thus, it isn’t particularly useful in describing motion (although it can be made work in a different way, such as is done in Hamiltonian mechanics). The difference in energies (T-V), on the other hand, is not a conserved quantity (meaning its values can change with time), so it makes for a much more useful tool for describing motion. An interesting way to visualize this is by plotting the values for T+V and T-V for a pendulum (T+V being the total energy, which is called the Hamiltonian, but that’s not important for now): This gives a beautiful way of visualizing how the Lagrangian actually encodes a lot of information about the motion of a system (in this case, for a pendulum), which makes it a lot more useful than the total energy for modeling the dynamics of physical systems. Another reason for why the Lagrangian is the difference of kinetic and potential energy is simply because it gives the desirable results. In more advanced theories of physics, Lagrangians are simply treated as functions that generate equations of motion. So, a Lagrangian is judged by the usefulness of what results it gives and there is nothing more to it. In classical mechanics, this particular Lagrangian, L = T – V, is precisely the Lagrangian that generates Newton’s second law, F = ma. Ultimately, this comes from how forces are defined in terms of potential energies (the minus sign in L=T-V is what generates the minus sign here, which we’ll see later in the article): F=- To be fair, this Lagrangian of T-V is only really applicable to classical mechanicsTo be fair, this Lagrangian of T-V is only really applicable to classical mechanics. For example, in special relativity the Lagrangian takes a different form.</p>
+<p>As a layman, I can't offer too much, but I can offer how I think about action.</p>
+<p>S=∫Ldt</p>
+<p>The key distinction in classical mechanics between the Hamiltonian and the Lagrangian is that Hamiltonian (H) is the sum of kinetic energy (T) and potential energy (V), where as the Lagrangian (L) is the difference:</p>
+<p>H=T+V L=T−V</p>
+<p>In the case of simple harmonic motion (a mass, spring system for instance) we can use the following equations for the different types of energy:</p>
+<p>T=mv^2/2 V=kx^2/2</p>
+<p>I would refer you to most elementary texts, but the solution for position as a function of time for the simple harmonic system described is:</p>
+<p>x=Acos(t√(k/m)+ϕ)</p>
+<p>and for velocity:</p>
+<p>v=−A(√(k/m))sin(t√(k/m)+ϕ)</p>
+<p>Setting A=2, and m=k=1 we can plot the following graph over time: In this graph, the highlighted area, the area under the curve plotted by the lagrangian, is the action. The area under the curve depends on the interval of interest (however, for integer multiples of the wave period, and for infinite time, the action would equal zero [see note]). In any case, this should give an intuitive notion for action, and for the concept of a functional...the area under the curve for some interval is a number determined by the integral of a function:</p>
+<h2 id="action">action</h2>
+<p>Earlier, I covered what the action is (a quantity that describes a particular path through space and time). Now I’d like to explore what the principle of stationary action actually means.</p>
+<p>Now, you may be thinking that this is interesting and all, but why exactly should physical systems obey this principle? Why should an object take the path of stationary action instead of some other path? Fundamentally, nobody actually knows the real answer to this. It’s quite funny how the stationary action principle underlies pretty much all of modern physics, but nobody knows why it happens to be true. The best I can give you here is some kind of motivation as to why it might make sense that the universe should follow such a principle. To me, at least, it makes sense as to why the universe would want to (not that the universe would literally “want” anything, but I think you get the point) optimize stuff in such a way that something would be stationary. You could think of it as physical systems tending to evolve towards a state of equilibrium, just like in thermodynamics systems always evolve in a way in which it reaches a state of thermal equilibrium. The same kind of process could be thought of as applying to motion as well, but just as a much higher-level concept. The particular trajectory that makes the action stationary could be thought of as sort of the equilibrium state of the action, because the action does not vary (i.e. it is at a stationary point or an equilibrium state).</p>
+<h2 id="개념">개념</h2>
+<p>랑그랑쥬 함수는 비용 개념, net value 개념 창조자는 에너지 투입을 최소화하는 것이 목표 운동에너지와 위치에너지는 상치(trade-off)관계 포물선의 하부(극소점, 미분계수 = 0)에서 최적값(비용최소화) 결정</p>
+<h2 id="경로-의존성">경로 의존성</h2>
+<p>민주주의로 향하는 최단시간 경로를 구축</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="local%20optimum%20vs%20global%20optimum.html">local optimum vs global optimum</a> — 국지적 최선과 전역적 최선을 구분하는 관련 개념</li>
+<li><a href="%EA%B3%BC%EC%9C%A0%EB%B6%88%EA%B8%89%28%E9%81%8E%E7%8C%B6%E4%B8%8D%E5%8F%8A%2C%20%EA%B7%A0%ED%98%95%2C%20%EC%A4%91%EC%9A%A9%29.html">과유불급(過猶不及, 균형, 중용)</a> — "포물선의 최적값 -&gt; 미분값 0"이라는 동일한 최적화 논리</li>
+<li><a href="%ED%95%A8%EC%88%98%EC%A0%81%28%EC%9D%B8%EA%B3%BC%EC%A0%81%29%20%EB%B0%A9%EB%B2%95%EB%A1%A0%EC%9D%98%20%ED%99%98%EC%83%81.html">함수적(인과적) 방법론의 환상</a> — 이 문서가 대비시키는 인과론적 세계관에 대한 비판적 논의</li>
+<li><a href="../%EB%AC%BC%EB%A6%AC/lagrangian.html">ラグランジアンの物理的な意味</a> — 라그랑주 역학의 물리적 의미를 다루는 일본어 자매 문서</li>
+<li><span class="pending" title="미공개 문서">[통계역학] 해석역학</span> — 같은 해석역학 주제를 다루는 자매 문서</li>
+<li><span class="pending" title="미공개 문서">Generalized Momenta</span> — 라그랑주 역학에서 파생되는 일반화 운동량 개념</li>
+</ul>
+<p>친강 부장은 “과거 서구 식민주의는 세계에 큰 고통을 안겼다”며 “중국은 서구 식민주의의 낡은 경로를 이용하지 않을 것이며, 그 대신 인류가 평화와 안정을 얻는 세상을 만들 것”이라고 강조했다.</p>
+<figure>
+<img alt="187dd606ce0.bafa053f40f79110.jpg" src="media/187dd606ce0.bafa053f40f79110.jpg"/>
+<figcaption aria-hidden="true">187dd606ce0.bafa053f40f79110.jpg</figcaption>
+</figure>
+</main></body>
+</html>

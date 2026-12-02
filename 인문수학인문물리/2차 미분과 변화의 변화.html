@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>2차 미분과 변화의 변화</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">인문수학인문물리</a></nav><h1 id="차-미분과-변화의-변화">2차 미분과 변화의 변화</h1>
+<blockquote>
+<p><strong>핵심 명제:</strong> 매출이 늘어난다는 사실과 매출이 더 빠르게 늘어난다는 사실은 다르다. 숫자의 수준, 변화속도, 변화속도의 변화는 각각 다른 질문에 답한다.</p>
+</blockquote>
+<h2 id="수학-숫자-1차-미분-2차-미분">1. 수학: 숫자, 1차 미분, 2차 미분</h2>
+<p>시간 <span class="math inline">\(t\)</span>에 따른 매출 또는 수요를 <span class="math inline">\(Y(t)\)</span>라고 하자.</p>
+<ul>
+<li><strong><span class="math inline">\(Y(t)\)</span>:</strong> 현재 매출·수요의 수준</li>
+<li><strong><span class="math inline">\(Y'(t)\)</span>:</strong> 매출·수요가 증가하거나 감소하는 속도</li>
+<li><strong><span class="math inline">\(Y''(t)\)</span>:</strong> 그 증가·감소 속도가 빨라지는지 느려지는지</li>
+</ul>
+<p>예를 들어</p>
+<p><span class="math display">\[
+Y(t)=100+20t-t^2
+\]</span></p>
+<p>이면</p>
+<p><span class="math display">\[
+Y'(t)=20-2t,\qquad Y''(t)=-2
+\]</span></p>
+<p>이다.</p>
+<p>처음에는 <span class="math inline">\(Y'(t)&gt;0\)</span>이므로 매출이 계속 증가한다. 그러나 <span class="math inline">\(Y''(t)&lt;0\)</span>이므로 <strong>증가속도는 계속 둔화</strong>한다. <span class="math inline">\(t=10\)</span>에서 증가속도가 0이 되고 이후에는 <span class="math inline">\(Y(t)\)</span> 자체가 감소한다.</p>
+<p>여기서 중요한 것은 다음 세 상태를 구분하는 것이다.</p>
+<p><span class="math display">\[
+Y&gt;0 \neq Y'&gt;0 \neq Y''&gt;0
+\]</span></p>
+<p>‘높은 수준’, ‘성장 중’, ‘성장 가속’은 서로 다른 현상이다.</p>
+<h2 id="기업-경영-성장과-성장-둔화는-다르다">2. 기업 경영: 성장과 성장 둔화는 다르다</h2>
+<p>기업 매출이 다음과 같다고 하자.</p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th style="text-align: right;">매출</th>
+<th style="text-align: right;">증가액</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">+30</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">+40</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">+50</td>
+</tr>
+</tbody>
+</table>
+<p>매출이 증가하고 있을 뿐 아니라 증가액도 커지고 있다.</p>
+<p><span class="math display">\[
+Y'&gt;0,\qquad Y''&gt;0
+\]</span></p>
+<p>즉 <strong>성장 가속</strong>이다.</p>
+<p>그런데 이후가 다음처럼 바뀐다고 하자.</p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th style="text-align: right;">매출</th>
+<th style="text-align: right;">증가액</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">+50</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">+40</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">+30</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">+20</td>
+</tr>
+</tbody>
+</table>
+<p>매출은 여전히 늘고 있으므로</p>
+<p><span class="math display">\[
+Y'&gt;0
+\]</span></p>
+<p>이지만 증가액은 <span class="math inline">\(50\rightarrow40\rightarrow30\rightarrow20\)</span>으로 줄어든다.</p>
+<p><span class="math display">\[
+Y''&lt;0
+\]</span></p>
+<p>즉 회사는 성장하고 있지만 <strong>성장은 감속하고 있다.</strong></p>
+<p>경영자는 따라서 세 질문을 구분해야 한다.</p>
+<ul>
+<li><strong>규모의 질문:</strong> 지금 얼마나 팔고 있는가?</li>
+<li><strong>속도의 질문:</strong> 얼마나 빨리 성장하는가?</li>
+<li><strong>속도 변화의 질문:</strong> 성장 속도가 빨라지는가, 둔화하는가?</li>
+</ul>
+<p>설비투자, 인력 확충, 차입, 재고 확대는 현재 매출 수준만 보고 결정할 수 없다. 장래의 증가속도와 그 증가속도의 변화까지 봐야 투자 회수 가능성을 판단할 수 있다.</p>
+<h2 id="왜-주가는-1차-미분보다-2차-미분에-민감한가">3. 왜 주가는 1차 미분보다 2차 미분에 민감한가</h2>
+<p>주식시장에서는 이 구별이 특히 중요하다.</p>
+<p>주가는 현재의 매출이나 이익 자체가 아니라 <strong>미래 현금흐름에 대한 기대</strong>를 현재가치로 환산한 값에 가깝다.</p>
+<p>단순화하면</p>
+<p><span class="math display">\[
+P_t=\sum_{k=1}^{\infty}\frac{E_t(CF_{t+k})}{(1+r)^k}
+\]</span></p>
+<p>으로 생각할 수 있다.</p>
+<p>여기서 시장이 이미 어떤 기업에 대해</p>
+<blockquote>
+<p>앞으로 매출이 높은 속도로 성장할 것이다.</p>
+</blockquote>
+<p>라고 예상하고 있다면, 그 예상 성장률은 이미 오늘의 주가 <span class="math inline">\(P_t\)</span>에 상당 부분 반영되어 있다.</p>
+<p>따라서 실제 실적이 예상대로 성장했다는 사실만으로는 새로운 정보가 부족하다. 주가를 크게 움직이는 것은 오히려</p>
+<p><span class="math display">\[
+\text{기존 예상 성장률}\rightarrow\text{새로운 예상 성장률}
+\]</span></p>
+<p>의 변화다.</p>
+<p>성장률을 <span class="math inline">\(g(t)\)</span>라고 하면 시장이 민감하게 반응하는 것은 흔히</p>
+<p><span class="math display">\[
+\Delta g
+\]</span></p>
+<p>이며, <span class="math inline">\(g(t)\approx Y'(t)\)</span>라고 볼 때 이는 대략</p>
+<p><span class="math display">\[
+\Delta g\approx Y''(t)
+\]</span></p>
+<p>에 해당한다.</p>
+<p>그래서 <strong>주가는 실적의 1차 미분보다 2차 미분에 민감하게 움직이는 것처럼 보인다.</strong></p>
+<h2 id="실적은-사상-최고인데-주가는-왜-떨어지는가">4. 실적은 사상 최고인데 주가는 왜 떨어지는가</h2>
+<p>다음 상태를 생각해 보자.</p>
+<p><span class="math display">\[
+Y'&gt;0,\qquad Y''&lt;0
+\]</span></p>
+<p>기업의 매출과 이익은 계속 증가하고 있다. 그러나 증가속도는 낮아지고 있다.</p>
+<p>예를 들어 분기 매출 증가액이</p>
+<p><span class="math display">\[
++50\rightarrow+40\rightarrow+30\rightarrow+20
+\]</span></p>
+<p>으로 줄어든다면 기업은 여전히 성장하지만 성장의 가속도는 음수다.</p>
+<p>시장이 과거에 높은 성장의 지속을 주가에 반영해 놓았다면, 이때는 <strong>사상 최대 매출·사상 최대 이익을 발표하면서도 주가가 하락</strong>할 수 있다.</p>
+<p>겉으로 보면 역설이지만 수학적으로는 모순이 아니다.</p>
+<p><span class="math display">\[
+\boxed{Y'&gt;0,\qquad Y''&lt;0}
+\]</span></p>
+<p>이기 때문이다.</p>
+<p>즉 현재 상태는 좋아지고 있지만, <strong>좋아지는 속도는 나빠지고 있다.</strong></p>
+<h2 id="반대로-실적은-나쁜데-주가는-왜-먼저-오르는가">5. 반대로 실적은 나쁜데 주가는 왜 먼저 오르는가</h2>
+<p>반대의 경우도 가능하다.</p>
+<p>기업 이익이 여전히 감소한다고 하자.</p>
+<p><span class="math display">\[
+Y'&lt;0
+\]</span></p>
+<p>그런데 감소폭이</p>
+<p><span class="math display">\[
+-30\rightarrow-20\rightarrow-10
+\]</span></p>
+<p>으로 줄어들고 있다면</p>
+<p><span class="math display">\[
+Y''&gt;0
+\]</span></p>
+<p>이다.</p>
+<p>실적 자체는 여전히 나쁘지만 <strong>악화 속도는 개선되고 있다.</strong> 시장이 미래를 먼저 가격에 반영한다면 실제 실적이 바닥을 찍기 전에 주가가 먼저 반등할 수 있다.</p>
+<p>따라서 경기순환에서도 흔히</p>
+<p><span class="math display">\[
+\text{주가 저점}\rightarrow\text{실적 저점}
+\]</span></p>
+<p>의 순서가 나타날 수 있다.</p>
+<h2 id="정확한-표현-주가가-2차-미분-그-자체인-것은-아니다">6. 정확한 표현: 주가가 2차 미분 그 자체인 것은 아니다</h2>
+<p>“주가는 2차 미분을 반영한다”는 표현은 직관적으로 유용하지만 수학적으로 문자 그대로 받아들이면 안 된다.</p>
+<p>더 정확한 표현은 다음과 같다.</p>
+<p><span class="math display">\[
+\boxed{
+\Delta P
+\approx
+\text{미래 현금흐름 전망의 변화}
+-
+\text{이미 가격에 반영된 전망}
+}
+\]</span></p>
+<p>주가를 움직이는 것은 실제 <span class="math inline">\(Y''\)</span> 하나가 아니라 다음이 함께 작용한 결과다.</p>
+<ul>
+<li>예상 매출과 이익의 변화</li>
+<li>성장률 전망의 변화</li>
+<li>할인율과 금리의 변화</li>
+<li>위험 프리미엄의 변화</li>
+<li>경쟁구도와 시장점유율 전망</li>
+<li>시장이 기존에 얼마나 낙관·비관을 선반영했는가</li>
+</ul>
+<p>다만 성장기업에서는 미래 실적 전망의 수정이 <strong>성장률의 가속·감속</strong>에서 자주 발생하므로, 결과적으로 주가가 <span class="math inline">\(Y''\)</span>에 반응하는 것처럼 보이는 것이다.</p>
+<h2 id="차-미분과-변곡점은-같지-않다">7. 2차 미분과 변곡점은 같지 않다</h2>
+<p>이 둘은 반드시 구별해야 한다.</p>
+<ul>
+<li><span class="math inline">\(Y''(t)&lt;0\)</span>: 그래프가 아래로 굽고 증가속도가 줄어드는 상태</li>
+<li><strong>변곡점:</strong> 오목·볼록이 바뀌는 지점, 즉 보통 <span class="math inline">\(Y''\)</span>의 부호가 바뀌는 지점</li>
+<li><strong>최고점:</strong> <span class="math inline">\(Y'(t)\)</span>가 양수에서 음수로 바뀌는 지점</li>
+</ul>
+<p>따라서 <span class="math inline">\(Y''&lt;0\)</span>이라고 해서 그 순간이 변곡점인 것은 아니다.</p>
+<p>성장률이 이미 계속 둔화되고 있었다면 <span class="math inline">\(Y''&lt;0\)</span>인 구간 전체가 존재할 수 있으며, 그 안의 어느 한 지점에서 <span class="math inline">\(Y'=0\)</span>이 되어 매출이나 이익의 최고점이 나타날 수 있다.</p>
+<h2 id="ai-산업과-절대-매출-증가액">8. AI 산업과 절대 매출 증가액</h2>
+<p>AI 기업처럼 성장률이 높은 기업에서는 단순한 전년 대비 성장률(%)만 보면 성장의 가속·감속을 놓칠 수 있다.</p>
+<p>예를 들어 매출이 커질수록 같은 절대 증가액이라도 성장률(%)은 자연스럽게 낮아질 수 있기 때문이다. 따라서 성장의 동학을 볼 때는</p>
+<p><span class="math display">\[
+\Delta Y_t=Y_t-Y_{t-1}
+\]</span></p>
+<p>즉 <strong>분기별 절대 매출 증가액</strong>을 함께 보는 것이 유용하다.</p>
+<p>절대 증가액이</p>
+<p><span class="math display">\[
+160\rightarrow100\rightarrow90
+\]</span></p>
+<p>처럼 줄어들면, 매출 자체가 계속 증가하더라도 성장 모멘텀이 약해지고 있다는 신호가 된다.</p>
+<p>이는 AI 기업 매출에서 끝나지 않고 다음 가치사슬에 연결될 수 있다.</p>
+<p><span class="math display">\[
+\text{AI 매출}
+\rightarrow
+\text{CAPEX}
+\rightarrow
+\text{GPU/HBM 수요}
+\rightarrow
+\text{반도체 기업 이익}
+\rightarrow
+\text{주가}
+\]</span></p>
+<p>따라서 AI 서비스 매출의 성장 가속도가 둔화하면 실제 GPU 주문이나 HBM 수요가 아직 줄지 않았더라도 금융시장은 그 가능성을 먼저 가격에 반영할 수 있다.</p>
+<h2 id="인문수학적-의미-결과가-아니라-변화의-층위를-본다">9. 인문수학적 의미: 결과가 아니라 변화의 층위를 본다</h2>
+<p>미분의 중요한 의미는 단순한 계산기법이 아니라 <strong>현상을 층위별로 나누어 보는 사고법</strong>에 있다.</p>
+<p><span class="math display">\[
+Y\rightarrow Y'\rightarrow Y''
+\]</span></p>
+<p>는 각각 다른 질문이다.</p>
+<ul>
+<li><span class="math inline">\(Y\)</span>: 지금 상태가 어떠한가?</li>
+<li><span class="math inline">\(Y'\)</span>: 어느 방향으로 얼마나 빠르게 변하는가?</li>
+<li><span class="math inline">\(Y''\)</span>: 그 변화 자체가 빨라지는가 느려지는가?</li>
+</ul>
+<p>교육, 조직, 소득, 기술발전, 인구, 경기, 기업성장에서도 같은 사고방식이 적용된다.</p>
+<p>학생의 성적이 오르고 있어도 향상 속도가 둔화할 수 있고, 고객 수가 계속 늘어도 신규 고객 증가폭은 줄어들 수 있으며, 경제성장률이 플러스여도 성장률 자체는 계속 하락할 수 있다.</p>
+<p>따라서 <strong>좋다/나쁘다라는 정적인 판단보다, 변화의 방향과 변화속도의 변화를 구분하는 것이 중요하다.</strong> 이것이 2차 미분을 인문·경제 현상에 적용하는 핵심이다.</p>
+<h2 id="핵심-정리">핵심 정리</h2>
+<p><span class="math display">\[
+\boxed{
+\text{수준}\rightarrow\text{변화속도}\rightarrow\text{변화속도의 변화}
+}
+\]</span></p>
+<p>주식시장에 적용하면 다음처럼 정리할 수 있다.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>상태</th>
+<th>수학적 표현</th>
+<th>해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실적 증가·성장 가속</td>
+<td><span class="math inline">\(Y'&gt;0,\ Y''&gt;0\)</span></td>
+<td>가장 강한 성장 국면</td>
+</tr>
+<tr>
+<td>실적 증가·성장 둔화</td>
+<td><span class="math inline">\(Y'&gt;0,\ Y''&lt;0\)</span></td>
+<td>실적은 좋지만 주가 조정 가능</td>
+</tr>
+<tr>
+<td>실적 감소·감소폭 축소</td>
+<td><span class="math inline">\(Y'&lt;0,\ Y''&gt;0\)</span></td>
+<td>실적은 나쁘지만 주가 선반등 가능</td>
+</tr>
+<tr>
+<td>실적 감소·악화 가속</td>
+<td><span class="math inline">\(Y'&lt;0,\ Y''&lt;0\)</span></td>
+<td>가장 약한 국면</td>
+</tr>
+</tbody>
+</table>
+<p>따라서</p>
+<p><span class="math display">\[
+\boxed{
+\text{주가는 현재의 성장보다 ‘기대된 성장경로의 변화’에 더 민감하다}
+}
+\]</span></p>
+<p>라는 표현이 가장 정확하다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">주가</span> — 주가와 기대, 성장률, 2차·3차 미분의 금융시장 적용</li>
+<li>DCF — 미래 현금흐름의 현재가치</li>
+<li><span class="pending" title="미공개 문서">PER EPS</span> — 기업 이익과 밸류에이션</li>
+<li><a href="Trade-off%EC%9D%98%20%EC%88%98%ED%95%99%EA%B3%BC%20%EC%84%A0%ED%83%9D%EC%9D%98%20%EC%B2%A0%ED%95%99.html">Trade-off의 수학과 선택의 철학</a> — 한계편익과 한계비용의 변화</li>
+<li><a href="%EC%83%9D%EC%82%B0%ED%95%A8%EC%88%98%EC%99%80%20%EC%9D%B8%EC%9E%90%EC%9D%98%20%EC%A4%91%EC%9A%94%EC%84%B1.html">생산함수와 인자의 중요성</a> — 투입과 산출의 관계</li>
+<li><a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EC%96%91%EC%9D%98%20%EB%90%98%EB%A8%B9%EC%9E%84.html">양의 되먹임</a> — 변화가 다시 다음 변화를 증폭할 때의 시스템 구조</li>
+<li><a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EC%B0%BD%EB%B0%9C%ED%9A%A8%EA%B3%BC%28%EC%9E%84%EA%B3%84%EC%A0%90%29.html#%EC%9E%84%EA%B3%84%EC%A0%90-%EC%9D%B4%EB%A1%A0%EC%B9%B4%ED%83%80%EC%8A%A4%ED%8A%B8%EB%A1%9C%ED%94%BC-%EC%9D%B4%EB%A1%A0">임계점 이론(카타스트로피 이론)</a> — 연속적 변화와 급격한 전환의 구별</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li>성장률</li>
+<li>기대수익률</li>
+<li>AI CAPEX</li>
+<li><span class="pending" title="미공개 문서">반도체</span></li>
+<li><span class="pending" title="미공개 문서">미분방정식</span></li>
+</ul>
+</main></body>
+</html>

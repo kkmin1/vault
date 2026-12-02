@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>확률의 곱셈법칙과 조건부 성공</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">인문수학인문물리</a></nav><h1 id="확률의-곱셈법칙과-조건부-성공">확률의 곱셈법칙과 조건부 성공</h1>
+<blockquote>
+<p><strong>핵심 명제:</strong> 성공에 여러 조건이 동시에 필요하다면, 각 조건의 성공 가능성이 꽤 높아도 전체 성공 가능성은 예상보다 낮을 수 있다. 다만 조건 간 독립을 확인하지 않고 확률을 단순히 곱해서는 안 된다.</p>
+</blockquote>
+<p>실제 시스템의 위험평가 결과가 아니라 수학 개념을 설명하는 예시이다. 기존 <a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EA%B3%B1%EC%9D%98%20%EB%B2%95%EC%B9%99.html">곱의 법칙</a>은 상호작용과 승법적 과정 자체에 초점을 두며, 여기서는 <strong>동시에 성립해야 하는 조건의 확률</strong>에 범위를 한정한다.</p>
+<h2 id="가장-쉬운-질문-좋은-조건-셋이면-성공도-확실한가">1. 가장 쉬운 질문: 좋은 조건 셋이면 성공도 확실한가?</h2>
+<p>신제품 성공에 세 조건이 모두 필요하다고 가정하자. A는 기술 완성, B는 시장 수용, C는 자금 확보이다. 각 조건이 성립할 확률이 독립적으로 0.9라고 <strong>가정</strong>하면 세 조건이 모두 충족될 확률은 다음과 같다.</p>
+<p><span class="math display">\[P(A\cap B\cap C)=0.9\times0.9\times0.9=0.729\]</span></p>
+<p>개별 조건의 가능성은 각각 90%이지만, 전체 성공 가능성은 <strong>72.9%</strong>다. 이것이 여러 필수 조건을 갖춘 사업이나 제도의 위험을 검토할 때 곱셈법칙이 주는 통찰이다.</p>
+<h2 id="독립이-아닐-때는-조건부확률">2. 독립이 아닐 때는 조건부확률</h2>
+<p>확률의 일반적인 곱셈법칙은 다음과 같다.</p>
+<p><span class="math display">\[P(A\cap B)=P(A)P(B\mid A)\]</span></p>
+<p>세 사건에 대해서는 다음과 같다.</p>
+<p><span class="math display">\[P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B)\]</span></p>
+<p>사건들이 <strong>서로 독립일 때에만</strong> <span class="math inline">\(P(A\cap B\cap C)=P(A)P(B)P(C)\)</span>로 단순화된다. 자금 확보 가능성은 기술 완성 여부에 영향을 받을 수 있으므로 실제 신제품 사례를 독립이라고 단정해서는 안 된다.</p>
+<h2 id="경제경영학적-연결">3. 경제·경영학적 연결</h2>
+<ul>
+<li><strong>신사업:</strong> 기술, 유통, 고객 수용이 모두 필요하다면 가장 취약한 조건 하나가 전체 사업 성공을 제약할 수 있다. 이 경우에는 조건 간 의존성을 조사해야 한다.</li>
+<li><strong>조직의 실행:</strong> 기획 승인, 생산 준비, 납품이 순서대로 요구될 때 단계별 달성 가능성을 계산하면 최종 완료 가능성을 더 구체적으로 논의할 수 있다.</li>
+<li><strong>AI 안전:</strong> 모델 자체, 도구 권한, 외부 환경에 별도 통제가 있다고 하더라도 전체 안전성을 개별 항목의 높은 수치만으로 보증할 수 없다. ‘모든 장치가 작동해야 안전한’ 직렬 구조와 ‘하나라도 작동하면 막는’ 중복 방어 구조는 계산이 다르다.</li>
+</ul>
+<h2 id="모두-성공과-하나만-성공을-구별하기">4. '모두 성공'과 '하나만 성공'을 구별하기</h2>
+<p>서로 독립인 방어 장치 A와 B의 차단 성공확률이 각각 90%라고 가정하자.</p>
+<ul>
+<li><strong>두 장치가 모두 작동해야만 차단:</strong> 성공확률 <span class="math inline">\(0.9\times0.9=0.81\)</span>.</li>
+<li><strong>둘 중 하나만 작동해도 차단:</strong> 실패확률 <span class="math inline">\(0.1\times0.1=0.01\)</span>, 따라서 차단 성공확률 <span class="math inline">\(1-0.01=0.99\)</span>.</li>
+</ul>
+<p>같은 장치 두 개라도 설계 방식에 따라 81%와 99%라는 서로 다른 결과가 나온다. <strong>수학 공식에 숫자를 대입하기 전에 무엇이 성공 조건인지 정의하는 일</strong>이 중요하다.</p>
+<h2 id="인문학적-함의">5. 인문학적 함의</h2>
+<p>개인의 능력과 의지가 충분해도 성공에 필요한 제도, 기회, 협력 조건이 갖추어지지 않으면 결과는 달라질 수 있다. 반대로 성공한 결과만 보고 모든 과정이 쉽게 이루어졌다고 추정하는 것도 오류다. 확률의 곱셈법칙은 개인의 성취를 폄하하는 공식이 아니라, <strong>성과를 만들어 내는 여러 조건을 함께 살펴보게 하는 사고 도구</strong>이다.</p>
+<h2 id="주의할-점">6. 주의할 점</h2>
+<ol type="1">
+<li>‘더하기는 독립, 곱하기는 상호의존’이라는 등식은 일반적인 수학 법칙이 아니다. 확률에서는 독립일 때 곱셈이 단순해지고, 비독립일 때는 조건부확률을 사용한다.</li>
+<li>설명에 쓴 90%는 가상 수치다. 실제 기업이나 AI 시스템에 그대로 적용할 수 없다.</li>
+<li>공통 원인이 두 장치를 동시에 실패시키면 독립에 기초한 중복 방어 계산은 안전성을 과대평가할 수 있다. 이 부분은 <a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EA%B3%B1%EC%9D%98%20%EB%B2%95%EC%B9%99.html">곱의 법칙</a>, <a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.html">네트워크</a>, <a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EC%96%91%EC%9D%98%20%EB%90%98%EB%A8%B9%EC%9E%84.html">양의 되먹임</a>에서 확장하여 다룬다.</li>
+</ol>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EA%B3%B1%EC%9D%98%20%EB%B2%95%EC%B9%99.html">곱의 법칙</a> — 승법적 과정과 상호작용에 초점을 둔 기존 문서</li>
+<li><a href="%EC%83%9D%EC%82%B0%ED%95%A8%EC%88%98%EC%99%80%20%EC%9D%B8%EC%9E%90%EC%9D%98%20%EC%A4%91%EC%9A%94%EC%84%B1.html">생산함수와 인자의 중요성</a> — 여러 투입요소와 생산 결과의 관계</li>
+<li><a href="Trade-off%EC%9D%98%20%EC%88%98%ED%95%99%EA%B3%BC%20%EC%84%A0%ED%83%9D%EC%9D%98%20%EC%B2%A0%ED%95%99.html">Trade-off의 수학과 선택의 철학</a> — 상충하는 목표와 제약 하의 선택</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">조건부확률</span></li>
+</ul>
+</main></body>
+</html>
