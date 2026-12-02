@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>자산 원금회복 수익률</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">금융</a></nav><h1 id="document-title">자산 원금회복 수익률</h1><p>이번 기에 자산 가치가 <span class="math inline">\(x\%\)</span> 만큼 하락했으면 다음 기에 몇 <span class="math inline">\(\%\)</span> 상승해야 원금을 회복할 수 있는가?</p>
+<h2 id="기본-공식">기본 공식</h2>
+<ul>
+<li><span class="math inline">\(A\)</span> : 원금 (자산의 초기 가치)</li>
+<li><span class="math inline">\(P\)</span> : 다음 기 자산 가치</li>
+<li><span class="math inline">\(x\)</span> : 자산가치 하락률</li>
+</ul>
+<p><span class="math display">\[P = A(1-x)\]</span></p>
+<p><span class="math display">\[\therefore\; A = \frac{P}{1-x}\]</span></p>
+<p>즉 <span class="math inline">\(\dfrac{1}{1-x}\)</span>배 상승해야 원금 회복.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">하락률 <span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">계산</th>
+<th style="text-align: center;">필요 상승률</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(10\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{1}{1-0.1} = \dfrac{10}{9} \approx 1.1111\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11.11\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(30\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{1}{1-0.3} = \dfrac{10}{7} \approx 1.4286\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(42.86\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(50\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{1}{1-0.5} = 2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="일반화-하락률-x-회복-상승률-y">일반화 (하락률 <span class="math inline">\(x\%\)</span> → 회복 상승률 <span class="math inline">\(y\%\)</span>)</h2>
+<p><span class="math display">\[y = \frac{100x}{100 - x}\]</span></p>
+<h3 id="유도">유도</h3>
+<ol type="1">
+<li>초기 자산 가치를 <span class="math inline">\(A\)</span>라 하면, <span class="math inline">\(x\%\)</span> 하락 후 가치는 <span class="math inline">\(A\left(1 - \dfrac{x}{100}\right)\)</span></li>
+<li>여기서 <span class="math inline">\(y\%\)</span> 상승하여 원금 <span class="math inline">\(A\)</span>를 회복해야 하므로:</li>
+</ol>
+<p><span class="math display">\[A\left(1 - \frac{x}{100}\right)\left(1 + \frac{y}{100}\right) = A\]</span></p>
+<ol start="3" type="1">
+<li>양변을 <span class="math inline">\(A\)</span>로 나누면 (<span class="math inline">\(A \ne 0\)</span>):</li>
+</ol>
+<p><span class="math display">\[\left(1 - \frac{x}{100}\right)\left(1 + \frac{y}{100}\right) = 1\]</span></p>
+<p><span class="math display">\[1 + \frac{y}{100} = \frac{1}{1 - \frac{x}{100}} = \frac{100}{100-x}\]</span></p>
+<p><span class="math display">\[\frac{y}{100} = \frac{100}{100-x} - 1 = \frac{x}{100-x}\]</span></p>
+<p><span class="math display">\[\boxed{\;y = \frac{100x}{100-x}\;}\]</span></p>
+<h3 id="예시">예시</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">하락률 <span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y = \dfrac{100x}{100-x}\)</span></th>
+<th style="text-align: center;">필요 상승률</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(10\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{1000}{90} \approx 11.11\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11.11\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(20\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{2000}{80} = 25\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(50\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{5000}{50} = 100\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>핵심:</strong> 하락률 <span class="math inline">\(x\%\)</span>보다 회복에 필요한 상승률 <span class="math inline">\(y\%\)</span>가 항상 더 크다. 하락은 원금 대비 비율이고, 상승은 이미 줄어든 금액 대비 비율이기 때문이다. → 자산가치 하락률이 클수록 원금 회복에 필요한 상승률은 비선형적으로 커진다.</p>
+</blockquote>
+<h2 id="레버리지-etf-예시-반도체-3배-레버리지-soxl">레버리지 ETF 예시 (반도체 3배 레버리지 SOXL)</h2>
+<h3 id="롱포지션">1. 롱포지션</h3>
+<p>일별 변동: <span class="math inline">\(-30\%,\;-28\%,\;+26\%,\;+18\%,\;+55\%,\;-35\%,\;+6\%\)</span></p>
+<p><strong>1배:</strong></p>
+<p><span class="math display">\[100 \times 0.70 \times 0.72 \times 1.26 \times 1.18 \times 1.55 \times 0.65 \times 1.06 \approx 80.03\]</span></p>
+<p>→ 원금에서 약 <span class="math inline">\(20\%\)</span> 손실</p>
+<p><strong>3배:</strong></p>
+<p><span class="math display">\[100 \times (1-0.90)(1-0.84)(1+0.78)(1+0.54)(1+1.65)(1-1.05)(1+0.18) \approx -0.69\]</span></p>
+<p>→ <span class="math inline">\(0.68\)</span>원 부채 (사실상 전액 손실)</p>
+<h3 id="숏포지션">2. 숏포지션</h3>
+<p><strong>3배:</strong></p>
+<p><span class="math display">\[100 \times (1+0.90)(1+0.84)(1-0.78)(1-0.54)(1-1.65)(1+1.05)(1-0.18) \approx -38.66\]</span></p>
+<p>→ <span class="math inline">\(38\)</span>원 부채</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%A3%BC%EC%8B%9D%EC%97%90%EC%84%9C%EC%9D%98%20%EB%B2%84%EB%B8%94%20%ED%98%84%EC%83%81%EC%9D%84%20%EC%88%98%EC%9A%94%20%EA%B3%B5%EA%B8%89%20%EA%B3%A1%EC%84%A0%EC%9D%98%20%EA%B4%80%EC%A0%90%EC%97%90%EC%84%9C%20%EC%84%A4%EB%AA%85.html">주식 버블 현상</a> — 버블 붕괴 후 원금 회복의 어려움과 연결</li>
+<li><a href="The%20Binomial%20Model.html">The Binomial Model</a> — 이항 모델의 확률적 수익률 계산</li>
+<li><a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EC%82%B0%EC%88%A0%ED%8F%89%EA%B7%A0%20vs%20%EA%B8%B0%ED%95%98%ED%8F%89%EA%B7%A0.html">산술평균 vs 기하평균</a> — 수익률 계산의 기하평균적 성격(곱의 법칙) 설명</li>
+<li><a href="../%EB%B3%B5%EC%9E%A1%EA%B3%84/%EA%B3%B1%EC%9D%98%20%EB%B2%95%EC%B9%99.html">곱의 법칙</a> — 수익률의 곱셈적 복합 구조</li>
+<li><span class="pending" title="미공개 문서">영업레버리지 vs 재무레버리지</span> — 레버리지와 손실 증폭의 관계</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">기하평균</span></li>
+<li><span class="pending" title="미공개 문서">변동성 드래그</span></li>
+</ul>
+</main></body>
+</html>
