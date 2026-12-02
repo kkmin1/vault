@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>찔러보기 전략과 동태게임 — 선공·후공의 정보 우위와 순방향 추론</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">게임이론</a></nav><h1 id="찔러보기-전략과-동태게임-선공후공의-정보-우위와-순방향-추론">찔러보기 전략과 동태게임 — 선공·후공의 정보 우위와 순방향 추론</h1>
+<blockquote>
+<p>핵심 명제: 먼저 움직이는 행위자가 무조건 유리한 것도, 나중에 움직이는 행위자가 무조건 유리한 것도 아니다. 누가 상대의 정보를 얻는지, 누가 자기 의도를 노출하는지, 그리고 누가 최종 선택권을 갖는지에 따라 순차게임의 균형이 바뀐다. 행동의 의미를 상대가 합리적으로 추론한다면 <strong>순방향 추론(forward induction)</strong>이 균형 선택에 추가 제약을 부여한다.</p>
+</blockquote>
+<p>작성: 2026-11-12. 대화에서 만든 예제들은 교육용 모형이며, 콜버그·메르텐스 원논문의 게임을 그대로 인용한 것은 아니다.</p>
+<h2 id="개념-및-문제의식">1. 개념 및 문제의식</h2>
+<ul>
+<li><strong>찔러보기(probing)</strong>: 상대의 반응이나 유형을 알아보기 위해 소규모 시험 행동을 취하는 전략적 행위. 문헌에서 probing, active learning, experimentation 등의 표현이 사용되지만 '찔러보기 전략'은 단일한 공식 균형 개념은 아니다.</li>
+<li><strong>군사적 전투정찰(reconnaissance in force)</strong>: 접촉·제한적 공격으로 적의 전력·배치·대응을 노출시키는 행동. 단순 관측 정찰과 구별한다.</li>
+<li><strong>바둑의 응수타진(應手打診)</strong>: 상대의 응수를 확인해 후속 작전을 설계하는 수법. 실제로는 그 수가 자기 의도와 약점을 노출할 수도 있다.</li>
+<li><strong>역방향 추론(backward induction)</strong>: 게임의 마지막 결정부터 앞쪽으로 거슬러 계산하여 각 단계 최적 행동을 찾는 방법.</li>
+<li><strong>순방향 추론(forward induction)</strong>: 상대가 지금까지 선택한 행동, 특히 안전한 대안이나 지배되는 선택을 포기한 사실을 토대로 상대의 향후 의도를 추론하는 논리.</li>
+<li><strong>내시균형(NE)</strong>: 다른 참가자의 전략을 주어진 것으로 볼 때 누구도 자신의 전략만 변경해 이득을 얻지 못하는 전략 조합.</li>
+<li><strong>부분게임완전균형(SPNE)</strong>: 모든 부분게임에서 내시균형을 이루는 전략 조합. 완전정보 순차게임에서 특히 유용하다.</li>
+<li><strong>완전베이지안균형(PBE)</strong>: 각 정보집합에서 최적 행동과 가능한 곳에서 베이즈 규칙을 따르는 믿음이 일치하는 전략·믿음 체계. PBE는 정의의 세부 강도에 따라 비경로 믿음 취급이 달라질 수 있다.</li>
+</ul>
+<h3 id="선공자와-후공자의-두-가지-상반된-효과">선공자와 후공자의 두 가지 상반된 효과</h3>
+<ol type="1">
+<li><strong>선공의 정보 획득 효과</strong>: 먼저 작은 행동을 취해 후공자의 유형별 반응을 끌어낸다. 반응을 관찰하고 <em>다시 결정할 수 있다면</em> 선공이 유리할 수 있다.</li>
+<li><strong>선공의 정보 노출 효과</strong>: 먼저 선택한 진로·목표가 확정되어 상대에게 관찰된다. 상대가 최적 대응을 한다면 후공이 유리할 수 있다.</li>
+<li><strong>신호와 추론 효과</strong>: 상대가 왜 그 행동을 했는지 추론하고, 행위자도 그러한 해석을 내다본다. 이는 단순 관찰 이상의 균형 선택 문제를 낳는다.</li>
+</ol>
+<hr/>
+<h2 id="예제-a-선공-우위-방어력-탐색을-위한-전투정찰">2. 예제 A — 선공 우위: 방어력 탐색을 위한 전투정찰</h2>
+<p>두 국가 A(공격 가능 행위자)와 B(방어자)가 대치한다. 자연(Nature)이 B의 유형을 <strong>강형 S</strong> 또는 <strong>약형 W</strong>로 정하며 확률은 각 1/2이다. B는 자기 유형을 알지만 A는 모른다.</p>
+<h3 id="행동-순서">2.1 행동 순서</h3>
+<ol type="1">
+<li>A는 <strong>즉시 공격</strong>, <strong>포기</strong>, <strong>찔러보기(정찰)</strong> 중 하나를 선택한다.</li>
+<li>찔러보기를 받으면 B는 <strong>강경 응수 H</strong> 또는 <strong>소극 응수 L</strong>을 택한다. A는 응수를 관찰하지만 B의 유형은 직접 관찰하지 못한다.</li>
+<li>A는 관찰한 응수에 따라 <strong>본격 공격</strong> 또는 <strong>철수</strong>한다.</li>
+</ol>
+<p>찔러보기 비용은 A에게 0.5. 본격 공격의 보수는 상대가 강하면 A에게 -3, 약하면 +4이다. 공격받는 B의 손실은 강형 -1, 약형 -2. 공격 없이 철수하면 B의 보수는 0이다. 약형이 강경 응수를 흉내 내면 3의 추가 비용을 부담하지만, 강형은 강경 응수 비용이 0이다. 여기서는 소극 응수 비용은 없다고 가정한다.</p>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+</colgroup>
+<thead>
+<tr>
+<th>B 유형</th>
+<th style="text-align: right;">A의 공격 보수(정찰비 제외)</th>
+<th style="text-align: right;">B가 공격당했을 때 보수</th>
+<th style="text-align: right;">강경 응수 자체 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>강형 S</td>
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>약형 W</td>
+<td style="text-align: right;">+4</td>
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="분리균형separating-equilibrium의-확인">2.2 분리균형(separating equilibrium)의 확인</h3>
+<p>후보 균형 전략:</p>
+<ul>
+<li>B가 S이면 H, W이면 L.</li>
+<li>A는 H를 보면 철수, L을 보면 공격.</li>
+<li>A의 사후 믿음은 베이즈 규칙에 의해 <code>P(S|H)=1</code>, <code>P(W|L)=1</code>.</li>
+</ul>
+<p>최적 대응 검증:</p>
+<ul>
+<li>S가 H를 택하면 A가 철수하여 B의 보수 0. S가 L로 일탈하면 공격당해 -1. 따라서 H가 최적.</li>
+<li>W가 L을 택하면 공격당해 -2. W가 H로 위장하면 철수를 유도하나 모방 비용 3을 치러 -3. 따라서 L이 최적.</li>
+<li>A는 H 이후 공격 시 -3이므로 철수(0)가 최적; L 이후 공격 시 +4이므로 공격이 최적.</li>
+</ul>
+<p>A가 정찰하지 않고 즉시 공격하면 기대보수는</p>
+<p><span class="math display">\[
+V_{\mathrm{즉시}}=\tfrac12(-3)+\tfrac12(4)=0.5.
+\]</span></p>
+<p>정찰 후 분리균형을 이용하면</p>
+<p><span class="math display">\[
+V_{\mathrm{정찰}}=\tfrac12(0)+\tfrac12(4)-0.5=1.5.
+\]</span></p>
+<p>포기는 0이다. 따라서 A는 정찰을 택한다. B의 사전 기대보수는 S에서 0, W에서 -2이므로 <code>-1</code>이다. <strong>균형 기대보수는 (A,B)=(1.5,-1)</strong>.</p>
+<p>이 결과는 <em>하나의</em> PBE(위 가정에서의 분리균형)를 제시한다. 모든 가능한 균형이 유일하다고 주장하는 것은 아니다.</p>
+<h3 id="정보가치">2.3 정보가치</h3>
+<p>정찰 전 최선의 보수는 0.5, 정찰 후 비용 차감 보수는 1.5이므로 정찰의 <strong>순개선 효과는 1.0</strong>이다. 정보를 완전히 얻었을 때 정찰비 차감 전의 기대보수는 2이다.</p>
+<p>일반적으로 신호 <code>s</code>, 숨겨진 유형 <code>θ</code>, 후속 행동 <code>a</code>, 정보 획득 비용 <code>c</code>에 대해</p>
+<p><span class="math display">\[
+V_{\mathrm{정보}}=\sum_s P(s)\max_a E[u(a,\theta)\mid s]-c,
+\]</span></p>
+<p><span class="math display">\[
+V_{\mathrm{무정보}}=\max_a E[u(a,\theta)].
+\]</span></p>
+<p>따라서 탐색이 유리한 충분한 비교기준은 <code>V_정보 &gt; V_무정보</code>이다. 단, 상대가 전략적으로 거짓 응수를 하거나 탐색 행위 자체가 상대에게 정보를 전달하는 비용은 이 단순 계산에서 별도 고려해야 한다.</p>
+<h3 id="바둑군사적-직관">2.4 바둑·군사적 직관</h3>
+<p>제한적 공격을 통해 방어자의 응수를 확인하고, 강한 방어에는 철수하고 약한 방어에는 전진하는 정찰전과 유사하다. 바둑에서도 상대 돌에 시험 수를 둔 뒤 응수에 따라 큰 곳을 택하거나 국지전을 계속할 수 있을 때 탐색의 가치가 생긴다. 특히 <strong>시험 수를 둔 뒤에도 후속 선택권이 남아 있어야</strong> 한다.</p>
+<hr/>
+<h2 id="예제-b-후공-우위-경로-노출과-최적-대응의-게임">3. 예제 B — 후공 우위: 경로 노출과 최적 대응의 게임</h2>
+<p>이전 대화에서 만든 후공 우위 시장선택 표는 순서를 뒤집은 경우 보수행렬이 일관되지 않았다. 이를 피하기 위해 <strong>동일한 보수행렬을 그대로 유지하면서 행동 순서만 바꾸어 균형이 역전되는</strong> 다음 모형으로 교체한다.</p>
+<p>A는 침투자, B는 순찰자다. 각자는 경로 X 또는 Y를 고른다. A는 B의 순찰을 피하기를 원하고 B는 A를 붙잡기를 원한다. A와 B가 같은 경로면 B가 이득, 다른 경로면 A가 이득이다. 보수는 합이 0인 제로섬으로 둔다.</p>
+<table>
+<thead>
+<tr>
+<th>A의 경로  B의 순찰</th>
+<th>X</th>
+<th>Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X</strong></td>
+<td>(-2, +2)</td>
+<td>(+2, -2)</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>(+2, -2)</td>
+<td>(-2, +2)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a가-먼저-경로를-확정하고-b가-관찰하는-경우">3.1 A가 먼저 경로를 확정하고 B가 관찰하는 경우</h3>
+<ul>
+<li>A가 X이면 B는 X에서 순찰하는 것이 최적: (-2,+2).</li>
+<li>A가 Y이면 B는 Y에서 순찰하는 것이 최적: (-2,+2).</li>
+<li>A는 X와 Y 어느 쪽을 선택하든 -2를 받는다.</li>
+</ul>
+<p><strong>SPNE의 균형 보수: <code>(A,B)=(-2,+2)</code></strong>. A의 첫 선택이 완전히 공개되면 B가 그에 맞춰 잡는다.</p>
+<h3 id="b가-먼저-순찰경로를-확정하고-a가-관찰하는-경우">3.2 B가 먼저 순찰경로를 확정하고 A가 관찰하는 경우</h3>
+<ul>
+<li>B가 X이면 A는 Y로 우회하여 (+2,-2).</li>
+<li>B가 Y이면 A는 X로 우회하여 (+2,-2).</li>
+<li>B는 어느 쪽을 선택하든 -2를 받는다.</li>
+</ul>
+<p><strong>SPNE의 균형 보수: <code>(A,B)=(+2,-2)</code></strong>. 이번에는 후공자인 A가 우회로를 고른다.</p>
+<h3 id="행동-순서별-비교">3.3 행동 순서별 비교</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th style="text-align: right;">A의 보수</th>
+<th style="text-align: right;">B의 보수</th>
+<th>유리한 사람</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 먼저 → B 나중</td>
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">+2</td>
+<td>B(후공)</td>
+</tr>
+<tr>
+<td>B 먼저 → A 나중</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">-2</td>
+<td>A(후공)</td>
+</tr>
+</tbody>
+</table>
+<p>실제로 이 모형에서 <strong>후공 프리미엄은 4</strong>이다. 선공 시 -2와 후공 시 +2의 차이이기 때문이다. 최초의 대화에서 언급한 2는 다른 예제의 수치이며 이 새 모형과 혼동하면 안 된다.</p>
+<p>이 예는 <strong>완전정보 순차게임</strong>이므로 SPNE로 충분히 해석된다. 믿음 갱신이 핵심인 PBE 사례라고 부를 필요는 없다. 둘 다 동일한 구조이면서도 누가 먼저 움직였는지만 바꾸어 균형 보수가 역전된다.</p>
+<h3 id="동시게임과-비교">3.4 동시게임과 비교</h3>
+<p>동시에 경로를 선택하고 관찰할 수 없다면 유일한 혼합전략 내시균형에서 A와 B는 X,Y를 각각 확률 1/2로 섞고 기대보수는 <code>(0,0)</code>이다. 즉</p>
+<p><span class="math display">\[
+\underbrace{(-2,+2)}_{A\ \mathrm{선공}}
+\quad\longleftrightarrow\quad
+\underbrace{(0,0)}_{\mathrm{동시}}
+\quad\longleftrightarrow\quad
+\underbrace{(+2,-2)}_{B\ \mathrm{선공}}.
+\]</span></p>
+<p>이 보수 비교는 어떤 행동이 먼저 관찰되는지가 전략적으로 중요함을 가장 간결하게 보여준다.</p>
+<h3 id="역찔러보기와의-관계">3.5 '역찔러보기'와의 관계</h3>
+<p>시험 행동이 자기의 최종 작전을 미리 확정·노출해 버린다면, 상대는 그 정보를 이용해 대응한다. 바둑에서 응수를 타진하려다 자기 약점만 드러나는 경우와 비슷한 직관이다. 다만 이 예제는 <strong>두 단계의 시험-응수-재선택이 없는 완전 공개 선행 행동</strong>이므로 엄밀한 뜻의 정보 수집형 probing 게임은 아니고, <strong>정보 노출의 비용을 강조하는 대조 사례</strong>다.</p>
+<hr/>
+<h2 id="콜버그메르텐스1986의-순방향-추론과의-연결">4. 콜버그·메르텐스(1986)의 순방향 추론과의 연결</h2>
+<p>Elon Kohlberg와 Jean-François Mertens의 고전 논문 <strong>“On the Strategic Stability of Equilibria”</strong>, <em>Econometrica</em> 54(5), 1003–1037 (1986)은 전략적 안정성(strategic stability)과 선행 행동의 합리적 해석 문제를 다룬다. 두 저자의 국적을 모두 프랑스로 표기해서는 안 된다.</p>
+<p>대표적 직관은 이렇다. 참가자 I에게 <strong>확실히 2를 받는 안전한 대안 T</strong>가 있는데, 굳이 불확실한 내부 게임으로 진입한다면 II는 다음을 추론할 수 있다.</p>
+<blockquote>
+<p>I가 안전한 보수 2를 버렸다면, 내부 게임에서 2 이하의 결과만 얻으려 했다고 해석하기 어렵다. I는 보다 나은 결과로 이어지는 선택을 의도했고, 내가 그 의도를 알아볼 것이라고 기대했을 수 있다.</p>
+</blockquote>
+<p>이로써 <strong>먼저 행동하는 행위자가 후행자의 믿음을 바꾸고, 후행자 역시 선행자의 선택에서 미래 의도를 추론</strong>한다. 이는 단순한 뒤로부터의 최적 대응만으로 설명하기 어려운 균형 선택을 유도한다.</p>
+<p>그러나 다음을 명확히 구별해야 한다.</p>
+<ol type="1">
+<li><strong>Probing/active learning</strong>: A가 B의 응수를 보아 <em>A 자신의 정보</em>를 갱신한다.</li>
+<li><strong>Signaling</strong>: A가 어떤 행동을 통하여 <em>B에게 A에 관한 정보</em>를 준다.</li>
+<li><strong>Forward induction</strong>: B가 A가 그 행동을 굳이 택했다는 사실로부터 A의 합리적 향후 전략 의도를 해석한다.</li>
+</ol>
+<p>세 현상은 현실에서 결합할 수 있지만 동일한 개념은 아니다. 특히 원논문의 '안전한 대안을 포기하고 진입'하는 사례는 반드시 <strong>반응을 본 뒤 다시 선택하는 탐색적 찔러보기</strong>는 아니다. 따라서 찔러보기라는 표현은 <em>직관적 비유</em>이지 원논문의 고유한 정식 용어가 아니다.</p>
+<h3 id="균형-선택에서의-교훈">균형 선택에서의 교훈</h3>
+<p>부분게임완전균형이나 PBE가 복수의 균형을 허용하는 경우에도, 비경로 행동이 지닌 합리적 의미를 고려하는 순방향 추론 또는 안정성 요건이 일부 균형을 배제할 수 있다. 다만 '모든 순방향 추론 논리가 PBE에 자동 내재한다'거나 '전략적 안정성과 순방향 추론이 언제나 같은 예측을 낳는다'고 일반화해서는 안 된다.</p>
+<hr/>
+<h2 id="세-게임의-비교">5. 세 게임의 비교</h2>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th>분석 상황</th>
+<th>먼저 행동한 사람이 드러내는 것</th>
+<th>나중 행동하는 사람이 하는 일</th>
+<th>정보·선택권의 귀착</th>
+<th>균형 효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정찰형 찔러보기(예제 A)</td>
+<td>작은 정찰 비용과 탐색 의도</td>
+<td>자기 유형에 따라 대응</td>
+<td>선공이 대응을 관찰한 후 재선택</td>
+<td>선공 A 기대보수 +1.5</td>
+</tr>
+<tr>
+<td>경로 노출 게임(예제 B)</td>
+<td>확정 경로 X/Y</td>
+<td>공개 경로에 최적 대응</td>
+<td>후공이 마지막에 선택</td>
+<td>후공 보수 +2, 선공 -2</td>
+</tr>
+<tr>
+<td>순방향 추론</td>
+<td>안전한 대안을 포기한 합리적 의도</td>
+<td>먼저 한 행동의 의미 추론</td>
+<td>믿음과 후속 전략이 상호 결정</td>
+<td>기존 균형 중 일부 배제 가능</td>
+</tr>
+</tbody>
+</table>
+<p><strong>최소 명제</strong>: <code>선공 우위/후공 우위 = 행동 순서 자체가 아니라 정보 공개의 순서 + 반응 관찰의 가능성 + 선택의 가역성 + 보수 구조</code>에 달려 있다.</p>
+<p>정찰 행위의 순전략적 가치를 직관적으로 분해하면</p>
+<p><span class="math display">\[
+\text{정찰의 순가치}
+\approx \text{내가 얻는 정보가치}
+- \text{상대에게 노출하는 정보의 비용}
+- \text{정찰 자체의 비용}.
+\]</span></p>
+<p>이 식은 범용 정리가 아니라 설명용 항등적 분해이다. 실제 동태게임에서는 상대의 전략적 기만·믿음·후속 행동을 포함한 균형 계산이 요구된다.</p>
+<h2 id="추가-연구-문제">6. 추가 연구 문제</h2>
+<ul>
+<li><strong>정찰 전쟁의 균형</strong>: 약형 방어자가 강한 척하는 비용을 3에서 1로 낮추면 분리균형이 무너지고 풀링 또는 혼합전략이 발생하는가?</li>
+<li><strong>응수타진의 수순</strong>: 후속 선택권을 남기는 시험 수와 완전히 확정해 버리는 시험 수 사이에 전략가치가 얼마나 다른가?</li>
+<li><strong>반복과 평판</strong>: 한 번만 만나는 게임에서는 효과가 없던 거짓 응수가 반복게임에서 평판을 통해 유효해지는가?</li>
+<li><strong>순방향 추론의 강도</strong>: 비경로 믿음을 제한하는 완전베이지안균형·순차균형·전략적 안정성의 예측은 언제 일치하는가?</li>
+</ul>
+<h2 id="참고문헌">7. 참고문헌</h2>
+<ol type="1">
+<li>Kohlberg, E. &amp; Mertens, J.-F. (1986). <strong>On the Strategic Stability of Equilibria</strong>. <em>Econometrica</em>, 54(5), 1003–1037. DOI: <a class="uri" href="https://doi.org/10.2307/1912320">https://doi.org/10.2307/1912320</a></li>
+<li>van Damme, E. (1989). <strong>Stable Equilibria and Forward Induction</strong>. <em>Journal of Economic Theory</em>, 48(2), 476–496. DOI 확인은 원문 서지에서 권장.</li>
+<li>Hillas, J. &amp; Kohlberg, E. (2002). <strong>Foundations of Strategic Equilibrium</strong>. <em>Handbook of Game Theory with Economic Applications</em>, Vol. 3, Chapter 42, 1597–1663. <a class="uri" href="https://doi.org/10.1016/S1574-0005(02)03004-4">https://doi.org/10.1016/S1574-0005(02)03004-4</a></li>
+</ol>
+<h3 id="관련-볼트-문서">관련 볼트 문서</h3>
+<ul>
+<li><a href="%EC%88%9C%EB%B0%A9%ED%96%A5%20%EC%B6%94%EB%A1%A0%28forward%20induction%29.html">순방향 추론(forward induction)</a></li>
+<li><a href="%EC%8B%A0%ED%98%B8%EA%B2%8C%EC%9E%84.html">신호게임</a></li>
+<li><a href="%EC%99%84%EC%A0%84%EB%B2%A0%EC%9D%B4%EC%A7%80%EC%95%88%EA%B7%A0%ED%98%95%20%EC%98%88.html">완전베이지안균형 예</a></li>
+<li><a href="%EB%B6%80%EB%B6%84%EA%B2%8C%EC%9E%84%20%EC%99%84%EC%A0%84%EA%B7%A0%ED%98%95%28%ED%98%91%EC%83%81%EC%9D%98%20%EC%A0%84%EB%9E%B5%29.html">부분게임 완전균형(협상의 전략)</a></li>
+</ul>
+</main></body>
+</html>
