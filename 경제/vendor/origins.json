@@ -1,0 +1,30 @@
+[
+  {
+    "file": "chart.umd-4.4.1.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
+    "download_sha256": "d2af8974e95271638772e9e9524db5b9a6f58d6ec2d5d781400447b4a31c681e",
+    "published_sha256": "d2af8974e95271638772e9e9524db5b9a6f58d6ec2d5d781400447b4a31c681e",
+    "normalization": "terminal newline only"
+  },
+  {
+    "file": "chartjs-LICENSE.md",
+    "url": "https://raw.githubusercontent.com/chartjs/Chart.js/v4.4.1/LICENSE.md",
+    "download_sha256": "5a0877ad6d818529be4f33009d0942cdf7e2ed7656156f4aba7308459a546030",
+    "published_sha256": "5a0877ad6d818529be4f33009d0942cdf7e2ed7656156f4aba7308459a546030",
+    "normalization": "terminal newline only"
+  },
+  {
+    "file": "plotly-basic-1.58.5.min.js",
+    "url": "https://cdn.plot.ly/plotly-basic-1.58.5.min.js",
+    "download_sha256": "75e92469b4c54da6c7ed5286841d69ffe47bbfb4ded1624d2e1e2afa0596362d",
+    "published_sha256": "8909a9961cdb6fd95dd2ae71c5f41c55cdfd4cdf87de78aaa6377469bd15000d",
+    "normalization": "terminal newline only"
+  },
+  {
+    "file": "plotly-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/plotly/plotly.js/v1.58.5/LICENSE",
+    "download_sha256": "d2fc53bed9f2d5f1f9acc5facc090a61791cc476ff3d7e97ca3286907e9bdedc",
+    "published_sha256": "d2fc53bed9f2d5f1f9acc5facc090a61791cc476ff3d7e97ca3286907e9bdedc",
+    "normalization": "terminal newline only"
+  }
+]

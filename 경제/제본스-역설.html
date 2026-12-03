@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head><meta content="default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>제본스의 역설 (Jevons Paradox) 분석 보고서</title>
+<script src="vendor/plotly-basic-1.58.5.min.js"></script>
+<style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f4f7f6;
+        }
+        header {
+            border-bottom: 3px solid #2c3e50;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            border-left: 5px solid #2980b9;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+        date {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        chart-container {
+            margin: 40px 0;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        formula {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px 0;
+        }
+        highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body><div aria-label="자료실 이동" data-vault-native-nav="true" role="navigation" style="position:fixed;top:6px;right:6px;z-index:99999;background:#fff;color:#172b40;border:1px solid #aab;padding:5px 9px;font:13px sans-serif;border-radius:5px;"><a href="../">자료실</a> · <a href="./">경제</a></div>
+<header>
+<h1>제본스의 역설 (Jevons Paradox) 분석</h1>
+<p class="date">발행일: 2024년 5월 23일</p>
+</header>
+<div class="content">
+<section id="introduction">
+<h2>1. 개요</h2>
+<p>
+<strong>제본스의 역설(Jevons Paradox)</strong>은 1865년 영국의 경제학자 윌리엄 스탠리 제본스(William Stanley Jevons)가 그의 저서 <em>'석탄에 관한 고찰(On the Dimensions of the Steam Engine and on the Effect of the Economy of Fuel)'</em>에서 제시한 경제학적 현상입니다. 
+        </p>
+<p>
+            일반적으로 기술의 발전으로 자원 이용의 효율성이 높아지면 해당 자원의 소비량이 감소할 것이라고 예상합니다. 그러나 제본스는 <strong>자원 이용의 효율성이 높아지면 오히려 그 자원의 전체 소비량이 증가하는 현상</strong>이 나타날 수 있음을 수학적/논리적으로 증명하였습니다.
+        </p>
+</section>
+<section id="mechanism">
+<h2>2. 발생 메커니즘과 경제적 원리</h2>
+<p>
+            제본스의 역설이 발생하는 핵심 기제는 <strong>'유효 수요의 증가'</strong>에 있습니다. 이를 단계별로 분석하면 다음과 같습니다.
+        </p>
+<ol>
+<li><strong>기술 혁신:</strong> 특정 자원(예: 에너지, 데이터, 시간)을 사용하는 기술이 발전하여 동일한 결과물을 얻는 데 드는 자원의 양이 줄어듭니다 (비용 절감).</li>
+<li><strong>단위당 비용 하락:</strong> 자원 사용의 효율성이 높아짐에 따라 해당 자원의 상대적 가격이나 사용 비용이 하락합니다.</li>
+<li><strong>수요의 탄력적 반응:</strong> 자원 사용 비용이 낮아지면, 기존에는 비용 문제로 포기했던 영역까지 해당 자원을 사용하려는 수요가 폭발적으로 증가합니다.</li>
+<li><strong>총 소비량 증가:</strong> 기술 발전으로 인한 '단위당 절감량'보다, 비용 하락으로 인한 '추가 수요량'이 더 크기 때문에 결과적으로 총 소비량은 이전보다 늘어나게 됩니다.</li>
+</ol>
+<div class="formula">
+            ※ 핵심 요약: Δ소비(총량) = (단위당 절감량 × 기존 사용량) + (추가 수요량) <br/>
+            만약 <span class="highlight">추가 수요량 &gt; 단위당 절감량</span> 이라면 역설이 발생함.
+        </div>
+</section>
+<section id="graph-analysis">
+<h2>3. 수요-공급 곡선을 통한 모사</h2>
+<p>
+            아래 그래프는 기술 혁신으로 인해 자원의 생산 비용이 감소하여 공급 곡선이 우측으로 이동할 때, 시장 균형이 어떻게 변하는지를 보여줍니다.
+        </p>
+<div class="chart-container" id="paradoxChart" style="width:100%;height:500px;"></div>
+<p><strong>[그래프 해석]</strong></p>
+<ul>
+<li><strong>S1 → S2:</strong> 기술 발전으로 인해 자원 공급의 효율성이 높아져 공급 곡선이 우측으로 이동합니다. 이는 동일한 양을 생산할 때 더 적은 자원을 투입함을 의미합니다.</li>
+<li><strong>P1 → P2:</strong> 공급 증가로 인해 자원의 시장 가격(P)이 하락합니다.</li>
+<li><strong>Q1 → Q2:</strong> 가격 하락에 따라 수요 곡선(D)을 따라 이동하면서, <strong>최종적인 균형 소비량(Q)은 이전보다 크게 증가</strong>하게 됩니다.</li>
+</ul>
+</section>
+<section id="conclusion">
+<h2>4. 현대적 사례 및 시사점</h2>
+<p>
+            제본스의 역설은 현대 환경 경제학에서 매우 중요한 시사점을 제공합니다.
+        </p>
+<ul>
+<li><strong>에너지 정책:</strong> 전기차 보급이나 에너지 효율 가전제품의 보급이 에너지 소비 총량을 줄이는 것이 아니라, 오히려 이동 및 가전 사용량의 폭증을 불러와 전체 에너지 수요를 늘리는 현상.</li>
+<li><strong>컴퓨팅 및 데이터:</strong> 데이터 압축 기술의 발달이 데이터 전송 효율을 높이지만, 오히려 더 많은 고화질 콘텐츠 소비를 유도하여 전체 데이터 트래픽을 증가시키는 현상.</li>
+</ul>
+<p>
+            결론적으로, 단순히 <em>'효율성 향상'</em>만으로는 자원 고갈 문제를 해결할 수 없으며, 총수요를 관리하는 별도의 정책적 접근(탄소세 등)이 병행되어야 함을 시사합니다.
+        </p>
+</section>
+</div>
+<script>
+    // Plotly Graph Implementation
+    const xValues = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    
+    // Demand Curve (Inverse)
+    const demandY = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10];
+
+    // Initial Supply Curve
+    const supplyY1 = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+    // New Supply Curve (Shifted right due to efficiency)
+    const supplyY2 = [5, 15, 25, 35, 45, 55, 65, 75, 85, 95];
+
+    const trace1 = {
+        x: xValues,
+        y: demandY,
+        mode: 'lines',
+        name: '수요 곡선 (D)',
+        line: { color: 'blue', width: 3 }
+    };
+
+    const trace2 = {
+        x: xValues,
+        y: supplyY1,
+        mode: 'lines',
+        name: '기존 공급 곡선 (S1)',
+        line: { color: 'red', width: 3, dash: 'dash' }
+    };
+
+    const trace3 = {
+        x: xValues,
+        y: supplyY2,
+        mode: 'lines',
+        name: '개선된 공급 곡선 (S2)',
+        line: { color: 'red', width: 3 }
+    };
+
+    // Equilibrium Points (Approximate)
+    const trace4 = {
+        x: [55], y: [45],
+        mode: 'markers+text',
+        name: '기존 균형 (E1)',
+        text: ['E1 (Q1)'],
+        textposition: 'top right',
+        marker: { color: 'black', size: 10 }
+    };
+
+    const trace5 = {
+        x: [80], y: [20],
+        mode: 'markers+text',
+        name: '새로운 균형 (E2)',
+        text: ['E2 (Q2)'],
+        textposition: 'bottom left',
+        marker: { color: 'green', size: 10 }
+    };
+
+    const data = [trace1, trace2, trace3, trace4, trace5];
+
+    const layout = {
+        title: '기술 발전에 따른 시장 균형의 변화 (제본스의 역설 모사)',
+        xaxis: { title: '수량 (Quantity)', range: [0, 110] },
+        yaxis: { title: '가격 (Price)', range: [0, 110] },
+        legend: { orientation: 'h', y: -0.2 },
+        margin: { l: 50, r: 50, t: 50, b: 100 }
+    };
+
+    Plotly.newPlot('paradoxChart', data, layout);
+</script>
+</body>
+</html>

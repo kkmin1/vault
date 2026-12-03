@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head><meta content="default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>제본스 역설 - 수요공급 곡선 시뮬레이션</title>
+<script src="vendor/chart.umd-4.4.1.min.js"></script>
+<style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 1200px; margin: 0 auto; padding: 20px; 
+            background: #f8f9fa; line-height: 1.6;
+        }
+        h1 { color: #1a1a2e; border-bottom: 3px solid #e94560; padding-bottom: 10px; }
+        h2 { color: #16213e; margin-top: 30px; }
+        h3 { color: #0f3460; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .chart-wrapper { position: relative; height: 500px; margin: 20px 0; }
+        .controls { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; margin: 20px 0; padding: 20px; background: #f0f2f5; border-radius: 8px;
+        }
+        .control-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-weight: 600; color: #333; font-size: 0.95rem; }
+        input[type="range"] { 
+            width: 100%; height: 6px; border-radius: 3px; 
+            background: #ddd; outline: none; -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+
+-webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: #e94560; cursor: pointer; box-shadow: 0 2px 6px rgba(233,69,96,0.4);
+        }
+        .value-display { 
+            font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; 
+            color: #e94560; font-weight: 700; 
+        }
+        .result-box {
+            padding: 15px; border-radius: 8px; margin-top: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+        .result-box.paradox { background: linear-gradient(135deg, #e94560 0%, #c73659 100%); }
+        .result-box.normal { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; color: #333; }
+        tr:hover td { background: #fafafa; }
+        .formula {
+            background: #f8f9fa; padding: 15px; border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace; overflow-x: auto;
+            border-left: 4px solid #e94560;
+            white-space: pre-wrap; line-height: 1.8;
+        }
+        .badge { 
+            display: inline-block; padding: 4px 10px; border-radius: 20px; 
+            font-size: 0.8rem; font-weight: 600; 
+        }
+        .badge.elastic { background: #fee; color: #c00; }
+        .badge.inelastic { background: #eef; color: #00c; }
+        .badge.unit { background: #efe; color: #060; }
+        footer { text-align: center; color: #888; font-size: 0.85rem; margin-top: 40px; padding: 20px; }
+    </style>
+</head>
+<body><div aria-label="자료실 이동" data-vault-native-nav="true" role="navigation" style="position:fixed;top:6px;right:6px;z-index:99999;background:#fff;color:#172b40;border:1px solid #aab;padding:5px 9px;font:13px sans-serif;border-radius:5px;"><a href="../">자료실</a> · <a href="./">경제</a></div>
+<div class="container">
+<h1>📊 제본스 역설 시뮬레이터: 수요-공급 곡선 분석</h1>
+<p style="color: #666; font-size: 0.95rem;">
+            윌리엄 스탠리 제본스(1865)는 <strong>자원 사용 효율이 향상되면 총소비량이 감소하는 것이 아니라 증가한다</strong>는 역설을 발견했습니다.
+            아래 슬라이더로 <strong>효율성 향상률(공급곡선 이동)</strong>과 <strong>수요의 가격 탄력성</strong>을 조절하며 역설 발생 조건을 탐색해보세요.
+        </p>
+<div class="controls">
+<div class="control-group">
+<label>
+                    효율성 향상률 (공급곡선 우측 이동) <span class="value-display" id="efficiencyVal">30%</span>
+</label>
+<input id="efficiency" max="100" min="0" step="5" type="range" value="30"/>
+</div>
+<div class="control-group">
+<label>
+                    수요 가격 탄력성 (|ε|) <span class="value-display" id="elasticityVal">1.5</span>
+<span class="badge elastic" id="elasticityBadge">탄력적 (|ε| &gt; 1)</span>
+</label>
+<input id="elasticity" max="3.0" min="0.1" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="control-group">
+<label>
+                    초기 가격 (P₀) <span class="value-display" id="priceVal">100</span>
+</label>
+<input id="initPrice" max="200" min="50" step="10" type="range" value="100"/>
+</div>
+<div class="control-group">
+<label>
+                    초기 수량 (Q₀) <span class="value-display" id="qtyVal">100</span>
+</label>
+<input id="initQty" max="200" min="50" step="10" type="range" value="100"/>
+</div>
+</div>
+<div class="chart-wrapper">
+<canvas id="supplyDemandChart"></canvas>
+</div>
+<div class="result-box" id="resultBox">
+<h3 id="resultTitle">분석 결과</h3>
+<div id="resultContent"></div>
+</div>
+<h2>📐 수학적 모델</h2>
+<div class="formula">
+<strong>선형 수요곡선:</strong> Q<sub>d</sub> = a - b·P  (b &gt; 0)
+<strong>선형 공급곡선:</strong> Q<sub>s</sub> = c + d·P  (d &gt; 0)
+
+<strong>초기 균형:</strong>
+P₀ = (a - c) / (b + d)
+Q₀ = (ad + bc) / (b + d)
+
+<strong>효율성 향상 η% 후 (공급곡선 우측 이동):</strong>
+
+새 공급곡선: Q'<sub>s</sub> = c·(1+η/100) + d·P
+→ 절편 c 증가, 기울기 d 유지
+
+<strong>새 균형:</strong>
+P₁ = (a - c·(1+η/100)) / (b + d)
+Q₁ = (ad + bc·(1+η/100)) / (b + d)
+
+<strong>가격 탄력성 (균형점에서):</strong>
+ε = |(dQ/dP) × (P/Q)| = b × (P/Q)
+
+<strong>총지출/총소비량 변화:</strong>
+ΔTotal = P₁×Q₁ - P₀×Q₀
+</div>
+<h2>🎯 핵심 인사이트</h2>
+<table>
+<thead>
+<tr><th>수요 탄력성</th><th>조건</th><th>가격 변화</th><th>수량 변화</th><th>총소비량 (P×Q)</th><th>제본스 역설</th></tr>
+</thead>
+<tbody>
+<tr><td>완전 비탄력적</td><td>|ε| = 0</td><td>큰 폭 하락</td><td>변화 없음</td><td>감소</td><td>❌ 발생 안 함</td></tr>
+<tr><td>비탄력적</td><td>0 &lt; |ε| &lt; 1</td><td>하락</td><td>소폭 증가</td><td>감소</td><td>❌ 발생 안 함</td></tr>
+<tr><td>단위 탄력적</td><td>|ε| = 1</td><td>하락</td><td>비례 증가</td><td>불변</td><td>경계선</td></tr>
+<tr><td><strong>탄력적</strong></td><td><strong>|ε| &gt; 1</strong></td><td>하락</td><td><strong>큰 폭 증가</strong></td><td><strong>증가</strong></td><td><strong>✅ 발생</strong></td></tr>
+<tr><td>완전 탄력적</td><td>|ε| → ∞</td><td>변화 없음</td><td>최대 증가</td><td>최대 증가</td><td><strong>✅ 강력 발생</strong></td></tr>
+</tbody>
+</table>
+<h2>⚠️ 시사점 및 한계</h2>
+<ul>
+<li><strong>제본스 역설은 필연이 아니다</strong>: 수요가 비탄력적이면(필수재, 단기) 효율 향상 → 소비 감소</li>
+<li><strong>장기 vs 단기</strong>: 장기일수록 수요 탄력성 커짐(대체재 개발, 생활양식 변화) → 역설 발생 확률 ↑</li>
+<li><strong>거시경제 효과</strong>: 부분균형 분석을 넘어 일반균형에서 소득 효과, 산업구조 변화 고려 시 역설 더 강해질 수 있음</li>
+<li><strong>정책 설계</strong>: 효율성 정책 + 가격 정책(탄소세) + 총량 규제 병행 필요</li>
+</ul>
+</div>
+<footer>
+        제본스 역설 시뮬레이터 | Based on W.S. Jevons, "The Coal Question" (1865) | Chart.js 시각화
+    </footer>
+<script>
+        // 차트 초기화
+        const ctx = document.getElementById('supplyDemandChart').getContext('2d');
+        let chart;
+
+        // 슬라이더 요소
+        const efficiencySlider = document.getElementById('efficiency');
+        const elasticitySlider = document.getElementById('elasticity');
+        const initPriceSlider = document.getElementById('initPrice');
+        const initQtySlider = document.getElementById('initQty');
+
+        const efficiencyVal = document.getElementById('efficiencyVal');
+        const elasticityVal = document.getElementById('elasticityVal');
+        const elasticityBadge = document.getElementById('elasticityBadge');
+        const priceVal = document.getElementById('priceVal');
+        const qtyVal = document.getElementById('qtyVal');
+
+        const resultBox = document.getElementById('resultBox');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultContent = document.getElementById('resultContent');
+
+        // 초기 파라미터에서 선형 수요/공급 곡선 계수 역산출
+        function calculateCoefficients(P0, Q0, elasticity) {
+            // 수요곡선: Qd = a - bP, 공급곡선: Qs = c + dP
+            // 균형점에서: a - bP0 = c + dP0 = Q0
+            // 탄력성: ε = b  (P0/Q0)  => b = ε  Q0 / P0
+            // 공급 탄력성 가정: 1.0 (일반적 가정)
+            const b = elasticity * Q0 / P0;
+            const d = 1.0 * Q0 / P0;  // 공급 탄력성 = 1
+            const a = Q0 + b * P0;
+            const c = Q0 - d * P0;
+            return { a, b, c, d };
+        }
+
+        function calculateEquilibrium(a, b, c, d) {
+            const P = (a - c) / (b + d);
+            const Q = a - b * P;
+            return { P: Math.max(0, P), Q: Math.max(0, Q) };
+        }
+
+        function generateCurvePoints(a, b, c, d, P_max) {
+            const points = [];
+            const steps = 50;
+            for (let i = 0; i <= steps; i++) {
+                const P = (P_max / steps) * i;
+                const Qd = Math.max(0, a - b * P);
+                const Qs = Math.max(0, c + d * P);
+                points.push({ P, Qd, Qs });
+            }
+            return points;
+        }
+
+        function updateChart() {
+
+const eta = parseFloat(efficiencySlider.value) / 100;  // 효율성 향상률
+            const elasticity = parseFloat(elasticitySlider.value);
+            const P0_init = parseFloat(initPriceSlider.value);
+            const Q0_init = parseFloat(initQtySlider.value);
+
+            // 계수 계산
+            const { a, b, c, d } = calculateCoefficients(P0_init, Q0_init, elasticity);
+            
+            // 초기 균형
+            const initial = calculateEquilibrium(a, b, c, d);
+            
+            // 효율성 향상 후 공급곡선 (절편 c 증가)
+            const c_new = c * (1 + eta);
+            const after = calculateEquilibrium(a, b, c_new, d);
+
+            // 곡선 포인트 생성
+            const P_max = Math.max(initial.P, after.P) * 1.5;
+            const curveData = generateCurvePoints(a, b, c, d, P_max);
+            const curveDataNew = generateCurvePoints(a, b, c_new, d, P_max);
+
+            // Chart.js 데이터셋 구성 (P를 y축, Q를 x축으로 - 경제학 관례)
+            const demandData = curveData.map(p => ({ x: p.Qd, y: p.P }));
+            const supplyData = curveData.map(p => ({ x: p.Qs, y: p.P }));
+            const supplyDataNew = curveDataNew.map(p => ({ x: p.Qs, y: p.P }));
+
+            // 총지출/소비량 비교
+            const totalInitial = initial.P * initial.Q;
+            const totalAfter = after.P * after.Q;
+            const isParadox = totalAfter > totalInitial;
+            const pctChange = ((totalAfter - totalInitial) / totalInitial * 100).toFixed(1);
+
+            // 결과 박스 업데이트
+            resultBox.className = 'result-box ' + (isParadox ? 'paradox' : 'normal');
+            resultTitle.textContent = isParadox ? '⚠️ 제본스 역설 발생!' : '✅ 제본스 역설 미발생 (소비량 감소)';
+            
+            resultContent.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 10px;">
+                    <div>
+                        <strong>초기 균형</strong><br>
+                        가격: ${initial.P.toFixed(1)}<br>
+                        수량: ${initial.Q.toFixed(1)}<br>
+                        총소비: ${totalInitial.toFixed(1)}
+                    </div>
+                    <div>
+                        <strong>효율 향상 후 (η=${(eta*100).toFixed(0)}%)</strong><br>
+                        가격: ${after.P.toFixed(1)} (${((after.P-initial.P)/initial.P*100).toFixed(1)}%)<br>
+                        수량: ${after.Q.toFixed(1)} (${((after.Q-initial.Q)/initial.Q*100).toFixed(1)}%)<br>
+                        총소비: ${totalAfter.toFixed(1)} (${pctChange > 0 ? '+' : ''}${pctChange}%)
+                    </div>
+                    <div>
+                        <strong>수요 탄력성</strong>: |ε| = ${elasticity.toFixed(1)} 
+                        <span class="badge ${elasticity > 1 ? 'elastic' : elasticity === 1 ? 'unit' : 'inelastic'}">
+                            ${elasticity > 1 ? '탄력적' : elasticity === 1 ? '단위탄력적' : '비탄력적'}
+                        </span><br>
+                        <strong>판정</strong>: ${isParadox 
+                            ? '가격 하락률 < 수량 증가율 → 총지출 증가' 
+                            : '가격 하락률 ≥ 수량 증가율 → 총지출 감소/불변'}
+                    </div>
+                </div>
+            `;
+
+            // 배지 업데이트
+            elasticityVal.textContent = elasticity.toFixed(1);
+            elasticityBadge.textContent = elasticity > 1 ? '탄력적 (|ε| > 1)' : elasticity === 1 ? '단위탄력적 (|ε| = 1)' : '비탄력적 (|ε| < 1)';
+            elasticityBadge.className = 'badge ' + (elasticity > 1 ? 'elastic' : elasticity === 1 ? 'unit' : 'inelastic');
+
+            // 차트 업데이트
+            if (chart) {
+                chart.data.datasets[0].data = demandData;
+                chart.data.datasets[1].data = supplyData;
+                chart.data.datasets[2].data = supplyDataNew;
+                chart.data.datasets[3].data = [{ x: initial.Q, y: initial.P }];
+                chart.data.datasets[4].data = [{ x: after.Q, y: after.P }];
+                chart.update('none');
+
+} else {
+                chart = new Chart(ctx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [
+                            {
+                                label: '수요곡선 (불변)',
+                                data: demandData,
+                                type: 'line',
+                                borderColor: '#3498db',
+                                borderWidth: 3,
+                                pointRadius: 0,
+                                fill: false,
+                                tension: 0
+                            },
+                            {
+                                label: '초기 공급곡선',
+                                data: supplyData,
+                                type: 'line',
+                                borderColor: '#95a5a6',
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                fill: false,
+                                tension: 0,
+                                borderDash: [5, 5]
+                            },
+                            {
+                                label: `효율 향상 후 공급곡선 (η=${(eta*100).toFixed(0)}%)`,
+                                data: supplyDataNew,
+                                type: 'line',
+                                borderColor: '#e94560',
+                                borderWidth: 3,
+                                pointRadius: 0,
+                                fill: false,
+                                tension: 0
+                            },
+                            {
+                                label: '초기 균형점 (E₀)',
+                                data: [{ x: initial.Q, y: initial.P }],
+                                backgroundColor: '#3498db',
+                                pointRadius: 8,
+                                pointStyle: 'circle'
+                            },
+                            {
+                                label: '새 균형점 (E₁)',
+                                data: [{ x: after.Q, y: after.P }],
+                                backgroundColor: '#e94560',
+                                pointRadius: 8,
+                                pointStyle: 'triangle'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'nearest', intersect: false },
+                        plugins: {
+                            legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => `${ctx.dataset.label}: Q=${ctx.parsed.x.toFixed(1)}, P=${ctx.parsed.y.toFixed(1)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: '수량 (Q)', font: { size: 14, weight: 'bold' } },
+                                min: 0,
+                                max: Math.max(initial.Q, after.Q) * 1.3,
+                                grid: { color: '#f0f0f0' }
+                            },
+                            y: {
+                                title: { display: true, text: '가격 (P)', font: { size: 14, weight: 'bold' } },
+                                min: 0,
+                                max: P_max,
+                                grid: { color: '#f0f0f0' },
+                                reverse: false
+                            }
+                        },
+                        animation: { duration: 300 }
+}
+                });
+            }
+        }
+
+        // 이벤트 리스너
+        [efficiencySlider, elasticitySlider, initPriceSlider, initQtySlider].forEach(slider => {
+            slider.addEventListener('input', () => {
+                efficiencyVal.textContent = efficiencySlider.value + '%';
+                priceVal.textContent = initPriceSlider.value;
+                qtyVal.textContent = initQtySlider.value;
+                updateChart();
+            });
+        });
+
+        // 초기 실행
+        updateChart();
+    </script>
+</body>
+</html>

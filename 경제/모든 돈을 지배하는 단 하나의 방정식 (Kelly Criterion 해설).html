@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">경제</a></nav><h1 id="document-title">모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)</h1><h2 id="켈리-기준이란">켈리 기준이란?</h2>
+<p><a href="%EC%BC%88%EB%A6%AC%EA%B8%B0%EC%A4%80.html">켈리 기준</a>은 유리한 확률의 기회가 반복될 때, 자본의 <strong>장기 로그 성장률</strong>을 최대화하는 베팅 비율을 구하는 방법이다. 기대수익이 높다는 사실만으로 충분하지 않다. 손실이 나더라도 다음 기회에 참여할 자본을 남기는 것이 복리 성장에 중요하다.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNricBrXEAAJz4T.jpg" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNricBrXEAAJz4T.jpg"/></p>
+<h2 id="공식과-계산-예시">공식과 계산 예시</h2>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrbjRlW8AAX7DK.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrbjRlW8AAX7DK.png"/></p>
+<p>승리하면 건 금액의 <span class="math inline">\(b\)</span>배를 <strong>순이익</strong>으로 얻고, 패배하면 건 금액 전부를 잃는 단순한 두 결과 모형에서 켈리 비율은 다음과 같다.</p>
+<p><span class="math display">\[
+f^* = \frac{bp-q}{b} = p-\frac{q}{b}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(f^*\)</span>: 매번 현재 자본 중 손실 위험에 노출하는 비율</li>
+<li><span class="math inline">\(p\)</span>: 승리 확률, <span class="math inline">\(q=1-p\)</span>: 패배 확률</li>
+<li><span class="math inline">\(b\)</span>: 승리 시 순이익과 패배 시 손실의 비율</li>
+</ul>
+<p>예를 들어 승률이 55%, 승리 시 순이익이 손실의 2배라면 <span class="math inline">\(p=0.55\)</span>, <span class="math inline">\(q=0.45\)</span>, <span class="math inline">\(b=2\)</span>이므로 <span class="math inline">\(f^*=0.325\)</span>, 즉 <strong>32.5%</strong>다. 이는 모형상 최적값일 뿐 실제 투자에서 그만큼 위험을 감수하라는 권고가 아니다. 계산값이 0 이하라면 이 모형에서 해당 방향으로 베팅하지 않는 것이 낫다.</p>
+<h2 id="베팅-규모와-복리">베팅 규모와 복리</h2>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrb-f1WgAAHyfL.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrb-f1WgAAHyfL.png"/></p>
+<p>같은 전략이라도 매번 얼마를 걸느냐에 따라 자본의 경로와 최대 낙폭이 달라진다. 연속 손실을 겪은 뒤에는 더 큰 수익률을 올려야 원금을 회복할 수 있다. 예를 들어 50% 손실을 회복하려면 남은 자본에서 100% 수익이 필요하다.</p>
+<p>위 이미지는 2%와 25%를 건 두 거래자를 비교하지만, 구체적인 종료 자산과 파산 확률의 계산 조건은 제시하지 않는다. 특히 승률 55%, 손익비 2:1이면 단순 모형의 켈리 비율이 32.5%이므로 <strong>25% 베팅은 자동으로 켈리 최적점을 넘는 것이 아니며</strong>, 그림의 결과를 일반적 결론으로 받아들여서는 안 된다.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrdBw2XcAAm-TW.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrdBw2XcAAm-TW.png"/></p>
+<p>켈리 곡선은 베팅 비율과 장기 성장률의 관계를 나타낸다. 너무 적게 걸면 성장 기회를 덜 활용하고, 최적점을 넘으면 변동성과 손실의 영향으로 장기 성장률이 낮아질 수 있다. 그림의 정점 20%는 특정 가정의 예시이며 모든 전략에 적용되는 수치가 아니다.</p>
+<p>승리 <span class="math inline">\(W\)</span>회, 패배 <span class="math inline">\(L\)</span>회를 거쳤을 때 자본은 다음과 같다.</p>
+<p><span class="math display">\[
+C_N = C_0(1+fb)^W(1-f)^L
+\]</span></p>
+<p>독립적인 반복과 일정한 확률·손익비를 가정하면 1회당 기대 로그 성장률은 <span class="math inline">\(p\ln(1+fb)+q\ln(1-f)\)</span>이며, 켈리 비율은 이 값을 최대화한다. 이는 단기 이익이나 각 거래의 성공을 보장하지 않는다.</p>
+<h2 id="추정-오차와-분수-켈리">추정 오차와 분수 켈리</h2>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNreLQRW4AADPjM.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNreLQRW4AADPjM.png"/></p>
+<p>실제 승률과 손익비는 미리 알 수 없고, 과거의 성과도 미래에 그대로 유지되지 않는다. 추정한 우위가 실제보다 크면 계산한 투자 규모가 지나치게 커질 수 있다. 그림은 추정 승률과 실제 승률이 다를 때의 결과를 예시하지만, 계산에 필요한 가정이 충분히 제시되지 않아 수치 자체는 검증되지 않았다.</p>
+<p><strong>분수 켈리</strong>는 계산된 비율의 일부만 사용하는 방식이다. 하프 켈리는 <span class="math inline">\(f^*/2\)</span>, 쿼터 켈리는 <span class="math inline">\(f^*/4\)</span>다. 앞의 32.5% 예시에서는 각각 16.25%, 8.125%다. 위험과 추정 오차의 영향을 줄일 수 있지만 손실을 없애거나 수익을 보장하지는 않는다. 하프 켈리가 성장률이나 변동성을 언제나 정해진 비율만큼 줄인다는 주장도 일반적인 공식은 아니다.</p>
+<h2 id="실제-투자에서의-한계">실제 투자에서의 한계</h2>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrfRksXwAAYQLZ.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrfRksXwAAYQLZ.png"/></p>
+<ul>
+<li>실제 거래의 수익률은 승패 두 가지로만 나뉘지 않으며, 수수료·세금·슬리피지와 급격한 가격 변동도 결과에 영향을 준다.</li>
+<li>손절 가격은 실제 체결 가격을 보장하지 않는다. 레버리지와 갭 하락 때문에 예상 손실을 초과할 수 있다.</li>
+<li>여러 종목이나 거래가 같은 시장 요인에 노출되면 손실이 동시에 발생할 수 있으므로, 개별 비율을 단순히 합치기보다 포트폴리오 전체의 상관관계와 위험을 살펴야 한다.</li>
+<li>그림의 단일 거래 2~6% 제한이나 재계산 주기는 보편적인 안전 기준이 아니라 예시다. 위험 허용도와 자산의 특성에 따라 달라진다.</li>
+</ul>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrfoYuXEAAVT8Z.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrfoYuXEAAVT8Z.png"/></p>
+<p>포지션 규모는 중요하지만, <strong>진입 신호나 전략의 우위가 중요하지 않다는 뜻은 아니다</strong>. 기대값이 불리한 전략은 규모 조절만으로 유리한 전략이 되지 않는다.</p>
+<h2 id="영문-원문">영문 원문</h2>
+<p>By Tigerflow (<span class="citation" data-cites="tigerfl0w">@tigerfl0w</span>) Source: <a class="uri" href="https://x.com/tigerfl0w/status/2079223461659148713">https://x.com/tigerfl0w/status/2079223461659148713</a> Date: 2026-07-20</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNricBrXEAAJz4T.jpg" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNricBrXEAAJz4T.jpg"/></p>
+<p><strong>One Equation Controls Every Dollar You Will Ever Make in Markets. You Have Never Seen It.</strong> <em>A PHYSICIST DIED AT 41. HIS ONE-LINE FORMULA BUILT MORE BILLIONAIRES THAN HARVARD.</em></p>
+<hr/>
+<p>In 1956, a physicist at Bell Labs published a ten-page paper in a journal nobody outside the building read. The paper solved a problem that had no name at the time: given a real edge, how much of your capital should you bet?</p>
+<p>The answer was a single formula. It was so simple it fit in one line. It was so powerful that within five years, a mathematics professor used it to beat every casino in Las Vegas, then turned it on the stock market and ran a fund that returned 20% a year for 30 years without a single down year.</p>
+<p>The physicist's name was John Larry Kelly Jr. He died in 1965 at age 41 of a brain hemorrhage on a Manhattan sidewalk. He never traded a share in his life. The formula he left behind has generated more wealth than any other equation in the history of finance. Almost nobody who trades has heard of it.</p>
+<p>Here is the equation, the proof, the trap, and the reason every account you have ever blown up was a sizing problem, not a strategy problem.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrbjRlW8AAX7DK.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrbjRlW8AAX7DK.png"/></p>
+<hr/>
+<h3 id="layer-1---the-sizing-illusion">Layer 1 - The Sizing Illusion</h3>
+<p>You do not have a strategy problem. You have a sizing problem.</p>
+<p>Ask any trader what blew up their account and they will tell you a story about a bad trade. A news event. A stop that didn't trigger. A position they held too long.</p>
+<p>They are almost always wrong. The trade was not the problem. The size was.</p>
+<p>Take two traders. Identical strategy, identical signals, identical win rate of 55%, identical 2:1 reward-to-risk. Trader A risks 2% per trade. Trader B risks 25% per trade. Run them both for a hundred trades. The result is not a difference in degree. It is a difference in kind: one is rich, one is bankrupt. Same strategy. Same market. Same year.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrb-f1WgAAHyfL.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrb-f1WgAAHyfL.png"/></p>
+<p>Trader B did nothing wrong except size. That is the illusion. The strategy was never the variable. The bet size was always the only thing that mattered.</p>
+<p>"It's not whether you're right or wrong that's important, but how much money you make when you're right and how much you lose when you're wrong." - George Soros</p>
+<hr/>
+<h3 id="layer-2---the-proof-that-optimal-exists">Layer 2 - The Proof That Optimal Exists</h3>
+<p>Kelly proved it is not a matter of opinion. There is a mathematically correct answer.</p>
+<p>Before Kelly, position sizing was vibes. Gut feeling. "Risk what you can afford to lose." This is the financial equivalent of a doctor saying "eat healthy."</p>
+<p>Kelly showed something nobody expected: for any edge, there is exactly one bet size that maximizes the long-run growth rate of your capital. Bet less, and you leave money on the table. Bet more, and you destroy yourself. The function is not linear. It is a curve with a sharp peak and a brutal cliff.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrdBw2XcAAm-TW.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrdBw2XcAAm-TW.png"/></p>
+<p>The right side of that curve is where every blown account lives. You were to the right of Kelly. That is the entire diagnosis.</p>
+<p>Ed Thorp, the MIT professor who took Kelly's formula from Bell Labs to blackjack tables to Wall Street, ran it for three decades. His fund, Princeton Newport Partners, returned 20% annually for 30 years. He said the same thing Kelly's math said, just in English:</p>
+<p>"The signal was never the edge. The sizing was." - Ed Thorp</p>
+<hr/>
+<h3 id="layer-3---the-code">Layer 3 - The Code</h3>
+<p>Twelve lines. That is all it takes.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-1" tabindex="-1"></a><span class="kw">def</span> kelly_fraction(win_rate, reward_risk_ratio):</span>
+<span id="cb1-2"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-2" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-3" tabindex="-1"></a><span class="co">    Returns optimal fraction of capital to risk.</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-4" tabindex="-1"></a><span class="co">    win_rate: probability of a winning trade (0 to 1)</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-5" tabindex="-1"></a><span class="co">    reward_risk_ratio: avg_win / avg_loss</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-6" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-7" tabindex="-1"></a>    p <span class="op">=</span> win_rate</span>
+<span id="cb1-8"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-8" tabindex="-1"></a>    q <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> p</span>
+<span id="cb1-9"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-9" tabindex="-1"></a>    b <span class="op">=</span> reward_risk_ratio</span>
+<span id="cb1-10"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-11" tabindex="-1"></a>    f <span class="op">=</span> (p <span class="op">*</span> b <span class="op">-</span> q) <span class="op">/</span> b</span>
+<span id="cb1-12"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-12" tabindex="-1"></a></span>
+<span id="cb1-13"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-13" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(<span class="dv">0</span>, f)  <span class="co"># never negative</span></span>
+<span id="cb1-14"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-14" tabindex="-1"></a></span>
+<span id="cb1-15"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-15" tabindex="-1"></a><span class="co"># ─── Example ───</span></span>
+<span id="cb1-16"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-16" tabindex="-1"></a>win_rate      <span class="op">=</span> <span class="fl">0.55</span>   <span class="co"># 55% win rate</span></span>
+<span id="cb1-17"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-17" tabindex="-1"></a>reward_risk   <span class="op">=</span> <span class="fl">2.0</span>    <span class="co"># make $2 for every $1 risked</span></span>
+<span id="cb1-18"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-18" tabindex="-1"></a></span>
+<span id="cb1-19"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-19" tabindex="-1"></a>kelly <span class="op">=</span> kelly_fraction(win_rate, reward_risk)</span>
+<span id="cb1-20"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-20" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Optimal fraction: </span><span class="sc">{</span>kelly<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb1-21"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-21" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Half-Kelly (safer): </span><span class="sc">{</span>kelly<span class="op">/</span><span class="dv">2</span><span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb1-22"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-22" tabindex="-1"></a></span>
+<span id="cb1-23"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-23" tabindex="-1"></a><span class="co"># Output:</span></span>
+<span id="cb1-24"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-24" tabindex="-1"></a><span class="co"># Optimal fraction: 32.5%</span></span>
+<span id="cb1-25"><a aria-hidden="true" href="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29.html#cb1-25" tabindex="-1"></a><span class="co"># Half-Kelly (safer): 16.2%</span></span></code></pre></div>
+<p>Notice the output. A 55% win rate with 2:1 R:R yields a Kelly fraction of 32.5%. That is the mathematical maximum. In practice, no serious fund uses full Kelly. The volatility is unbearable. Most use half-Kelly or less. Thorp used half. Buffett, without knowing the name, uses roughly a quarter.</p>
+<hr/>
+<h3 id="layer-4---the-trap-nobody-talks-about">Layer 4 - The Trap Nobody Talks About</h3>
+<p>The formula is perfect. Your inputs are not.</p>
+<p>Here is where most people destroy themselves with Kelly. The formula assumes you know your true win rate and your true reward-to-risk. You do not.</p>
+<p>You have a backtest. A sample of fifty trades. Maybe a hundred. You think your win rate is 60%. In reality, your true win rate could be anywhere from 45% to 72%. Kelly does not care about your estimate. It runs on the real number. If you plug in 60% and the truth is 48%, full Kelly will annihilate you faster than no system at all.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNreLQRW4AADPjM.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNreLQRW4AADPjM.png"/></p>
+<p>Look at the last row. Half-Kelly with a badly wrong estimate still leaves you alive. Full Kelly with the same error leaves you with lunch money. This is why Thorp, the man who literally proved Kelly works, told everyone the same thing for thirty years:</p>
+<p>"Use half Kelly. Full Kelly is for God, who knows the true probabilities." - Ed Thorp</p>
+<hr/>
+<h3 id="layer-5---the-compounding-secret-hidden-in-the-math">Layer 5 - The Compounding Secret Hidden in the Math</h3>
+<p>Kelly does not maximize profit. It maximizes the growth rate. The difference is everything.</p>
+<p>Most traders optimize for the biggest possible win. Kelly optimizes for something completely different: the speed at which your capital multiplies over time.</p>
+<p>This distinction is subtle and deadly. A strategy that maximizes expected profit can still go to zero. A strategy that maximizes geometric growth rate cannot. Kelly found the only sizing rule in all of mathematics that guarantees you will outperform every other fixed-fraction strategy over time, with probability one.</p>
+<p>The proof is elegant. Over N bets, your capital is:</p>
+<pre><code># After N trades, capital grows as:
+
+C(N) = C₀ × (1 + f·b)^W × (1 − f)^L
+
+# Where:
+# C₀ = starting capital
+# f  = fraction risked per trade
+# b  = reward/risk ratio
+# W  = number of wins
+# L  = number of losses
+
+# Kelly maximizes log(C(N)) / N
+# → the geometric growth rate
+# → the only rate that compounds</code></pre>
+<p>This is why Kelly beats everything in the long run. Not because it wins more. Because it compounds faster. And compounding is the only force in markets that turns a small edge into a fortune.</p>
+<p>"The big money is not in the buying and selling, but in the waiting." - Charlie Munger</p>
+<hr/>
+<h3 id="layer-6---the-reality-layer">Layer 6 - The Reality Layer</h3>
+<p>The map is not the territory. Here is how to actually use it.</p>
+<p>Kelly in its pure form assumes one bet at a time, known probabilities, and no correlation between bets. Markets violate all three. So the practitioners who have used it successfully for decades all apply the same set of adjustments:</p>
+<p><strong>Use fractional Kelly.</strong> Half-Kelly cuts your growth rate by only 25% but cuts your variance by 50%. The trade is overwhelmingly worth it. Quarter-Kelly is even safer and still compounds respectably.</p>
+<p><strong>Update your inputs constantly.</strong> Your win rate is not a fixed number. It drifts. It decays. If you measured it six months ago, it is already wrong. The edge you have this year decays because the world updates on your presence.</p>
+<p><strong>Cap your maximum position.</strong> Even if Kelly says 40%, never risk more than 5-6% on a single trade. The estimation error alone justifies the cap. Andrew Lo at MIT calls this "the Kelly gap" - the distance between theoretical optimal and practical optimal is where all the adult money lives.</p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrfRksXwAAYQLZ.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrfRksXwAAYQLZ.png"/></p>
+<hr/>
+<h3 id="the-stack">The Stack</h3>
+<p>Six layers. One equation. All of it free since 1956.</p>
+<ol type="1">
+<li>The size is the strategy. Everything else is noise. - Kelly, 1956</li>
+<li>There is a mathematically optimal bet. It is a curve, not a guess. - Shannon, Thorp</li>
+<li>The formula is twelve lines of code. You can run it tonight. - Implementation</li>
+<li>Your inputs are wrong. Use half-Kelly. Stay alive. - Thorp, 30 years of proof</li>
+<li>Kelly maximizes growth rate, not profit. Compounding is the edge. - Bernoulli, 1738</li>
+<li>The map is not the territory. Cap, update, and fraction. - Lo, Derman</li>
+</ol>
+<hr/>
+<h3 id="the-close">The Close</h3>
+<p>Every blown account in history shares one feature. The trader was to the right of the Kelly curve. They did not have a bad strategy. They had a lethal size. The formula that corrects this has been sitting in a Bell Labs paper since Eisenhower was president.</p>
+<p>Twenty people built the mathematics. One equation distilled it. A handful of funds took it seriously and compounded for decades. The rest of the industry spent seventy years arguing about entries and exits while the only variable that mattered - how much - sat in the library, free, waiting.</p>
+<p><strong>You do not need a better signal. You need a better size.</strong></p>
+<p><img alt="경제/모든 돈을 지배하는 단 하나의 방정식 (Kelly Criterion 해설)/media/HNrfoYuXEAAVT8Z.png" src="%EB%AA%A8%EB%93%A0%20%EB%8F%88%EC%9D%84%20%EC%A7%80%EB%B0%B0%ED%95%98%EB%8A%94%20%EB%8B%A8%20%ED%95%98%EB%82%98%EC%9D%98%20%EB%B0%A9%EC%A0%95%EC%8B%9D%20%28Kelly%20Criterion%20%ED%95%B4%EC%84%A4%29/media/HNrfoYuXEAAVT8Z.png"/></p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="%EC%BC%88%EB%A6%AC%EA%B8%B0%EC%A4%80.html">켈리기준</a> — 켈리 공식의 수학적 정리와 한국어 요약을 다루는 문서</li>
+<li><a href="../%EC%9D%B8%EB%AC%B8%EC%88%98%ED%95%99%EC%9D%B8%EB%AC%B8%EB%AC%BC%EB%A6%AC/%EA%B8%B0%EB%8C%80%ED%9A%A8%EC%9A%A9%EA%B3%BC%20%EC%BC%88%EB%A6%AC%20%EC%A1%B0%EA%B1%B4.html">기대효용과 켈리 조건</a> — 기대효용 이론 관점에서 켈리 조건을 다루는 문서</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미공개 문서">금융시장</span></li>
+<li><span class="pending" title="미공개 문서">기하평균</span></li>
+</ul>
+</main></body>
+</html>

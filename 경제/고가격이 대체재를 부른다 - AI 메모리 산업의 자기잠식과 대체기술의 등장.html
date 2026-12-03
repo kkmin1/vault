@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>고가격이 대체재를 부른다 - AI 메모리 산업의 자기잠식과 대체기술의 등장</title>
+<link href="../article.css" rel="stylesheet"/>
+<script defer="" src="../assets/tex-svg.js"></script>
+</head>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">경제</a></nav><h1 id="고가격이-대체재를-부른다---ai-메모리-산업의-자기잠식과-대체기술의-등장">고가격이 대체재를 부른다 - AI 메모리 산업의 자기잠식과 대체기술의 등장</h1>
+<h2 id="들어가며">들어가며</h2>
+<p>AI 산업의 성장과 함께 HBM을 중심으로 한 메모리 반도체의 중요성은 크게 높아졌다. 특히 GPU와 AI 가속기의 성능이 급격히 향상되면서 단순한 연산능력만으로는 전체 시스템 성능을 설명하기 어려워졌고, 연산장치와 메모리 사이에서 데이터를 얼마나 빠르게 이동시키느냐가 핵심 병목이 되었다.</p>
+<p>이 과정에서 HBM은 매우 높은 전략적 가치를 가지게 되었다.</p>
+<p>HBM은 일반적인 DRAM보다 훨씬 높은 대역폭을 제공하고, GPU와 가까운 위치에서 대규모 데이터를 빠르게 공급할 수 있다. 이러한 특성 때문에 AI 학습과 고성능 추론 시스템에서 사실상 핵심 부품으로 자리 잡았다.</p>
+<p>그 결과 삼성전자, SK하이닉스, 마이크론과 같은 메모리 업체는 과거 범용 DRAM 시장에서 경험했던 것보다 훨씬 높은 가격과 높은 마진을 기대할 수 있게 되었다.</p>
+<p>그러나 여기에는 역설이 있다.</p>
+<p>어떤 제품의 가격이 지나치게 높아지면 처음에는 공급기업의 이익이 크게 증가하지만, 동시에 고객에게는 그 제품을 우회하거나 대체할 기술을 개발할 경제적 유인이 생긴다.</p>
+<p>즉 높은 가격은 단순히 공급자의 이익을 높이는 데서 끝나지 않는다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{높은 가격}
+\rightarrow
+\text{고객의 비용 부담 증가}
+\rightarrow
+\text{대체재 탐색의 경제성 증가}
+\rightarrow
+\text{대체 기술 투자}
+\rightarrow
+\text{기존 공급자의 시장지배력 약화}
+}
+\]</span></p>
+<p>최근 AI 반도체 산업에서 나타나는 여러 움직임은 바로 이 메커니즘이 실제로 작동하기 시작했다는 신호로 볼 수 있다.</p>
+<h2 id="가격이-높을수록-대체재를-찾을-유인이-커진다">1. 가격이 높을수록 대체재를 찾을 유인이 커진다</h2>
+<p>경제학에서 대체재는 한 제품의 가격이 상승할 때 상대적으로 다른 제품의 수요가 증가하는 관계를 가진다.</p>
+<p>이를 교차가격탄력성으로 표현하면,</p>
+<p><span class="math display">\[
+E_{xy}
+=
+\frac{\%\Delta Q_x}{\%\Delta P_y}
+\]</span></p>
+<p>이다.</p>
+<p><span class="math inline">\(P_y\)</span>가 HBM의 가격이고, <span class="math inline">\(Q_x\)</span>가 LPDDR·DDR·CXL 기반 메모리 구조 등 대체 메모리 방식의 수요라고 생각할 수 있다.</p>
+<p>HBM 가격이 상승하면서 대체 메모리의 수요가 증가한다면</p>
+<p><span class="math display">\[
+E_{xy}&gt;0
+\]</span></p>
+<p>이며 두 상품 또는 기술은 경제적으로 대체관계에 있다.</p>
+<p>중요한 점은 기존 대체재가 완전히 같은 성능을 가져야 하는 것은 아니라는 것이다.</p>
+<p>예를 들어 HBM이 제공하는 대역폭이 100이라고 하고, LPDDR 기반 구조가 50밖에 제공하지 못한다고 하더라도, 가격이 크게 다르면 특정 업무에서는 LPDDR 쪽이 더 경제적인 선택이 될 수 있다.</p>
+<p>즉 기업의 실제 의사결정은 단순한 성능 비교가 아니다.</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\text{Performance}}{\text{Cost}}
+}
+\]</span></p>
+<p>를 본다.</p>
+<p>더 정확하게는 데이터센터에서는 여기에 전력비와 냉각비까지 포함된다.</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\text{Useful AI Output}}
+{\text{Chip Cost + Memory Cost + Power + Cooling}}
+}
+\]</span></p>
+<p>AI가 대규모 상용화 단계로 넘어갈수록 이러한 경제성 지표가 중요해진다.</p>
+<h2 id="ai-시장의-중심이-최고-성능에서-비용-대비-성능으로-이동할-가능성">2. AI 시장의 중심이 '최고 성능'에서 '비용 대비 성능'으로 이동할 가능성</h2>
+<p>AI 산업 초기에는 가장 큰 관심이 모델의 성능을 얼마나 높일 수 있느냐에 있었다.</p>
+<p>최첨단 모델을 처음 학습하는 과정에서는 학습 속도를 줄이고 모델 규모를 키우는 것이 중요했기 때문에 고가의 GPU와 HBM 사용이 경제적으로 정당화되었다.</p>
+<p>그러나 AI 산업이 실제 서비스 단계로 넘어가면 상황이 달라진다.</p>
+<p>수백만, 수천만 명의 사용자가 매일 AI 서비스를 사용하면 기업이 가장 중요하게 보는 지표는 점차</p>
+<p><span class="math display">\[
+\boxed{\text{token당 비용}}
+\]</span></p>
+<p>또는</p>
+<p><span class="math display">\[
+\boxed{\text{서비스 요청 1건당 비용}}
+\]</span></p>
+<p>이 된다.</p>
+<p>모델을 한 번 학습하는 데 수십억 달러를 쓰는 문제와 매일 수십억 건의 추론을 처리하는 문제는 경제구조가 다르다.</p>
+<p>학습에서는 속도를 최대한 높이는 것이 중요하지만, 추론에서는 충분한 속도를 유지하면서 전체 비용을 낮추는 것이 더 중요해질 수 있다.</p>
+<p>따라서 다음과 같은 전환이 나타날 가능성이 있다.</p>
+<p><span class="math display">\[
+\text{Peak Performance Maximization}
+\rightarrow
+\text{Performance per Dollar Optimization}
+\]</span></p>
+<p>이 변화는 HBM과 같은 고가 부품에 직접적인 영향을 준다.</p>
+<h2 id="인텔의-lpddr5x-활용이-보여주는-제품-차원의-대체">3. 인텔의 LPDDR5X 활용이 보여주는 제품 차원의 대체</h2>
+<p>최근 인텔이 AI 추론용 가속기에 HBM 대신 대용량 LPDDR5X를 사용하는 설계를 제시한 것은 매우 상징적이다.</p>
+<p>이는 HBM이 기술적으로 불필요해졌다는 의미가 아니다.</p>
+<p>오히려 일부 AI workload에서는 최고 수준의 메모리 대역폭보다 훨씬 큰 메모리 용량과 낮은 가격, 낮은 전력소비가 더 중요할 수 있다는 판단으로 볼 수 있다.</p>
+<p>즉 고객의 질문이</p>
+<blockquote>
+<p>“가장 빠른 메모리가 무엇인가?”</p>
+</blockquote>
+<p>에서</p>
+<blockquote>
+<p><strong>“내 AI 서비스를 가장 싸게 돌릴 수 있는 메모리 구조가 무엇인가?”</strong></p>
+</blockquote>
+<p>로 이동하는 것이다.</p>
+<p>이 과정에서 LPDDR, 일반 DDR, CXL 기반 확장 메모리 등은 특정 영역에서 HBM의 대체재가 될 수 있다.</p>
+<p>따라서 앞으로 AI 메모리 시장은 하나의 단일 시장이 아니라 다음처럼 세분화될 수 있다.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{Frontier Training} &amp;&amp;\rightarrow HBM\ 중심 \\
+&amp;\text{High-throughput Inference} &amp;&amp;\rightarrow HBM\ 중심 \\
+&amp;\text{Memory-heavy Inference} &amp;&amp;\rightarrow HBM + LPDDR/DDR\ 혼합 \\
+&amp;\text{Cost-sensitive Inference} &amp;&amp;\rightarrow LPDDR/DDR/CXL\ 비중\ 증가
+\end{aligned}
+\]</span></p>
+<p>중요한 변화는 다음과 같다.</p>
+<p><span class="math display">\[
+\boxed{
+AI\ Compute\uparrow
+\not\Rightarrow
+HBM\ Demand\ 같은\ 비율로\uparrow
+}
+\]</span></p>
+<p>AI 사용량이 10배 증가한다고 해서 HBM 사용량도 반드시 10배 증가하는 것은 아니다. 고가의 HBM을 피하려는 기술혁신이 동시에 일어날 수 있기 때문이다.</p>
+<h2 id="이것은-단순한-제품-대체가-아니라-세-가지-차원의-대체다">4. 이것은 단순한 '제품 대체'가 아니라 세 가지 차원의 대체다</h2>
+<p>현재 나타나는 변화는 단순히 HBM과 LPDDR 사이의 제품 경쟁만으로 보기 어렵다.</p>
+<h3 id="기술-대체">4.1 기술 대체</h3>
+<p><span class="math display">\[
+HBM
+\rightarrow
+LPDDR/DDR/CXL
+\]</span></p>
+<p>HBM의 가격이 지나치게 높으면 특정 AI workload를 다른 메모리 구조로 이동시키는 설계가 경제적으로 의미를 갖는다.</p>
+<h3 id="공급망-대체">4.2 공급망 대체</h3>
+<p>중국의 AI 생태계는 미국 GPU와 한국 HBM 의존도를 낮추려 하고 있다.</p>
+<p><span class="math display">\[
+\text{Nvidia + 한국 HBM}
+\rightarrow
+\text{Huawei + 중국 메모리 생태계}
+\]</span></p>
+<p>이는 단순한 제품 대체가 아니라 공급망 전체의 대체다.</p>
+<p>미국의 수출통제가 중국에 큰 비용을 발생시켰지만, 동시에 중국에게 자체 GPU, 자체 소프트웨어, 자체 메모리 공급망을 만드는 매우 강한 경제적 유인을 제공했다.</p>
+<h3 id="공급자-대체">4.3 공급자 대체</h3>
+<p>엔비디아가 차세대 custom HBM에서 base die 구조를 표준화하고 삼성전자·SK하이닉스·마이크론 간의 제품 차이를 줄이면, 고객 입장에서 공급자를 바꾸는 비용이 낮아질 수 있다.</p>
+<p><span class="math display">\[
+Samsung
+\leftrightarrow
+SK\ Hynix
+\leftrightarrow
+Micron
+\]</span></p>
+<p>공급자 전환비용이 낮아지면 구매자의 협상력이 커진다.</p>
+<p><span class="math display">\[
+\boxed{
+Buyer\ Power\uparrow
+\Rightarrow
+Supplier\ Margin\downarrow
+}
+\]</span></p>
+<p>따라서 현재의 변화는 단순히 “HBM을 다른 메모리로 바꾸는가?”의 문제가 아니다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{기술 대체}
++
+\text{공급망 대체}
++
+\text{공급자 대체}
+}
+\]</span></p>
+<p>가 동시에 진행될 가능성이 있다.</p>
+<h2 id="높은-가격은-대체기술의-roi를-높인다">5. 높은 가격은 대체기술의 ROI를 높인다</h2>
+<p>가령 HBM 기반 시스템의 비용이 100이고 대체기술 기반 시스템의 비용이 130이라고 하자.</p>
+<p><span class="math display">\[
+HBM=100,\qquad Alternative=130
+\]</span></p>
+<p>이 상태에서는 굳이 대체기술에 막대한 R&amp;D 비용을 투자할 이유가 없다.</p>
+<p>하지만 HBM 가격이 180으로 상승하면 상황이 완전히 달라진다.</p>
+<p><span class="math display">\[
+HBM=180,\qquad Alternative=130
+\]</span></p>
+<p>이제 대체기술 개발은 매우 높은 경제적 가치를 가진다.</p>
+<p>기존 기술보다 성능이 약간 낮더라도 가격차이가 충분히 크다면 고객은 대체기술을 개발하는 것이 유리하다.</p>
+<p>즉,</p>
+<p><span class="math display">\[
+P_{HBM}\uparrow
+\Rightarrow
+ROI_{substitution}\uparrow
+\]</span></p>
+<p>이다.</p>
+<p>가격이 높을수록 대체기술의 경제성이 개선된다. 이것은 기술적으로 매우 중요한 제품이더라도 가격결정력이 무한하지 않은 이유다.</p>
+<h2 id="공급자의-초과이익이-스스로-경쟁자를-만든다">6. 공급자의 초과이익이 스스로 경쟁자를 만든다</h2>
+<p>어떤 기업이 높은 진입장벽 때문에 초과이익을 얻기 시작하면 그 초과이익 자체가 경쟁자의 진입을 유도한다.</p>
+<p><span class="math display">\[
+\text{초과이익}
+\rightarrow
+\text{신규 투자}
+\rightarrow
+\text{경쟁자 진입}
+\rightarrow
+\text{초과이익 감소}
+\]</span></p>
+<p>과거 메모리 산업에서는 높은 DRAM 가격이 주로 메모리 업체들의 CAPEX 증가를 유발했다.</p>
+<p><span class="math display">\[
+\text{메모리 가격 상승}
+\rightarrow
+\text{CAPEX 확대}
+\rightarrow
+\text{공급 증가}
+\rightarrow
+\text{가격 하락}
+\]</span></p>
+<p>이것이 전통적인 메모리 사이클이었다.</p>
+<p>그러나 AI 시대에는 새로운 경로가 하나 더 생겼다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{HBM 가격 상승}
+\rightarrow
+\text{대체 아키텍처 개발}
+\rightarrow
+\text{HBM 수요 자체의 구조 변화}
+}
+\]</span></p>
+<p>첫 번째 경로는 동일한 시장에서 공급량이 늘어나는 문제다. 두 번째 경로는 아예 고객이 해당 제품을 덜 필요로 하도록 기술을 바꾸는 문제다.</p>
+<p>따라서 두 번째가 장기적으로 더 구조적인 위험일 수 있다.</p>
+<h2 id="단기-이익-극대화와-장기-기업가치는-다를-수-있다">7. 단기 이익 극대화와 장기 기업가치는 다를 수 있다</h2>
+<p>이 문제는 이전에 논의했던 반복게임과 메모리 가격 - 마이크론의 장기계약 전략과 직접 연결된다.</p>
+<p>공급 부족기에 메모리 업체가 가능한 한 높은 가격을 받는 것은 단기적으로 합리적이다.</p>
+<p><span class="math display">\[
+\max \pi_0
+\]</span></p>
+<p>관점에서 보면 그렇다.</p>
+<p>하지만 고객과의 거래는 한 번으로 끝나지 않는다. 실제 산업에서는 공급자와 고객이 수년, 수십 년 동안 반복해서 거래한다.</p>
+<p>따라서 기업이 극대화해야 하는 것은 단기이익이 아니라</p>
+<p><span class="math display">\[
+V
+=
+\sum_{t=0}^{\infty}
+\delta^t \pi_t
+\]</span></p>
+<p>이다.</p>
+<p>현재 가격을 지나치게 높이면</p>
+<p><span class="math display">\[
+\pi_0\uparrow
+\]</span></p>
+<p>할 수 있지만 동시에</p>
+<p><span class="math display">\[
+P(\text{고객의 대체재 개발})\uparrow
+\]</span></p>
+<p>하고,</p>
+<p><span class="math display">\[
+P(\text{다른 공급자로 전환})\uparrow
+\]</span></p>
+<p>하며,</p>
+<p><span class="math display">\[
+P(\text{수직통합})\uparrow
+\]</span></p>
+<p>할 수 있다.</p>
+<p>결국 미래 이익 <span class="math inline">\(\pi_{t&gt;0}\)</span>이 감소할 수 있다.</p>
+<p>따라서</p>
+<p><span class="math display">\[
+\boxed{
+\max \pi_0
+\neq
+\max V
+}
+\]</span></p>
+<p>가 될 수 있다.</p>
+<p>이것이 단기적인 희소가격 극대화보다 장기계약과 고객관계를 중요하게 보는 가격전략이 합리적일 수 있는 이유다.</p>
+<h2 id="중국의-기술독립은-정치적-대체가-아니라-경제적-대체이기도-하다">8. 중국의 기술독립은 '정치적 대체'가 아니라 경제적 대체이기도 하다</h2>
+<p>중국의 Huawei, DeepSeek, CXMT, YMTC 등으로 이어지는 자체 AI 생태계 구축은 미국의 기술제재에 대한 정치적 대응으로만 보면 충분하지 않다.</p>
+<p>높은 수입가격과 공급 불확실성 역시 강력한 경제적 동기다.</p>
+<p>중국 기업 입장에서 외국산 GPU와 메모리가 매우 뛰어나더라도 언제 수출규제가 강화될지 모르고, 공급량을 안정적으로 확보하기 어렵고, 가격협상력이 약하며, 핵심 기술을 외부에 의존해야 한다면 자체 기술 개발의 가치가 올라간다.</p>
+<p><span class="math display">\[
+\text{Foreign Technology Cost}
++
+\text{Supply Risk}
++
+\text{Sanction Risk}
+\]</span></p>
+<p>가 커질수록</p>
+<p><span class="math display">\[
+\text{Domestic Substitution Investment}
+\]</span></p>
+<p>의 경제성이 높아진다.</p>
+<p>따라서 수출통제와 높은 가격은 역설적으로 중국의 기술자립을 가속할 수도 있다.</p>
+<h2 id="엔비디아의-표준화-전략과-구매자의-협상력">9. 엔비디아의 표준화 전략과 구매자의 협상력</h2>
+<p>엔비디아가 custom HBM의 base die 설계를 통제하고 TSMC 첨단공정을 활용하려는 움직임은 또 다른 의미를 가진다.</p>
+<p>과거 메모리 업체가 자체적으로 base die와 DRAM stack을 설계해 공급했다면 공급업체별 차별성이 컸다.</p>
+<p>그러나 엔비디아가 base die와 인터페이스 구조를 표준화하면 메모리 업체의 고유성이 일부 감소할 수 있다.</p>
+<p><span class="math display">\[
+\text{Supplier-specific design}
+\rightarrow
+\text{Nvidia-defined common architecture}
+\]</span></p>
+<p>이 구조가 강화되면 구매자인 엔비디아가 공급업체 간 경쟁을 유도하기 쉬워진다.</p>
+<p><span class="math display">\[
+\text{Supplier interchangeability}\uparrow
+\]</span></p>
+<p>하면</p>
+<p><span class="math display">\[
+\text{Switching Cost}\downarrow
+\]</span></p>
+<p>하고,</p>
+<p><span class="math display">\[
+\text{Buyer Bargaining Power}\uparrow
+\]</span></p>
+<p>한다.</p>
+<p>그 결과</p>
+<p><span class="math display">\[
+\text{Supplier Economic Rent}\downarrow
+\]</span></p>
+<p>할 가능성이 있다.</p>
+<h2 id="메모리-업체가-단순-하청으로-전락한다는-해석은-아직-과도하다">10. 메모리 업체가 단순 하청으로 전락한다는 해석은 아직 과도하다</h2>
+<p>다만 현재의 변화를 지나치게 확대해석할 필요도 없다.</p>
+<p>HBM은 단순히 DRAM die를 쌓아놓은 제품이 아니다.</p>
+<p>고성능 HBM을 생산하려면 첨단 DRAM 공정, TSV, 적층, 열관리, 패키징, 수율관리, 전력관리, 고객 qualification 등 복잡한 기술이 필요하다.</p>
+<p>따라서 삼성전자, SK하이닉스, 마이크론의 기술적 역할이 갑자기 사라지는 것은 아니다.</p>
+<p>여전히 메모리 업체는 중요한 병목기술을 보유하고 있다.</p>
+<p>그러나 문제는 절대적인 기술 중요성이 아니라 <strong>가치사슬에서 누가 더 큰 경제적 지대를 가져가느냐</strong>이다.</p>
+<p>즉 질문은</p>
+<blockquote>
+<p>“메모리 업체가 필요 없어지는가?”</p>
+</blockquote>
+<p>가 아니다.</p>
+<p>진짜 질문은</p>
+<blockquote>
+<p><strong>“AI 산업에서 만들어지는 전체 부가가치 가운데 메모리 업체가 얼마를 가져갈 수 있는가?”</strong></p>
+</blockquote>
+<p>이다.</p>
+<h2 id="ai-산업이-커져도-메모리-업체의-몫은-줄어들-수-있다">11. AI 산업이 커져도 메모리 업체의 몫은 줄어들 수 있다</h2>
+<p>AI 산업이 앞으로 10배 성장한다고 하자.</p>
+<p><span class="math display">\[
+AI\ Market \times 10
+\]</span></p>
+<p>많은 투자자는 자연스럽게</p>
+<p><span class="math display">\[
+Memory\ Profit \times 10
+\]</span></p>
+<p>을 기대할 수 있다.</p>
+<p>하지만 실제로는 그렇지 않을 수 있다.</p>
+<p>AI 산업이 성장하는 동시에 메모리 효율성이 개선되고, 저가 메모리가 일부 workload를 대체하고, 중국 공급이 증가하고, 고객사가 자체 칩을 개발하고, HBM 공급자를 표준화하고, 소프트웨어가 메모리 사용량을 줄이면 전체 AI 산업에서 메모리 업체가 가져가는 몫은 감소할 수 있다.</p>
+<p><span class="math display">\[
+AI\ Value\uparrow\uparrow
+\]</span></p>
+<p>인데도</p>
+<p><span class="math display">\[
+\frac{Memory\ Vendor\ Profit}{AI\ Total\ Value}
+\downarrow
+\]</span></p>
+<p>가 가능하다.</p>
+<p>즉,</p>
+<p><span class="math display">\[
+\boxed{
+\text{산업의 성장}
+\neq
+\text{그 산업에 부품을 공급하는 모든 기업의 초과이익 증가}
+}
+\]</span></p>
+<p>이다.</p>
+<h2 id="이주완-박사의-메모리-사이클론을-다시-볼-이유">12. 이주완 박사의 메모리 사이클론을 다시 볼 이유</h2>
+<p>이 문제는 <a href="../%EA%B8%88%EC%9C%B5/%EC%82%B0%EC%97%85%EC%9D%98%20%EB%AF%B8%EB%9E%98%EC%A0%84%EB%A7%9D%EA%B3%BC%20%ED%88%AC%EC%9E%90%EC%9E%90%EC%9D%98%20%EC%8B%9C%EC%A0%90%EA%B0%84%EC%9D%98%20%EA%B4%B4%EB%A6%AC.html">산업의 미래전망과 투자자의 시점간의 괴리</a>에서 논의한 이주완 박사의 주장과도 연결된다.</p>
+<p>처음에는 AI 수요가 장기적으로 급증하는데 왜 메모리 가격이 과거처럼 평균회귀할 것이라고 보는지 의문이 있었다.</p>
+<p>그러나 지금은 질문을 다르게 해야 한다.</p>
+<p><span class="math display">\[
+\text{AI 수요가 증가하는가?}
+\]</span></p>
+<p>만 보는 것이 아니라</p>
+<p><span class="math display">\[
+\boxed{
+\text{AI 수요 증가율}
+\overset{?}{&gt;}
+\text{메모리 공급 증가율}
+}
+\]</span></p>
+<p>을 봐야 한다.</p>
+<p>여기에 더해 이제는 세 번째 변수를 추가해야 한다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{AI 수요 중 HBM이 차지하는 비율이 유지되는가?}
+}
+\]</span></p>
+<p>즉 앞으로 메모리 가격은</p>
+<p><span class="math display">\[
+P_{HBM}
+=
+f(
+AI\ Demand,
+HBM\ Supply,
+Substitution
+)
+\]</span></p>
+<p>로 봐야 한다.</p>
+<p>과거에는 주로 수요와 공급만 보았다면 앞으로는 <strong>대체(substitution)</strong>가 점점 더 중요한 변수가 될 가능성이 있다.</p>
+<h2 id="메모리-산업의-새로운-위험함수">13. 메모리 산업의 새로운 위험함수</h2>
+<p>기존 메모리 산업의 위험은 다음과 같이 생각할 수 있었다.</p>
+<p><span class="math display">\[
+Risk
+=
+Supply\ Growth
++
+Inventory
++
+CAPEX
++
+Demand\ Slowdown
+\]</span></p>
+<p>앞으로는 여기에 대체기술이 추가된다.</p>
+<p><span class="math display">\[
+\boxed{
+Risk
+=
+Supply\ Growth
++
+Inventory
++
+CAPEX
++
+Demand\ Slowdown
++
+Substitution
++
+Buyer\ Power
+}
+\]</span></p>
+<p>특히 마지막 두 항은 기존 메모리 사이클과 다른 구조적 변수다.</p>
+<p>공급과잉은 시간이 지나면 다시 조정될 수 있다. 그러나 고객의 아키텍처가 바뀌거나 공급자 전환비용이 낮아지면 과거와 같은 높은 마진으로 돌아오지 못할 수도 있다.</p>
+<h2 id="가격을-지나치게-높게-유지할-때-생기는-자기잠식">14. 가격을 지나치게 높게 유지할 때 생기는 자기잠식</h2>
+<p>이 현상을 메모리 산업의 <strong>자기잠식(self-cannibalization)</strong> 또는 자기약화 메커니즘으로 볼 수 있다.</p>
+<p><span class="math display">\[
+\text{높은 HBM 가격}
+\]</span></p>
+<p>은 현재의 이익을 높인다.</p>
+<p>그러나 동시에</p>
+<p><span class="math display">\[
+\text{대체기술 개발}
++
+\text{고객 수직통합}
++
+\text{공급자 다변화}
++
+\text{중국 국산화}
+\]</span></p>
+<p>를 촉진한다.</p>
+<p>따라서 장기적으로는</p>
+<p><span class="math display">\[
+\boxed{
+\text{현재의 높은 초과이익}
+\rightarrow
+\text{미래의 초과이익을 파괴하는 투자}
+}
+\]</span></p>
+<p>가 발생할 수 있다.</p>
+<h2 id="앞으로-삼성전자sk하이닉스를-볼-때-확인해야-할-지표">15. 앞으로 삼성전자·SK하이닉스를 볼 때 확인해야 할 지표</h2>
+<p>앞으로 메모리 기업을 평가할 때 단순히 HBM 출하량이나 ASP만 보는 것은 충분하지 않을 수 있다.</p>
+<h3 id="hbm의-가격-프리미엄은-얼마나-유지되는가">HBM의 가격 프리미엄은 얼마나 유지되는가</h3>
+<p><span class="math display">\[
+\frac{HBM\ ASP}{Conventional\ DRAM\ ASP}
+\]</span></p>
+<p>의 변화가 중요하다.</p>
+<h3 id="ai-추론에서-hbm-비중은-계속-증가하는가">AI 추론에서 HBM 비중은 계속 증가하는가</h3>
+<p>전체 AI compute 중 HBM 기반 시스템의 비중을 봐야 한다.</p>
+<h3 id="lpddrddrcxl-기반-대체-아키텍처가-얼마나-빠르게-성장하는가">LPDDR·DDR·CXL 기반 대체 아키텍처가 얼마나 빠르게 성장하는가</h3>
+<p>특히 inference에서는 중요한 지표가 될 수 있다.</p>
+<h3 id="중국-메모리-업체의-공급량과-수율은-어떻게-변하는가">중국 메모리 업체의 공급량과 수율은 어떻게 변하는가</h3>
+<p>CXMT 등의 범용 DRAM 공급이 늘면 전체 메모리 가격 구조에 영향을 줄 수 있다.</p>
+<h3 id="nvidiaamdgoogleamazonmicrosoft-같은-대형-고객의-자체-설계-비중은-증가하는가">Nvidia·AMD·Google·Amazon·Microsoft 같은 대형 고객의 자체 설계 비중은 증가하는가</h3>
+<p>고객이 메모리 architecture를 직접 통제할수록 메모리 업체의 협상력은 약해질 수 있다.</p>
+<h3 id="메모리-업체의-부가가치-영역은-어디로-이동하는가">메모리 업체의 부가가치 영역은 어디로 이동하는가</h3>
+<p>단순 DRAM die보다</p>
+<p><span class="math display">\[
+\text{Packaging}
++
+\text{Customization}
++
+\text{Thermal}
++
+\text{System-level optimization}
+\]</span></p>
+<p>에서 새로운 차별화를 만들 수 있는지가 중요하다.</p>
+<h2 id="그렇다고-hbm-시대가-곧-끝난다는-의미는-아니다">16. 그렇다고 HBM 시대가 곧 끝난다는 의미는 아니다</h2>
+<p>현재의 변화를 HBM의 종말로 해석하는 것도 지나치다.</p>
+<p>Frontier model training과 초고성능 inference에서는 여전히 메모리 대역폭이 매우 중요한 병목이다.</p>
+<p>또한 최신 GPU와 AI 가속기에서 요구하는 bandwidth는 계속 증가하고 있다.</p>
+<p>따라서 HBM 자체의 수요는 상당 기간 성장할 가능성이 높다.</p>
+<p>문제는 수요의 성장 여부가 아니다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{HBM 수요는 증가할 수 있다.}
+}
+\]</span></p>
+<p>동시에</p>
+<p><span class="math display">\[
+\boxed{
+\text{HBM 공급자의 가격결정력은 약해질 수 있다.}
+}
+\]</span></p>
+<p>두 명제는 동시에 성립할 수 있다.</p>
+<h2 id="가장-중요한-질문-ai-성장이-아니라-가치-귀속">17. 가장 중요한 질문 — 'AI 성장'이 아니라 '가치 귀속'</h2>
+<p>AI 산업을 투자 관점에서 볼 때 가장 중요한 질문은 단순히</p>
+<blockquote>
+<p>“AI 산업이 얼마나 성장하는가?”</p>
+</blockquote>
+<p>가 아니다.</p>
+<p>진짜 중요한 것은</p>
+<p><span class="math display">\[
+\boxed{
+\text{그 성장에서 발생하는 초과이익이 누구에게 귀속되는가?}
+}
+\]</span></p>
+<p>이다.</p>
+<p>AI 가치사슬에는 GPU 설계, Foundry, HBM, Networking, Data Center, Cloud, Model, Application, Software 등 여러 층이 존재한다.</p>
+<p>각 단계의 수익률은 동일하지 않다.</p>
+<p>가치사슬에서 가장 강한 병목과 가장 높은 전환비용을 가진 기업이 더 많은 rent를 가져간다.</p>
+<p>따라서 메모리 기업의 장기 투자전망을 평가할 때도</p>
+<p><span class="math display">\[
+\boxed{
+\text{AI 성장률}
+}
+\]</span></p>
+<p>보다</p>
+<p><span class="math display">\[
+\boxed{
+\text{AI 가치사슬에서 메모리 업체의 협상력과 통제력이 유지되는가}
+}
+\]</span></p>
+<p>를 봐야 한다.</p>
+<h2 id="최종-정리">18. 최종 정리</h2>
+<p>이번 논의의 핵심은 다음과 같다.</p>
+<p>메모리 반도체, 특히 HBM은 AI 시대의 핵심 부품이다. 그러나 핵심 부품이라는 사실만으로 높은 가격과 높은 마진이 영구적으로 보장되는 것은 아니다.</p>
+<p>가격이 지나치게 높아지면 고객은 대체기술을 개발한다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{가격 상승}
+\rightarrow
+\text{대체재 개발 유인 증가}
+}
+\]</span></p>
+<p>그리고 AI 산업이 커질수록 대체기술에 투자할 수 있는 시장 규모도 커진다.</p>
+<p>즉 역설적으로</p>
+<p><span class="math display">\[
+\boxed{
+\text{AI 산업의 성장}
+\rightarrow
+\text{HBM 대체기술 개발의 경제성 증가}
+}
+\]</span></p>
+<p>가 될 수 있다.</p>
+<p>이제 메모리 산업의 경쟁은 단순히 삼성전자·SK하이닉스·마이크론 사이의 경쟁만이 아니다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{HBM}
+\quad vs \quad
+\text{HBM을 덜 필요로 하는 시스템}
+}
+\]</span></p>
+<p>의 경쟁으로 확장되고 있다.</p>
+<p>따라서 앞으로 가장 중요한 질문은</p>
+<blockquote>
+<p><strong>“AI가 얼마나 성장할 것인가?”</strong></p>
+</blockquote>
+<p>가 아니라,</p>
+<blockquote>
+<p><strong>“AI가 성장하면서 발생하는 경제적 가치 가운데 메모리 업체가 얼마만큼을 계속 가져갈 수 있는가?”</strong></p>
+</blockquote>
+<p>이다.</p>
+<p>현재 나타나는 인텔의 LPDDR 기반 AI 가속기, 중국의 자체 AI 공급망, 엔비디아의 HBM 공급자 표준화 움직임은 모두 같은 방향을 가리킨다.</p>
+<p><span class="math display">\[
+\boxed{
+\text{고가격이 만들어낸 초과이익이
+결국 그 초과이익을 줄이는 대체기술과 경쟁구조를 만들어내고 있다.}
+}
+\]</span></p>
+<p>이 점이 앞으로 메모리 반도체 산업을 볼 때 가장 중요하게 추가해야 할 새로운 변수다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><a href="../%EA%B8%88%EC%9C%B5/%EC%82%B0%EC%97%85%EC%9D%98%20%EB%AF%B8%EB%9E%98%EC%A0%84%EB%A7%9D%EA%B3%BC%20%ED%88%AC%EC%9E%90%EC%9E%90%EC%9D%98%20%EC%8B%9C%EC%A0%90%EA%B0%84%EC%9D%98%20%EA%B4%B4%EB%A6%AC.html">산업의 미래전망과 투자자의 시점간의 괴리</a></li>
+<li>반복게임과 메모리 가격 - 마이크론의 장기계약 전략</li>
+<li><a href="%EB%B0%98%EB%B3%B5%EA%B2%8C%EC%9E%84.html">반복게임</a></li>
+<li><a href="%EC%A3%BC%EA%B0%80.html">주가</a></li>
+<li><a href="%ED%8F%89%EA%B7%A0%ED%9A%8C%EA%B7%80%28mean%20reversion%29%20-%20%ED%8C%8C%EB%8F%99.html">평균회귀(mean reversion) - 파동</a></li>
+<li><a href="%EC%98%A4%EB%B2%84%EC%8A%88%ED%8C%85%28Overshooting%29%EA%B3%BC%20%ED%8F%89%EA%B7%A0%ED%9A%8C%EA%B7%80%28Mean%20Reversion%29%ED%98%84%EC%83%81.html">오버슈팅(Overshooting)과 평균회귀(Mean Reversion)현상</a></li>
+<li><a href="%EC%A0%9C%EB%B3%B8%EC%8A%A4%EC%9D%98%20%EC%97%AD%EC%84%A4%28Jevons%E2%80%99s%20Paradox%29.html">제본스의 역설(Jevons’s Paradox)</a></li>
+<li><a href="%EA%B2%BD%EB%A1%9C%EC%9D%98%EC%A1%B4%EC%84%B1%28%E7%B6%93%E8%B7%AF%E4%BE%9D%E5%AD%98%E6%80%A7%2C%20path%20dependence%29.html">경로의존성(經路依存性, path dependence)</a></li>
+</ul>
+</main></body>
+</html>
