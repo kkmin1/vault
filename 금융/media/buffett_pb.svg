@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="266.4pt" viewBox="0 0 518.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T02:49:23.967357</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 518.4 266.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 259.2 67.68 
+C 252.34671 67.68 245.52001 68.533335 238.877589 70.220295 
+C 232.235169 71.907254 225.828571 74.414748 219.805782 77.684854 
+L 234.381643 104.530258 
+C 238.176 102.470091 242.212157 100.89037 246.396881 99.827586 
+C 250.581606 98.764801 254.882428 98.2272 259.2 98.2272 
+z
+" style="fill: #356b9b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 219.805776 77.684857 
+C 211.036454 82.44621 203.202557 88.758202 196.684839 96.314049 
+C 190.167122 103.869897 185.07292 112.545165 181.649827 121.918205 
+C 178.226734 131.291245 176.531129 141.207704 176.645413 151.185598 
+C 176.759702 161.163493 178.682011 171.038511 182.318895 180.330685 
+C 185.95578 189.622859 191.247361 198.179165 197.936436 205.583738 
+C 204.625511 212.988311 212.601954 219.119221 221.478033 223.678455 
+C 230.354113 228.23769 239.983685 231.150189 249.898706 232.274382 
+C 259.813727 233.398576 269.850921 232.715955 279.522438 230.259697 
+C 289.193957 227.80344 298.340527 223.614001 306.517594 217.894999 
+C 314.694664 212.175998 321.767569 205.021607 327.392535 196.779571 
+C 333.017502 188.537534 337.101908 179.343573 339.447223 169.644555 
+C 341.792537 159.945538 342.36015 149.901185 341.12246 139.999691 
+C 339.884775 130.098198 336.862174 120.50262 332.201573 111.679342 
+C 327.540971 102.856066 321.319107 94.950388 313.838407 88.346558 
+C 306.357707 81.742729 297.741351 76.549503 288.408131 73.019285 
+C 279.074911 69.489068 269.17856 67.68 259.200011 67.68 
+L 259.200007 98.2272 
+C 265.486493 98.2272 271.721194 99.366913 277.601123 101.59095 
+C 283.481051 103.814987 288.909356 107.086719 293.622196 111.247132 
+C 298.335037 115.407544 302.254812 120.388122 305.190991 125.946785 
+C 308.12717 131.50545 310.031408 137.550665 310.81115 143.788605 
+C 311.590895 150.026546 311.233299 156.354489 309.75575 162.46487 
+C 308.278202 168.575251 305.705026 174.367447 302.161297 179.55993 
+C 298.617568 184.752412 294.161638 189.259679 289.010084 192.86265 
+C 283.858532 196.46562 278.096193 199.104967 272.003136 200.652409 
+C 265.91008 202.199852 259.586648 202.629903 253.340185 201.921661 
+C 247.093722 201.213419 241.027091 199.378545 235.435161 196.506227 
+C 229.843231 193.633909 224.818072 189.771436 220.603955 185.106555 
+C 216.389838 180.441674 213.056141 175.051201 210.764904 169.197132 
+C 208.473667 163.343062 207.262612 157.121801 207.19061 150.835727 
+C 207.118611 144.549653 208.186842 138.302284 210.343391 132.397269 
+C 212.49994 126.492254 215.709287 121.026835 219.815449 116.266651 
+C 223.921611 111.506467 228.856966 107.529912 234.381639 104.53026 
+z
+" style="fill: #b4c2ce; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="236.845347" y="65.529575" transform="rotate(-0 236.845347 65.529575)">P/B &lt; 1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.006553" y="105.539427" transform="rotate(-0 247.006553 105.539427)">7.9%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="281.554681" y="241.572918" transform="rotate(-0 281.554681 241.572918)">P/B ≥ 1</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="271.393463" y="201.563069" transform="rotate(-0 271.393463 201.563069)">92.1%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(246.675937 146.832563)">240</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(215.334375 160.269938)">observations</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 14.4px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(117.709875 24.83955)">Berkshire top-five holdings, 1977–2024</text>
+    <text style="font-size: 14.4px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(129.430125 41.04)">Median P/B: 3.1×  |  Mean P/B: 7.9×</text>
+   </g>
+  </g>
+ </g>
+</svg>
