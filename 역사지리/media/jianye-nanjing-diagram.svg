@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="北揚州: 項城에서 丹楊郡 및 하위 지명 연결도">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b5b84"/>
+    </marker>
+    <style>
+      .node rect { fill: #f4f7fb; stroke: #3b5b84; stroke-width: 1.6; rx: 8; ry: 8; }
+      .node text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 14px; fill: #1a2433; text-anchor: middle; dominant-baseline: central; }
+      .edge { fill: none; stroke: #3b5b84; stroke-width: 1.6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <path class="edge" d="M 380 74 L 380 132"/>
+  <path class="edge" d="M 320 184 L 110 258"/>
+  <path class="edge" d="M 355 186 L 290 258"/>
+  <path class="edge" d="M 405 186 L 470 258"/>
+  <path class="edge" d="M 440 184 L 650 258"/>
+  <g class="node"><rect x="280" y="24" width="200" height="50"/><text x="380" y="49">北揚州: 項城</text></g>
+  <g class="node"><rect x="305" y="136" width="150" height="50"/><text x="380" y="161">丹楊郡</text></g>
+  <g class="node"><rect x="35" y="262" width="150" height="50"/><text x="110" y="287">秣陵: 次水</text></g>
+  <g class="node"><rect x="225" y="262" width="130" height="50"/><text x="290" y="287">邵陵</text></g>
+  <g class="node"><rect x="405" y="262" width="130" height="50"/><text x="470" y="287">南陽</text></g>
+  <g class="node"><rect x="585" y="262" width="130" height="50"/><text x="650" y="287">白水</text></g>
+</svg>
