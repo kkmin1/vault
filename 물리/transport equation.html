@@ -46,9 +46,7 @@
 </ul>
 <h2 id="수치-풀이에-대한-주의">수치 풀이에 대한 주의</h2>
 <p>수송방정식을 격자에서 풀 때는 정보가 흐름의 상류(upwind)에서 온다는 점을 반영해 상류 차분을 쓴다. 안정성을 위해 <span class="math inline">\(\dfrac{c\,\Delta t}{\Delta x} \le 1\)</span>(CFL 조건)을 만족해야 하며, 단순한 차분은 해를 번지게 하거나(수치 확산) 진동을 만들 수 있다.</p>
-<blockquote>
-<p>※ 보충: 수송방정식의 표준적인 풀이 방법이다(예: Evans, 『Partial Differential Equations』 2.1절).</p>
-</blockquote>
+<p>수송방정식의 표준적인 풀이 방법이다(예: Evans, 『Partial Differential Equations』 2.1절).</p>
 <h2 id="관련-문서">관련 문서</h2>
 <ul>
 <li><a href="%EC%97%B4%EB%B0%A9%EC%A0%95%EC%8B%9D%28heat%20equation%29%20vs%20%ED%8C%8C%EB%8F%99%EB%B0%A9%EC%A0%95%EC%8B%9D%28wave%20equation%29.html">열방정식(heat equation) vs 파동방정식(wave equation)</a> — 확산/전달 현상을 기술하는 관련 편미분방정식</li>

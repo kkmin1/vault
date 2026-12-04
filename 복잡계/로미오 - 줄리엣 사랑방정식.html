@@ -21,11 +21,10 @@
 <p>(가정) 각자는 자신의 감정뿐만 아니라 타인의 감정에 영향을 받는다.</p>
 <p>R(t) : 시간별 로미오의 감정 J(t) : 시간별 줄리엣의 감정</p>
 <p>dR/dt = aR + bJ dJ/dt = cR + dJ (a, d: 자기 감정의 영향, b, c: 상대 감정의 영향)</p>
-<blockquote>
-<p>※ 보충: 이 모형은 스티븐 스트로가츠(Steven Strogatz)가 1988년 논문 「Love Affairs and Differential Equations」(Mathematics Magazine 61(1))와 교재 『Nonlinear Dynamics and Chaos』(1994)에서 제시한 선형 연립미분방정식이다. 행렬로 쓰면 다음과 같다.</p>
+<p>이 모형은 스티븐 스트로가츠(Steven Strogatz)가 1988년 논문 「Love Affairs and Differential Equations」(Mathematics Magazine 61(1))와 교재 『Nonlinear Dynamics and Chaos』(1994)에서 제시한 선형 연립미분방정식이다. 행렬로 쓰면 다음과 같다.</p>
 <p><span class="math display">\[\begin{pmatrix}\dot R\\ \dot J\end{pmatrix}=\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}\begin{pmatrix}R\\ J\end{pmatrix}\]</span></p>
 <ul>
-<li><span class="math inline">\(a\)</span>, <span class="math inline">\(d\)</span>는 자기 감정이 자기 감정을 키우거나 줄이는 정도(자기 영향)이고, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>는 상대의 감정에 반응하는 정도(상대 영향)이다. 부호에 따라 로미오는 네 가지 연애 스타일로 나뉜다(아래 영어 본문의 Eager beaver, Narcissistic nerd, Cautious lover, Hermit). 줄리엣은 <span class="math inline">\(a\)</span> 대신 <span class="math inline">\(d\)</span>, <span class="math inline">\(b\)</span> 대신 <span class="math inline">\(c\)</span>로 같은 방식으로 분류한다.</li>
+<li><span class="math inline">\(a\)</span>, <span class="math inline">\(d\)</span>는 자기 감정이 자기 감정을 키우거나 줄이는 정도(자기 영향)이고, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>는 상대의 감정에 반응하는 정도(상대 영향)이다. 부호에 따라 로미오는 네 가지 연애 스타일로 나뉜다(영어 원문의 Eager beaver, Narcissistic nerd, Cautious lover, Hermit). 줄리엣은 <span class="math inline">\(a\)</span> 대신 <span class="math inline">\(d\)</span>, <span class="math inline">\(b\)</span> 대신 <span class="math inline">\(c\)</span>로 같은 방식으로 분류한다.</li>
 <li>두 사람의 감정이 모두 0인 점 <span class="math inline">\((R,J)=(0,0)\)</span>이 평형점이며 무관심 상태를 뜻한다. 행렬의 대각합 <span class="math inline">\(\tau=a+d\)</span>, 행렬식 <span class="math inline">\(\Delta=ad-bc\)</span>, 판별식 <span class="math inline">\(\tau^2-4\Delta\)</span>로 장기 행동이 정해진다. 고유값은 <span class="math inline">\(\lambda=\dfrac{(a+d)\pm\sqrt{(a-d)^2+4bc}}{2}\)</span>이다.
 <ul>
 <li><span class="math inline">\(\tau&lt;0\)</span>이고 <span class="math inline">\(\Delta&gt;0\)</span>이면 감정이 시간이 지나면 0으로 수렴한다. 두 사람의 감정이 식어 무관심해지는 경우이다.</li>
@@ -35,7 +34,6 @@
 <li>가장 단순한 경우 <span class="math inline">\(a=d=0\)</span>, <span class="math inline">\(b&gt;0\)</span>, <span class="math inline">\(c&lt;0\)</span>이면 <span class="math inline">\(\ddot R=bcR\)</span>가 되어 단순조화진동이다. 감정이 주기 <span class="math inline">\(2\pi/\sqrt{-bc}\)</span>로 끝없이 오르내리며, 위상 평면에서는 타원 궤도를 그린다.</li>
 <li>한계: 모형이 선형이라 감정이 한없이 커지거나 줄어들 수 있고, 사랑에서 미움으로 갑자기 뒤바뀌는 현상(아래 카타스트로피 이론)을 설명하지 못한다. 고트먼(Gottman) 등은 부부의 대화를 관찰해 비슷한 모형을 현실 데이터에 맞췄다(『The Mathematics of Marriage』, 2002).</li>
 </ul>
-</blockquote>
 <h2 id="love-equation">Love Equation</h2>
 <p>Strogatz (1994) considers a love affair between Romeo and Juliet, where R(t) is Romeo’s love (or hate if negative) for Juliet at time t and J(t) is Juliet’s love for Romeo. The simplest model is linear with</p>
 <p>dR/dt = aR + bJ (1) dJ/dt = cR+ dJ</p>

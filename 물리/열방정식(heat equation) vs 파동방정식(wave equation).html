@@ -9,14 +9,10 @@
 <link href="../article.css" rel="stylesheet"/>
 <script defer="" src="../assets/tex-svg.js"></script>
 </head>
-<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">물리</a></nav><h1 id="document-title">열방정식(heat equation) vs 파동방정식(wave equation)</h1><blockquote>
-<p>※ 보충: 열방정식은 한 지점의 온도 변화 속도가 그 지점의 '볼록한 정도'(공간에 대한 2계 도함수)에 비례한다는 식이다. 1차원에서는 다음과 같다. <span class="math display">\[\frac{\partial u}{\partial t} = k\,\frac{\partial^2 u}{\partial x^2}\qquad (k&gt;0)\]</span> 여기서 <span class="math inline">\(u(x,t)\)</span>는 온도, <span class="math inline">\(k\)</span>는 열확산계수(양의 상수)이다. 주변보다 온도가 낮아 아래로 볼록한 지점은 온도가 올라가고, 위로 볼록한 지점은 내려가 시간이 지날수록 분포가 고르게 퍼진다.</p>
-</blockquote>
+<body><main><nav><a href="../">볼트 자료실</a> / <a href="./">물리</a></nav><h1 id="document-title">열방정식(heat equation) vs 파동방정식(wave equation)</h1><p>열방정식은 한 지점의 온도 변화 속도가 그 지점의 '볼록한 정도'(공간에 대한 2계 도함수)에 비례한다는 식이다. 1차원에서는 다음과 같다. <span class="math display">\[\frac{\partial u}{\partial t} = k\,\frac{\partial^2 u}{\partial x^2}\qquad (k&gt;0)\]</span> 여기서 <span class="math inline">\(u(x,t)\)</span>는 온도, <span class="math inline">\(k\)</span>는 열확산계수(양의 상수)이다. 주변보다 온도가 낮아 아래로 볼록한 지점은 온도가 올라가고, 위로 볼록한 지점은 내려가 시간이 지날수록 분포가 고르게 퍼진다.</p>
 <p>주변 공간과의 상대적인 온도의 차이로 인해 온도가 변하게 된다. 즉, 주변 온도가 높으면 온도는 올라가게 되고, 주변 온도가 낮으면 온도는 낮아진다.</p>
 <p>파동방정식은 음파, 전자기파, 수면파 등을 다루기 위해 사용되는 2차 편미분 방정식이다. 여기 서 말하는 파동방정식은 슈뢰딩거의 파동방정식과는 다른 것이다. 열방정식이 갖는 의미를 이해했다면 파동방정식의 의미를 이해하는 것은 매우 간단해진다. 열 방정식이 볼록한 정도와 속도의 관계였다면 파동 방정식은 볼록한 정도와 ‘힘’의 관계이다. 즉, 볼록할 수록 더 힘을 받는다. 수식으로 표현하면 다음과 같다. 여기서 는 양의 상수이다.</p>
-<blockquote>
-<p>※ 보충: 파동방정식은 가속도(시간에 대한 2계 도함수)가 '볼록한 정도'에 비례한다는 식이다. 1차원에서는 <span class="math display">\[\frac{\partial^2 u}{\partial t^2} = c^2\,\frac{\partial^2 u}{\partial x^2}\]</span> 이고, 여기서 <span class="math inline">\(u(x,t)\)</span>는 변위, <span class="math inline">\(c\)</span>는 파동의 전파 속도(양의 상수)이다. 열방정식과 달리 시간에 대한 도함수가 2계라서 해가 퍼져 사라지는 것이 아니라 속도 <span class="math inline">\(c\)</span>로 모양을 유지한 채 전파된다. 두 식을 견주면, 열방정식은 볼록한 정도가 '변화 속도'를 정하고(확산, 비가역), 파동방정식은 '가속도'를 정한다(진동·전파, 가역). 즉 좌변은 ‘가속도’에 관한 항이고 우변은 ‘볼록한 정도’에 관한 항이다.</p>
-</blockquote>
+<p>파동방정식은 가속도(시간에 대한 2계 도함수)가 '볼록한 정도'에 비례한다는 식이다. 1차원에서는 <span class="math display">\[\frac{\partial^2 u}{\partial t^2} = c^2\,\frac{\partial^2 u}{\partial x^2}\]</span> 이고, 여기서 <span class="math inline">\(u(x,t)\)</span>는 변위, <span class="math inline">\(c\)</span>는 파동의 전파 속도(양의 상수)이다. 열방정식과 달리 시간에 대한 도함수가 2계라서 해가 퍼져 사라지는 것이 아니라 속도 <span class="math inline">\(c\)</span>로 모양을 유지한 채 전파된다. 두 식을 견주면, 열방정식은 볼록한 정도가 '변화 속도'를 정하고(확산, 비가역), 파동방정식은 '가속도'를 정한다(진동·전파, 가역). 즉 좌변은 ‘가속도’에 관한 항이고 우변은 ‘볼록한 정도’에 관한 항이다.</p>
 <h2 id="관련-문서">관련 문서</h2>
 <ul>
 <li><a href="Relationship%20between%20Black-Scholes%20model%20and%20heat%20.html">Relationship between Black-Scholes model and heat diffusion equation</a> — 이 열방정식과 수학적으로 동일한 구조를 갖는 옵션가격 모형(Black-Scholes)</li>
